@@ -102,6 +102,13 @@ h2{font-size:clamp(28px,3.5vw,38px)}
 .vid svg{width:18px;height:18px}
 .how summary:focus-visible,.vid:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(max-width:480px){.how{grid-column:1/3}}
+.anim{position:relative;display:block;background:#fff;border-radius:12px;overflow:hidden}
+.anim img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6%}
+.anim img+img{animation:flip 1.8s steps(1,end) infinite}
+@keyframes flip{0%{opacity:0}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.anim img+img{animation:none;opacity:0}}
+.anim.sm{width:96px;height:72px;float:left;margin:2px 12px 4px 0}
+.anim.lg{width:100%;max-width:400px;aspect-ratio:4/3;margin:2px 0 12px}
 .reel{margin:2px 0 12px}
 .reel .rl{margin:0 0 8px;font-size:14px;color:var(--mute)}
 .reel iframe{display:block;width:100%;max-width:400px;height:min(640px,150vw);border:0;border-radius:14px;background:#000}
@@ -153,7 +160,7 @@ h2{font-size:clamp(28px,3.5vw,38px)}
 
   <section class="hist" id="hist"></section>
 
-  <p class="note">Source: his reels "My full 6 day workout split", "Full push workout", "Full pull workout", "My full leg day", "My full pull workout (variation 1 of 2)", "My full leg workout" and "Training abs the right way" on <a href="https://www.instagram.com/harleyalexanderr/">@harleyalexanderr</a>. Pull B and Legs B come from his second pull and leg videos. Going by the muscle counts in the split video, each is missing one exercise; those additions are marked "not in video". Push B has no video of its own: it lists his Push A exercises in the B order. Ticks, weights and history are saved in this browser, so always open it on the same device.</p>
+  <p class="note">Source: his reels "My full 6 day workout split", "Full push workout", "Full pull workout", "My full leg day", "My full pull workout (variation 1 of 2)", "My full leg workout" and "Training abs the right way" on <a href="https://www.instagram.com/harleyalexanderr/">@harleyalexanderr</a>. Pull B and Legs B come from his second pull and leg videos. Going by the muscle counts in the split video, each is missing one exercise; those additions are marked "not in video". Push B has no video of its own: it lists his Push A exercises in the B order. Ticks, weights and history are saved in this browser, so always open it on the same device. Exercise drawings: <a href="https://github.com/everkinetic/data">Everkinetic</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; they show the standard movement, not always Harley's exact machine.</p>
 </main>
 <nav class="bar-nav" aria-label="App"><div class="in">
   <a href="#plan" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Training</a>
@@ -251,6 +258,9 @@ const H={
 "Hack squat":["hack squat","Feet shoulder width, back flat on the pad.","Go down deep with control, knees follow the toes.","Push up through the whole foot."]};
 const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q+" proper form");
 const openHow=new Set();
+/* Exercise illustrations: Everkinetic (everkinetic.com), CC BY-SA 4.0 */
+const ANIM={"Dumbbell bench press, elbows flared": "0055", "Smith machine shoulder press": "0004", "Incline press, neutral grip (machine)": "0059", "Single-arm cable triceps pushdown with cuff": "0205", "Machine lateral raise": "0018", "Skull crushers (EZ bar)": "0168", "Pec deck fly": "0056", "Kneeling cable crunch": "0288", "T-bar row": "0029", "Lat pulldown": "0093", "Preacher curl (machine)": "0236", "Reverse pec deck": "0035", "Dumbbell hammer curl": "0227", "Dumbbell shrugs": "0005", "Single-arm machine row": "0025", "Seated calf raise": "0279", "Standing calf raise": "0282", "Leg extension": "0142", "Single-leg leg extension": "0142", "Pendulum Squat": "0123", "Seated leg curl": "0119", "Lying leg curl": "0117", "Hip extension (back extension machine)": "0103", "Adductor machine": "0157", "Upper back row (machine)": "0025", "Incline dumbbell curl": "0214", "Chest-supported shrugs": "0005", "Cable rope hammer curl": "0216", "Cable reverse fly": "0035", "Stiff-leg deadlift (SLDL)": "0118", "Hack squat": "0123"};
+const anim=(n,cls)=>ANIM[n]?`<span class="anim ${cls}" aria-hidden="true"><img src="anim/${ANIM[n]}-relaxation.svg" alt="" loading="lazy"><img src="anim/${ANIM[n]}-tension.svg" alt="" loading="lazy"></span>`:"";
 /* Harley's own reels (Instagram codes). Empty = not sent yet. */
 const REEL={split:"DgKeE9Viy8C",pushA:"DfzP3U3CHyk",pullA:"DgCsanpiZVS",legsA:"DfMdqKxiUPb",pullB:"DcvTqV_igao",legsB:"DamzsCKCax7",abs:"DZrte9HC2TS"};
 const DAYREEL=["pushA","pullA","legsA","split","pushA","pullB","legsB"];
@@ -298,7 +308,7 @@ function drawDay(){
   sess.innerHTML=`<div class="head"><h2>${d.n}: ${esc(d.t)}</h2><span class="src">${esc(d.src)}</span></div>`+
    d.ex.map((e,j)=>{const id=`${i}-${j}`;
     const sets=Array.from({length:e[2]},(_,s)=>{const on=S.done[`${id}-${s}`];return `<button class="set${on?" on":""}" data-s="${id}-${s}" aria-pressed="${!!on}" aria-label="Set ${s+1} ${esc(e[0])}">${s+1}×10</button>`}).join("");
-    return `<div class="ex"><span class="i">${j+1}</span><div><div class="nm">${esc(e[0])}${e[3]?'<span class="tag">'+esc(e[3])+'</span>':""}</div><div class="mu">${esc(e[1])} · ${e[2]} × 10</div></div><div class="sets">${sets}</div><label class="kg" for="kg-${id}">Weight <input id="kg-${id}" data-k="${id}" inputmode="decimal" placeholder="e.g. 30 kg" value="${esc(S.kg[id]||"")}"></label>${H[e[0]]?`<details class="how" data-h="${id}"${openHow.has(id)?" open":""}><summary>How to do it</summary>${(()=>{const r=reelFor(i,j,e);return r?reelBox(r,r.pos?`Harley's video: this is exercise ${r.pos} in it`:"Harley's video"):""})()}<ol>${H[e[0]].slice(1).map(c=>`<li>${esc(c)}</li>`).join("")}</ol><a class="vid" href="${yt(H[e[0]][0])}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Watch form videos</a></details>`:""}</div>`}).join("");
+    return `<div class="ex"><span class="i">${j+1}</span><div>${anim(e[0],"sm")}<div class="nm">${esc(e[0])}${e[3]?'<span class="tag">'+esc(e[3])+'</span>':""}</div><div class="mu">${esc(e[1])} · ${e[2]} × 10</div></div><div class="sets">${sets}</div><label class="kg" for="kg-${id}">Weight <input id="kg-${id}" data-k="${id}" inputmode="decimal" placeholder="e.g. 30 kg" value="${esc(S.kg[id]||"")}"></label>${H[e[0]]?`<details class="how" data-h="${id}"${openHow.has(id)?" open":""}><summary>How to do it</summary>${anim(e[0],"lg")}${(()=>{const r=reelFor(i,j,e);return r?reelBox(r,r.pos?`Harley's video: this is exercise ${r.pos} in it`:"Harley's video"):""})()}<ol>${H[e[0]].slice(1).map(c=>`<li>${esc(c)}</li>`).join("")}</ol><a class="vid" href="${yt(H[e[0]][0])}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Watch form videos</a></details>`:""}</div>`}).join("");
   const max=Math.max(...d.mus.map(m=>m[1]));
   const tot=total(d),dc=doneCount(i);
   sess.insertAdjacentHTML("beforeend",finishHtml(i,dc,tot));
