@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Harley Split">
-<title>Harley 6-Day Split</title>
+<title>Harley 6-Tage-Split</title>
 <meta name="theme-color" content="#141414">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
@@ -137,21 +137,20 @@ h2{font-size:clamp(28px,3.5vw,38px)}
 </head>
 <body>
 <header class="app"><div class="in">
-  <div class="hi"><span class="av" aria-hidden="true">L</span><div><b>Hello Lukas!</b><small>Harley Spann's 6-day split</small></div></div>
-  <nav class="tabs" aria-label="Sections"><a href="#plan" class="on">Training</a><a href="#exercises">Exercises</a><a href="#history">History</a></nav>
+  <div class="hi"><span class="av" aria-hidden="true">L</span><div><b>Hallo Lukas!</b><small>Harley Spanns 6-Tage-Split</small></div></div>
+  <nav class="tabs" aria-label="Bereiche"><a href="#plan" class="on">Training</a><a href="#exercises">Übungen</a><a href="#history">Verlauf</a></nav>
 </div></header>
 <main class="band" id="plan">
-  <p class="intro">Push, Pull, Legs, active rest day, then Push B, Pull B, Legs B. Few sets, every one taken to failure.</p>
+  <p class="intro">Push, Pull, Legs, aktiver Ruhetag, dann Push B, Pull B, Legs B. Wenige Sätze, jeder bis zum Muskelversagen.</p>
   <div class="rules">
-    <span class="chip">Mostly 2 × 10</span>
-    <span class="chip">Every set to failure</span>
-    <span class="chip">7 exercises per day</span>
+    <span class="chip">Meist 2 × 10</span>
+    <span class="chip">Jeder Satz bis Versagen</span>
+    <span class="chip">7 Übungen pro Tag</span>
   </div>
-  <details class="how split-how"><summary>Watch Harley explain the split</summary><div class="reel" data-c="DgKeE9Viy8C"></div></details>
 
   <div class="today" id="today" aria-live="polite"></div>
 
-  <div class="week" id="week" role="group" aria-label="Days of the week"></div>
+  <div class="week" id="week" role="group" aria-label="Wochentage"></div>
 
   <div class="grid" id="exercises">
     <section id="session"></section>
@@ -160,113 +159,82 @@ h2{font-size:clamp(28px,3.5vw,38px)}
 
   <section class="hist" id="hist"></section>
 
-  <p class="note">Source: his reels "My full 6 day workout split", "Full push workout", "Full pull workout", "My full leg day", "My full pull workout (variation 1 of 2)", "My full leg workout" and "Training abs the right way" on <a href="https://www.instagram.com/harleyalexanderr/">@harleyalexanderr</a>. Pull B and Legs B come from his second pull and leg videos. Going by the muscle counts in the split video, each is missing one exercise; those additions are marked "not in video". Push B has no video of its own: it lists his Push A exercises in the B order. Ticks, weights and history are saved in this browser, so always open it on the same device. Exercise drawings: <a href="https://github.com/everkinetic/data">Everkinetic</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; they show the standard movement, not always Harley's exact machine.</p>
+  <p class="note">Quelle: seine Reels „My full 6 day workout split“, „Full push workout“, „Full pull workout“, „My full leg day“, „My full pull workout (variation 1 of 2)“, „My full leg workout“ und „Training abs the right way“ auf <a href="https://www.instagram.com/harleyalexanderr/">@harleyalexanderr</a>. Pull B und Legs B kommen aus seinen zweiten Pull- und Leg-Videos. Laut den Muskelzahlen im Split-Video fehlt dort je eine Übung; diese Ergänzungen sind mit „nicht im Video“ markiert. Für Push B gibt es kein eigenes Video: dort stehen seine Push-A-Übungen in der B-Reihenfolge. Haken, Gewichte und Verlauf bleiben in diesem Browser gespeichert, also immer auf demselben Gerät öffnen. Übungs-Zeichnungen: <a href="https://github.com/everkinetic/data">Everkinetic</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; sie zeigen die Standard-Bewegung, nicht immer genau Harleys Maschine.</p>
 </main>
 <nav class="bar-nav" aria-label="App"><div class="in">
   <a href="#plan" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Training</a>
-  <button class="fab" id="fab" aria-label="Finish today's workout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-  <a href="#history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>History</a>
+  <button class="fab" id="fab" aria-label="Heutiges Training abschließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <a href="#history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Verlauf</a>
 </div></nav>
 
 <script>
 {
 const D=[
- {k:"push",t:"Push A",n:"Day 1",src:"From “Full push workout”",mus:[["Chest",3],["Shoulders",2],["Triceps",2],["Abs",1]],ex:[
-  ["Dumbbell bench press, elbows flared","Chest",2],
-  ["Smith machine shoulder press","Shoulders",2],
-  ["Incline press, neutral grip (machine)","Chest",2],
-  ["Single-arm cable triceps pushdown with cuff","Triceps",2],
-  ["Machine lateral raise","Shoulders",2],
-  ["Skull crushers (EZ bar)","Triceps",2],
-  ["Pec deck fly","Chest",1],
-  ["Kneeling cable crunch","Abs",2,"from “Training abs”, sets estimated"]]},
- {k:"pull",t:"Pull A",n:"Day 2",src:"From “Full pull workout”",mus:[["Lats",2],["Upper back",2],["Rear delts",1],["Biceps",2]],ex:[
-  ["T-bar row","Upper back",2],
-  ["Lat pulldown","Lats",2],
-  ["Preacher curl (machine)","Biceps",3],
-  ["Reverse pec deck","Rear delts",3],
-  ["Dumbbell hammer curl","Biceps",2],
-  ["Dumbbell shrugs","Upper back",2],
-  ["Single-arm machine row","Lats",1]]},
- {k:"legs",t:"Legs A",n:"Day 3",src:"From “My full leg day”",mus:[["Hamstrings",2],["Glutes",1],["Quads",2],["Adductors",1],["Calves",2]],ex:[
-  ["Seated calf raise","Calves",2],
-  ["Standing calf raise","Calves",2],
-  ["Leg extension","Quads",2],
-  ["Pendulum Squat","Quads",2],
-  ["Seated leg curl","Hamstrings",2],
-  ["Hip extension (back extension machine)","Glutes / hamstrings",2],
-  ["Adductor machine","Adductors",2]]},
- {k:"rest",t:"Active rest",n:"Day 4",src:"From “My full 6 day workout split”",rest:true},
- {k:"push",t:"Push B",n:"Day 5",src:"Only the structure from the split video",mus:[["Shoulders",2],["Chest",3],["Triceps",2],["Abs",1]],ex:[
-  ["Smith machine shoulder press","Shoulders",2,"not in video"],
-  ["Machine lateral raise","Shoulders",2,"not in video"],
-  ["Incline press, neutral grip (machine)","Chest",2,"not in video"],
-  ["Dumbbell bench press, elbows flared","Chest",2,"not in video"],
-  ["Pec deck fly","Chest",2,"not in video"],
-  ["Skull crushers (EZ bar)","Triceps",2,"not in video"],
-  ["Single-arm cable triceps pushdown with cuff","Triceps",2,"not in video"],
-  ["Kneeling cable crunch","Abs",2,"from “Training abs”, sets estimated"]]},
- {k:"pull",t:"Pull B",n:"Day 6",src:"From “My full pull workout (variation 1 of 2)”",mus:[["Upper back",2],["Lats",2],["Biceps",2],["Rear delts",1]],ex:[
-  ["Lat pulldown","Lats",2],
-  ["Upper back row (machine)","Upper back",2],
-  ["Incline dumbbell curl","Biceps",2],
-  ["Chest-supported shrugs","Upper back",2],
-  ["Cable rope hammer curl","Biceps",2],
-  ["Cable reverse fly","Rear delts",2],
-  ["Single-arm machine row","Lats",2,"not in video"]]},
- {k:"legs",t:"Legs B",n:"Day 7",src:"From “My full leg workout”",mus:[["Quads",3],["Hamstrings",1],["Adductors",1],["Calves",2],["Glutes",1]],ex:[
-  ["Stiff-leg deadlift (SLDL)","Glutes / hamstrings",2],
-  ["Standing calf raise","Calves",3],
-  ["Lying leg curl","Hamstrings",2],
-  ["Single-leg leg extension","Quads",2],
-  ["Hack squat","Quads",2],
-  ["Adductor machine","Adductors",3],
-  ["Pendulum Squat","Quads",2,"not in video"],
-  ["Seated calf raise","Calves",2,"not in video"]]}
+ {k:"push",t:"Push A",n:"Tag 1",src:"Aus „Full push workout“",mus:[["Brust",3],["Schulter",2],["Trizeps",2],["Bauch",1]],ex:[
+  ["Kurzhantel-Bankdrücken, Ellbogen ausgestellt","Brust",2],
+  ["Schulterdrücken an der Multipresse","Schulter",2],
+  ["Schrägbankdrücken, neutraler Griff (Maschine)","Brust",2],
+  ["Einarmiges Trizepsdrücken am Kabel mit Manschette","Trizeps",2],
+  ["Seitheben an der Maschine","Schulter",2],
+  ["Skull Crushers (SZ-Stange)","Trizeps",2],
+  ["Butterfly (Pec Deck)","Brust",1],
+  ["Kabel-Crunch kniend","Bauch",2,"aus „Training abs“, Sätze geschätzt"]]},
+ {k:"pull",t:"Pull A",n:"Tag 2",src:"Aus „Full pull workout“",mus:[["Latissimus",2],["Oberer Rücken",2],["Hintere Schulter",1],["Bizeps",2]],ex:[
+  ["T-Bar-Rudern","Oberer Rücken",2],
+  ["Latziehen","Latissimus",2],
+  ["Scott-Curls (Maschine)","Bizeps",3],
+  ["Reverse Butterfly","Hintere Schulter",3],
+  ["Kurzhantel-Hammercurls","Bizeps",2],
+  ["Shrugs mit Kurzhanteln","Oberer Rücken",2],
+  ["Einarmiges Rudern an der Maschine","Latissimus",1]]},
+ {k:"legs",t:"Legs A",n:"Tag 3",src:"Aus „My full leg day“",mus:[["Beinbeuger",2],["Gesäß",1],["Quadrizeps",2],["Adduktoren",1],["Waden",2]],ex:[
+  ["Wadenheben sitzend","Waden",2],
+  ["Wadenheben stehend","Waden",2],
+  ["Beinstrecker","Quadrizeps",2],
+  ["Pendulum Squat","Quadrizeps",2],
+  ["Beinbeuger sitzend","Beinbeuger",2],
+  ["Hip Extension (Rückenstrecker-Maschine)","Gesäß / Beinbeuger",2],
+  ["Adduktoren-Maschine","Adduktoren",2]]},
+ {k:"rest",t:"Aktive Pause",n:"Tag 4",src:"Aus „My full 6 day workout split“",rest:true},
+ {k:"push",t:"Push B",n:"Tag 5",src:"Nur Struktur aus dem Split-Video",mus:[["Schulter",2],["Brust",3],["Trizeps",2],["Bauch",1]],ex:[
+  ["Schulterdrücken an der Multipresse","Schulter",2,"nicht im Video"],
+  ["Seitheben an der Maschine","Schulter",2,"nicht im Video"],
+  ["Schrägbankdrücken, neutraler Griff (Maschine)","Brust",2,"nicht im Video"],
+  ["Kurzhantel-Bankdrücken, Ellbogen ausgestellt","Brust",2,"nicht im Video"],
+  ["Butterfly (Pec Deck)","Brust",2,"nicht im Video"],
+  ["Skull Crushers (SZ-Stange)","Trizeps",2,"nicht im Video"],
+  ["Einarmiges Trizepsdrücken am Kabel mit Manschette","Trizeps",2,"nicht im Video"],
+  ["Kabel-Crunch kniend","Bauch",2,"aus „Training abs“, Sätze geschätzt"]]},
+ {k:"pull",t:"Pull B",n:"Tag 6",src:"Aus „My full pull workout (variation 1 of 2)“",mus:[["Oberer Rücken",2],["Latissimus",2],["Bizeps",2],["Hintere Schulter",1]],ex:[
+  ["Latziehen","Latissimus",2],
+  ["Rudern für den oberen Rücken (Maschine)","Oberer Rücken",2],
+  ["Kurzhantel-Curls auf der Schrägbank","Bizeps",2],
+  ["Shrugs mit Brustauflage","Oberer Rücken",2],
+  ["Hammercurls am Kabel (Seil)","Bizeps",2],
+  ["Reverse Flys am Kabel","Hintere Schulter",2],
+  ["Einarmiges Rudern an der Maschine","Latissimus",2,"nicht im Video"]]},
+ {k:"legs",t:"Legs B",n:"Tag 7",src:"Aus „My full leg workout“",mus:[["Quadrizeps",3],["Beinbeuger",1],["Adduktoren",1],["Waden",2],["Gesäß",1]],ex:[
+  ["Rumänisches Kreuzheben, gestreckte Beine (SLDL)","Gesäß / Beinbeuger",2],
+  ["Wadenheben stehend","Waden",3],
+  ["Beinbeuger liegend","Beinbeuger",2],
+  ["Beinstrecker einbeinig","Quadrizeps",2],
+  ["Hackenschmidt-Kniebeuge (Hack Squat)","Quadrizeps",2],
+  ["Adduktoren-Maschine","Adduktoren",3],
+  ["Pendulum Squat","Quadrizeps",2,"nicht im Video"],
+  ["Wadenheben sitzend","Waden",2,"nicht im Video"]]}
 ];
-const H={
-"Dumbbell bench press, elbows flared":["dumbbell bench press","Shoulder blades pulled back and down, slight arch.","Lower the dumbbells slowly to chest level with elbows flared to about 70°.","Press up and slightly in, stop just short of lockout."],
-"Smith machine shoulder press":["smith machine shoulder press","Bench upright, bar lined up just in front of your face.","Lower to about chin height, elbows under the bar.","Press up without locking out hard; keep your back on the pad."],
-"Incline press, neutral grip (machine)":["incline machine press neutral grip","Seat so the handles start at upper chest height.","Keep chest up and shoulders down against the pad.","Press out, control the way back for a deep stretch."],
-"Single-arm cable triceps pushdown with cuff":["single arm cable tricep pushdown cuff","Cuff on the wrist, elbow pinned to your side.","Only the forearm moves: push down to full extension.","Let it come up slowly until the elbow is fully bent."],
-"Machine lateral raise":["machine lateral raise","Pads on the outside of the arms, shoulders down.","Lead with the elbows, raise to shoulder height.","Lower slowly, don't swing with your body."],
-"Skull crushers (EZ bar)":["ez bar skull crusher","Arms slightly angled back over your head, not straight up.","Bend only at the elbow, lower the bar behind your forehead.","Extend fully; keep the elbows from flaring out."],
-"Pec deck fly":["pec deck fly","Handles at chest height, chest proud, shoulders back.","Bring the hands together in a wide arc, squeeze the chest.","Open slowly for a big stretch without shrugging."],
-"Kneeling cable crunch":["kneeling cable crunch","Kneel, rope beside your head, hips stay fixed.","Curl the ribs down towards the pelvis, round the spine.","Don't pull with the arms or sit back on the heels."],
-"T-bar row":["t bar row","Hinge forward, flat back, chest over the bar.","Row towards the lower chest, drive the elbows back.","Lower until the arms are straight, no jerking."],
-"Lat pulldown":["lat pulldown","Grip a bit wider than shoulders, thighs locked under the pad.","Pull the bar to the upper chest, elbows down and back.","Let it rise slowly for a full stretch at the top."],
-"Preacher curl (machine)":["machine preacher curl","Armpits tight to the pad, arms fully on it.","Curl up without lifting the elbows off the pad.","Lower all the way down slowly, that is the hard part."],
-"Reverse pec deck":["reverse pec deck rear delt","Chest on the pad, arms long, slight bend in the elbows.","Sweep the arms out and back, lead with the pinkies.","Don't squeeze the shoulder blades; let the rear delts do it."],
-"Dumbbell hammer curl":["dumbbell hammer curl","Palms face each other the whole time.","Elbows stay at your sides, curl up to the shoulder.","Lower under control, no swinging."],
-"Dumbbell shrugs":["dumbbell shrug","Stand tall, dumbbells at your sides.","Shrug straight up towards the ears, pause at the top.","Lower slowly; don't roll the shoulders."],
-"Single-arm machine row":["single arm machine row","Chest on the pad, reach forward for a full stretch.","Row with the elbow close to the body towards the hip.","Squeeze, then let the weight pull your arm long again."],
-"Seated calf raise":["seated calf raise","Balls of the feet on the edge, pad on the lower thighs.","Drop the heels as low as you can and pause.","Push up as high as possible, no bouncing."],
-"Standing calf raise":["standing calf raise","Legs straight, balls of the feet on the edge.","Full stretch at the bottom with a short pause.","Rise up to the tips of the toes, lower slowly."],
-"Leg extension":["leg extension","Knee lined up with the machine's pivot, back on the pad.","Kick up to fully straight legs and squeeze the quads.","Lower slowly all the way down."],
-"Single-leg leg extension":["single leg leg extension","Same setup as normal leg extensions, one leg at a time.","Straighten fully and squeeze at the top.","Lower slowly; start with your weaker leg."],
-"Pendulum Squat":["pendulum squat","Feet mid-platform, shoulders and back firm on the pads.","Sink as deep as you can, knees travel forward.","Push up through the whole foot, don't lock out hard."],
-"Seated leg curl":["seated leg curl","Knee lined up with the pivot, thigh pad locked tight.","Lean forward a little for a bigger hamstring stretch.","Curl all the way under, return slowly."],
-"Lying leg curl":["lying leg curl","Hips pressed into the pad, knees just off the edge.","Curl the heels towards your glutes.","Lower slowly until the legs are almost straight."],
-"Hip extension (back extension machine)":["45 degree hip extension glutes","Pad just below the hip bone so you can hinge.","Lower with a slightly rounded upper back.","Come up by squeezing the glutes, stop at a straight line."],
-"Adductor machine":["adductor machine","Sit upright, pads on the inside of the knees.","Start wide for a stretch, squeeze the legs together.","Open slowly, don't let the weights slam."],
-"Upper back row (machine)":["machine row upper back wide grip","Chest on the pad, wide grip, elbows flared out.","Row the elbows back and out to shoulder height.","Reach forward to stretch the upper back."],
-"Incline dumbbell curl":["incline dumbbell curl","Bench at about 45°, arms hanging straight down.","Curl up without moving the elbows forward.","Lower all the way for a full biceps stretch."],
-"Chest-supported shrugs":["chest supported shrug","Lie chest down on an incline bench, arms hanging.","Shrug up and slightly back towards the ears.","Pause at the top, lower slowly."],
-"Cable rope hammer curl":["cable rope hammer curl","Rope on a low pulley, palms facing each other.","Elbows at your sides, curl up to the shoulders.","Lower slowly, keep tension on the cable."],
-"Cable reverse fly":["cable reverse fly","Cables crossed at shoulder height, arms almost straight.","Pull the hands out wide and back.","Return slowly; keep the shoulders down."],
-"Stiff-leg deadlift (SLDL)":["stiff leg deadlift","Knees almost straight, bar close to the legs.","Push the hips back until you feel a strong hamstring stretch.","Drive the hips forward to stand up, back stays flat."],
-"Hack squat":["hack squat","Feet shoulder width, back flat on the pad.","Go down deep with control, knees follow the toes.","Push up through the whole foot."]};
+const H={"Kurzhantel-Bankdrücken, Ellbogen ausgestellt": ["dumbbell bench press", "Schulterblätter zurück und runter, leichtes Hohlkreuz.", "Hanteln langsam bis auf Brusthöhe senken, Ellbogen etwa 70° ausgestellt.", "Nach oben und leicht zusammen drücken, kurz vor dem Durchstrecken stoppen."], "Schulterdrücken an der Multipresse": ["smith machine shoulder press", "Bank aufrecht, Stange knapp vor dem Gesicht.", "Bis etwa Kinnhöhe absenken, Ellbogen unter der Stange.", "Hochdrücken ohne hart durchzustrecken, Rücken bleibt an der Lehne."], "Schrägbankdrücken, neutraler Griff (Maschine)": ["incline machine press neutral grip", "Sitz so einstellen, dass die Griffe auf Höhe der oberen Brust starten.", "Brust raus, Schultern unten gegen das Polster.", "Nach vorn drücken, langsam zurück für eine tiefe Dehnung."], "Einarmiges Trizepsdrücken am Kabel mit Manschette": ["single arm cable tricep pushdown cuff", "Manschette ans Handgelenk, Ellbogen fest an der Seite.", "Nur der Unterarm bewegt sich: bis zur vollen Streckung drücken.", "Langsam hochkommen lassen, bis der Ellbogen ganz gebeugt ist."], "Seitheben an der Maschine": ["machine lateral raise", "Polster außen an den Oberarmen, Schultern unten.", "Mit den Ellbogen führen, bis auf Schulterhöhe heben.", "Langsam ablassen, nicht mit dem Körper schwingen."], "Skull Crushers (SZ-Stange)": ["ez bar skull crusher", "Arme leicht nach hinten geneigt, nicht senkrecht.", "Nur im Ellbogen beugen, Stange hinter die Stirn senken.", "Ganz strecken, Ellbogen nicht nach außen kippen lassen."], "Butterfly (Pec Deck)": ["pec deck fly", "Griffe auf Brusthöhe, Brust raus, Schultern zurück.", "Hände im weiten Bogen zusammenführen, Brust anspannen.", "Langsam öffnen für eine starke Dehnung, ohne die Schultern hochzuziehen."], "Kabel-Crunch kniend": ["kneeling cable crunch", "Knien, Seil neben dem Kopf, Hüfte bleibt fest.", "Rippen Richtung Becken einrollen, Rücken rund machen.", "Nicht mit den Armen ziehen und nicht auf die Fersen setzen."], "T-Bar-Rudern": ["t bar row", "Nach vorn beugen, gerader Rücken, Brust über der Stange.", "Zur unteren Brust rudern, Ellbogen nach hinten ziehen.", "Senken, bis die Arme gestreckt sind, ohne Schwung."], "Latziehen": ["lat pulldown", "Griff etwas breiter als schulterbreit, Oberschenkel fest unter dem Polster.", "Stange zur oberen Brust ziehen, Ellbogen runter und nach hinten.", "Langsam hochlassen für eine volle Dehnung oben."], "Scott-Curls (Maschine)": ["machine preacher curl", "Achseln fest ans Polster, Arme liegen komplett auf.", "Hochcurlen, ohne die Ellbogen vom Polster zu heben.", "Ganz langsam ganz runter, das ist der schwere Teil."], "Reverse Butterfly": ["reverse pec deck rear delt", "Brust ans Polster, Arme lang, Ellbogen leicht gebeugt.", "Arme weit nach außen und hinten führen, kleine Finger voran.", "Schulterblätter nicht zusammenpressen, die hintere Schulter arbeitet."], "Kurzhantel-Hammercurls": ["dumbbell hammer curl", "Handflächen zeigen die ganze Zeit zueinander.", "Ellbogen bleiben an der Seite, bis zur Schulter curlen.", "Kontrolliert senken, kein Schwung."], "Shrugs mit Kurzhanteln": ["dumbbell shrug", "Aufrecht stehen, Hanteln an den Seiten.", "Schultern gerade Richtung Ohren ziehen, oben kurz halten.", "Langsam senken, Schultern nicht kreisen."], "Einarmiges Rudern an der Maschine": ["single arm machine row", "Brust am Polster, weit nach vorn greifen für volle Dehnung.", "Ellbogen nah am Körper Richtung Hüfte rudern.", "Anspannen, dann den Arm wieder lang ziehen lassen."], "Wadenheben sitzend": ["seated calf raise", "Fußballen auf der Kante, Polster auf den unteren Oberschenkeln.", "Fersen so tief wie möglich senken und kurz halten.", "So hoch wie möglich drücken, nicht wippen."], "Wadenheben stehend": ["standing calf raise", "Beine gestreckt, Fußballen auf der Kante.", "Unten voll dehnen und kurz pausieren.", "Bis auf die Zehenspitzen hoch, langsam runter."], "Beinstrecker": ["leg extension", "Knie auf Höhe des Drehpunkts, Rücken am Polster.", "Bis die Beine ganz gestreckt sind, Oberschenkel anspannen.", "Langsam ganz absenken."], "Beinstrecker einbeinig": ["single leg leg extension", "Gleiche Einstellung wie normal, ein Bein nach dem anderen.", "Ganz strecken und oben anspannen.", "Langsam senken, mit dem schwächeren Bein anfangen."], "Pendulum Squat": ["pendulum squat", "Füße mittig auf der Platte, Schultern und Rücken fest am Polster.", "So tief wie möglich gehen, Knie wandern nach vorn.", "Über den ganzen Fuß hochdrücken, nicht hart durchstrecken."], "Beinbeuger sitzend": ["seated leg curl", "Knie auf Höhe des Drehpunkts, Oberschenkelpolster fest.", "Etwas nach vorn lehnen für mehr Dehnung im Beinbeuger.", "Ganz nach unten curlen, langsam zurück."], "Beinbeuger liegend": ["lying leg curl", "Hüfte ins Polster drücken, Knie knapp über der Kante.", "Fersen Richtung Po curlen.", "Langsam senken, bis die Beine fast gestreckt sind."], "Hip Extension (Rückenstrecker-Maschine)": ["45 degree hip extension glutes", "Polster knapp unter dem Hüftknochen, damit du in der Hüfte beugen kannst.", "Mit leicht rundem oberen Rücken absenken.", "Mit dem Po hochkommen, bei gerader Linie stoppen."], "Adduktoren-Maschine": ["adductor machine", "Aufrecht sitzen, Polster innen an den Knien.", "Weit starten für Dehnung, Beine zusammendrücken.", "Langsam öffnen, Gewichte nicht knallen lassen."], "Rudern für den oberen Rücken (Maschine)": ["machine row upper back wide grip", "Brust am Polster, weiter Griff, Ellbogen nach außen.", "Ellbogen nach hinten und außen bis auf Schulterhöhe ziehen.", "Nach vorn strecken, um den oberen Rücken zu dehnen."], "Kurzhantel-Curls auf der Schrägbank": ["incline dumbbell curl", "Bank auf etwa 45°, Arme hängen gerade nach unten.", "Hochcurlen, ohne die Ellbogen nach vorn zu bewegen.", "Ganz runter für eine volle Bizeps-Dehnung."], "Shrugs mit Brustauflage": ["chest supported shrug", "Bauchlings auf die Schrägbank, Arme hängen.", "Schultern hoch und leicht nach hinten Richtung Ohren ziehen.", "Oben kurz halten, langsam senken."], "Hammercurls am Kabel (Seil)": ["cable rope hammer curl", "Seil am unteren Kabel, Handflächen zueinander.", "Ellbogen an der Seite, bis zu den Schultern curlen.", "Langsam senken, Spannung auf dem Kabel halten."], "Reverse Flys am Kabel": ["cable reverse fly", "Kabel auf Schulterhöhe gekreuzt, Arme fast gestreckt.", "Hände weit nach außen und hinten ziehen.", "Langsam zurück, Schultern unten lassen."], "Rumänisches Kreuzheben, gestreckte Beine (SLDL)": ["stiff leg deadlift", "Knie fast gestreckt, Stange nah an den Beinen.", "Hüfte nach hinten schieben, bis die Beinbeuger stark gedehnt sind.", "Hüfte nach vorn bringen und aufrichten, Rücken bleibt gerade."], "Hackenschmidt-Kniebeuge (Hack Squat)": ["hack squat", "Füße schulterbreit, Rücken flach am Polster.", "Kontrolliert tief runter, Knie folgen den Zehen.", "Über den ganzen Fuß hochdrücken."]};
 const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q+" proper form");
 const openHow=new Set();
 /* Exercise illustrations: Everkinetic (everkinetic.com), CC BY-SA 4.0 */
-const ANIM={"Dumbbell bench press, elbows flared": "0055", "Smith machine shoulder press": "0004", "Incline press, neutral grip (machine)": "0059", "Single-arm cable triceps pushdown with cuff": "0205", "Machine lateral raise": "0018", "Skull crushers (EZ bar)": "0168", "Pec deck fly": "0056", "Kneeling cable crunch": "0288", "T-bar row": "0029", "Lat pulldown": "0093", "Preacher curl (machine)": "0236", "Reverse pec deck": "0035", "Dumbbell hammer curl": "0227", "Dumbbell shrugs": "0005", "Single-arm machine row": "0025", "Seated calf raise": "0279", "Standing calf raise": "0282", "Leg extension": "0142", "Single-leg leg extension": "0142", "Pendulum Squat": "0123", "Seated leg curl": "0119", "Lying leg curl": "0117", "Hip extension (back extension machine)": "0103", "Adductor machine": "0157", "Upper back row (machine)": "0025", "Incline dumbbell curl": "0214", "Chest-supported shrugs": "0005", "Cable rope hammer curl": "0216", "Cable reverse fly": "0035", "Stiff-leg deadlift (SLDL)": "0118", "Hack squat": "0123"};
+const ANIM={"Kurzhantel-Bankdrücken, Ellbogen ausgestellt": "0055", "Schulterdrücken an der Multipresse": "0004", "Schrägbankdrücken, neutraler Griff (Maschine)": "0059", "Einarmiges Trizepsdrücken am Kabel mit Manschette": "0205", "Seitheben an der Maschine": "0018", "Skull Crushers (SZ-Stange)": "0168", "Butterfly (Pec Deck)": "0056", "Kabel-Crunch kniend": "0288", "T-Bar-Rudern": "0029", "Latziehen": "0093", "Scott-Curls (Maschine)": "0236", "Reverse Butterfly": "0035", "Kurzhantel-Hammercurls": "0227", "Shrugs mit Kurzhanteln": "0005", "Einarmiges Rudern an der Maschine": "0025", "Wadenheben sitzend": "0279", "Wadenheben stehend": "0282", "Beinstrecker": "0142", "Beinstrecker einbeinig": "0142", "Pendulum Squat": "0123", "Beinbeuger sitzend": "0119", "Beinbeuger liegend": "0117", "Hip Extension (Rückenstrecker-Maschine)": "0103", "Adduktoren-Maschine": "0157", "Rudern für den oberen Rücken (Maschine)": "0025", "Kurzhantel-Curls auf der Schrägbank": "0214", "Shrugs mit Brustauflage": "0005", "Hammercurls am Kabel (Seil)": "0216", "Reverse Flys am Kabel": "0035", "Rumänisches Kreuzheben, gestreckte Beine (SLDL)": "0118", "Hackenschmidt-Kniebeuge (Hack Squat)": "0123"};
 const anim=(n,cls)=>ANIM[n]?`<span class="anim ${cls}" aria-hidden="true"><img src="anim/${ANIM[n]}-relaxation.svg" alt="" loading="lazy"><img src="anim/${ANIM[n]}-tension.svg" alt="" loading="lazy"></span>`:"";
 /* Harley's own reels (Instagram codes). Empty = not sent yet. */
-const REEL={split:"DgKeE9Viy8C",pushA:"DfzP3U3CHyk",pullA:"DgCsanpiZVS",legsA:"DfMdqKxiUPb",pullB:"DcvTqV_igao",legsB:"DamzsCKCax7",abs:"DZrte9HC2TS"};
+const REEL={split:"",pushA:"",pullA:"",legsA:"",pullB:"",legsB:"",abs:""};
 const DAYREEL=["pushA","pullA","legsA","split","pushA","pullB","legsB"];
 const reelFor=(i,j,e)=>{
-  if(e[0]==="Kneeling cable crunch")return REEL.abs?{c:REEL.abs,pos:0}:null;
-  if(e[3]&&e[3].startsWith("not in video"))return null;
+  if(e[0]==="Kabel-Crunch kniend")return REEL.abs?{c:REEL.abs,pos:0}:null;
+  if(e[3]&&e[3].startsWith("nicht im Video"))return null;
   if(i===4){const k=D[0].ex.findIndex(x=>x[0]===e[0]);return REEL.pushA&&k>=0?{c:REEL.pushA,pos:k+1}:null}
   const c=REEL[DAYREEL[i]];return c?{c,pos:j+1}:null};
 const reelBox=(r,label)=>`<div class="reel" data-c="${esc(r.c)}"><p class="rl">${label}</p></div>`;
@@ -276,8 +244,8 @@ try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catc
 if(!Array.isArray(S.log))S.log=[];
 const pad=n=>String(n).padStart(2,"0");
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
-const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-const fmt=s=>{const [y,m,d]=s.split("-").map(Number);const t=new Date(y,m-1,d);return `${WD[t.getDay()]} ${d}/${m}`};
+const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
+const fmt=s=>{const [y,m,d]=s.split("-").map(Number);const t=new Date(y,m-1,d);return `${WD[t.getDay()]}, ${d}.${m}.`};
 const next=()=>S.log.length?(S.log[S.log.length-1].d+1)%7:0;
 const round=()=>{const r=new Set(),L=S.log;if(!L.length||L[L.length-1].d===6)return r;let p=7;for(let k=L.length-1;k>=0;k--){const d=L[k].d;if(d<p){r.add(d);p=d}else break}return r};
 const roundNo=()=>S.log.filter(e=>e.d===6).length+1;
@@ -292,48 +260,48 @@ const week=document.getElementById("week"),sess=document.getElementById("session
 function drawWeek(){
   const r=round(),nx=next();
   week.innerHTML=D.map((d,i)=>{const tot=total(d),dc=doneCount(i),fin=r.has(i);
-    const sub=d.rest?"Easy cycling":`${d.ex.length} exercises`;
-    const badge=fin?`<span class="done">✓ done</span>`:i===nx?`<span class="nx">Today</span>`:tot&&dc?`<span class="done">${dc}/${tot}</span>`:"";
-    return `<button class="day ${d.k}${fin?" fin":""}" data-i="${i}" aria-pressed="${i===S.day}" aria-label="${d.n} ${esc(d.t)}${fin?", done":i===nx?", up today":""}"><span class="n">${d.n}</span>${badge}<span><span class="t">${esc(d.t)}</span><br><span class="s">${sub}</span></span></button>`}).join("");
+    const sub=d.rest?"Rad, locker":`${d.ex.length} Übungen`;
+    const badge=fin?`<span class="done">✓ erledigt</span>`:i===nx?`<span class="nx">Heute</span>`:tot&&dc?`<span class="done">${dc}/${tot}</span>`:"";
+    return `<button class="day ${d.k}${fin?" fin":""}" data-i="${i}" aria-pressed="${i===S.day}" aria-label="${d.n} ${esc(d.t)}${fin?", erledigt":i===nx?", heute dran":""}"><span class="n">${d.n}</span>${badge}<span><span class="t">${esc(d.t)}</span><br><span class="s">${sub}</span></span></button>`}).join("");
 }
 function drawDay(){
   const i=S.day,d=D[i];
   if(d.rest){
-    sess.innerHTML=`<div class="head"><h2>${d.n}: ${esc(d.t)}</h2><span class="src">${esc(d.src)}</span></div><div class="rest-box">No weights. In the video he is on the bike: easy cycling so you recover and still keep moving.</div>${REEL.split?`<details class="how" open><summary>Harley explains the split</summary>${reelBox({c:REEL.split},"")}</details>`:""}`;
+    sess.innerHTML=`<div class="head"><h2>${d.n}: ${esc(d.t)}</h2><span class="src">${esc(d.src)}</span></div><div class="rest-box">Kein Krafttraining. Im Video sitzt er auf dem Ergometer: lockeres Radfahren, damit du dich erholst und trotzdem in Bewegung bleibst.</div>${REEL.split?`<details class="how" open><summary>Harley erklärt den Split</summary>${reelBox({c:REEL.split},"")}</details>`:""}`;
     sess.style.setProperty("--c",col(d.k));sess.insertAdjacentHTML("beforeend",finishHtml(i,0,0));
-    side.innerHTML=`<h3>Why a rest day?</h3><p style="margin:0;font-size:15px">After three hard days to failure your body needs to recover. Then the B block starts with the exercises in a different order.</p>`;
+    side.innerHTML=`<h3>Warum ein Ruhetag?</h3><p style="margin:0;font-size:15px">Nach drei harten Tagen bis zum Versagen braucht der Körper Erholung. Danach startet der B-Block mit einer anderen Reihenfolge der Übungen.</p>`;
     return;
   }
   sess.style.setProperty("--c",col(d.k));side.style.setProperty("--c",col(d.k));
   sess.innerHTML=`<div class="head"><h2>${d.n}: ${esc(d.t)}</h2><span class="src">${esc(d.src)}</span></div>`+
    d.ex.map((e,j)=>{const id=`${i}-${j}`;
-    const sets=Array.from({length:e[2]},(_,s)=>{const on=S.done[`${id}-${s}`];return `<button class="set${on?" on":""}" data-s="${id}-${s}" aria-pressed="${!!on}" aria-label="Set ${s+1} ${esc(e[0])}">${s+1}×10</button>`}).join("");
-    return `<div class="ex"><span class="i">${j+1}</span><div>${anim(e[0],"sm")}<div class="nm">${esc(e[0])}${e[3]?'<span class="tag">'+esc(e[3])+'</span>':""}</div><div class="mu">${esc(e[1])} · ${e[2]} × 10</div></div><div class="sets">${sets}</div><label class="kg" for="kg-${id}">Weight <input id="kg-${id}" data-k="${id}" inputmode="decimal" placeholder="e.g. 30 kg" value="${esc(S.kg[id]||"")}"></label>${H[e[0]]?`<details class="how" data-h="${id}"${openHow.has(id)?" open":""}><summary>How to do it</summary>${anim(e[0],"lg")}${(()=>{const r=reelFor(i,j,e);return r?reelBox(r,r.pos?`Harley's video: this is exercise ${r.pos} in it`:"Harley's video"):""})()}<ol>${H[e[0]].slice(1).map(c=>`<li>${esc(c)}</li>`).join("")}</ol><a class="vid" href="${yt(H[e[0]][0])}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Watch form videos</a></details>`:""}</div>`}).join("");
+    const sets=Array.from({length:e[2]},(_,s)=>{const on=S.done[`${id}-${s}`];return `<button class="set${on?" on":""}" data-s="${id}-${s}" aria-pressed="${!!on}" aria-label="Satz ${s+1} ${esc(e[0])}">${s+1}×10</button>`}).join("");
+    return `<div class="ex"><span class="i">${j+1}</span><div>${anim(e[0],"sm")}<div class="nm">${esc(e[0])}${e[3]?'<span class="tag">'+esc(e[3])+'</span>':""}</div><div class="mu">${esc(e[1])} · ${e[2]} × 10</div></div><div class="sets">${sets}</div><label class="kg" for="kg-${id}">Gewicht <input id="kg-${id}" data-k="${id}" inputmode="decimal" placeholder="z. B. 30 kg" value="${esc(S.kg[id]||"")}"></label>${H[e[0]]?`<details class="how" data-h="${id}"${openHow.has(id)?" open":""}><summary>So geht's</summary>${anim(e[0],"lg")}${(()=>{const r=reelFor(i,j,e);return r?reelBox(r,r.pos?`Harleys Video: Übung ${r.pos} darin`:"Harleys Video"):""})()}<ol>${H[e[0]].slice(1).map(c=>`<li>${esc(c)}</li>`).join("")}</ol><a class="vid" href="${yt(H[e[0]][0])}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Technik-Videos ansehen</a></details>`:""}</div>`}).join("");
   const max=Math.max(...d.mus.map(m=>m[1]));
   const tot=total(d),dc=doneCount(i);
   sess.insertAdjacentHTML("beforeend",finishHtml(i,dc,tot));
-  side.innerHTML=`<h3>Exercises per muscle</h3>`+d.mus.map(m=>`<div class="bar"><span>${esc(m[0])}</span><span class="tr"><i style="width:${m[1]/max*100}%"></i></span><b>${m[1]}</b></div>`).join("")+
-   `<ul><li>${tot} working sets today, ${dc} done</li><li>10 reps, every set to failure</li><li>He shows these numbers in the split video</li></ul><button class="btn" id="reset">Clear ticks for this day</button>`;
+  side.innerHTML=`<h3>Übungen pro Muskel</h3>`+d.mus.map(m=>`<div class="bar"><span>${esc(m[0])}</span><span class="tr"><i style="width:${m[1]/max*100}%"></i></span><b>${m[1]}</b></div>`).join("")+
+   `<ul><li>${tot} Arbeitssätze heute, ${dc} erledigt</li><li>10 Wiederholungen, jeder Satz bis zum Versagen</li><li>Die Zahlen oben zeigt er so im Split-Video</li></ul><button class="btn" id="reset">Haken für diesen Tag löschen</button>`;
 }
 function finishHtml(i,dc,tot){
   const t=today(),already=S.log.some(e=>e.d===i&&e.at===t);
-  const info=already?"Already ticked off today.":tot?`${dc} of ${tot} sets ticked. Weights stay saved.`:"Easy cycling is enough.";
-  return `<div class="finish"><button class="btn main" id="finish" data-i="${i}">${D[i].rest?"Tick off rest day":"Finish workout"}</button><span>${info}</span></div>`;
+  const info=already?"Heute schon abgehakt.":tot?`${dc} von ${tot} Sätzen abgehakt. Gewichte bleiben gespeichert.`:"Lockeres Radfahren reicht.";
+  return `<div class="finish"><button class="btn main" id="finish" data-i="${i}">${D[i].rest?"Ruhetag abhaken":"Training abschließen"}</button><span>${info}</span></div>`;
 }
 function drawToday(){
   const nx=next(),d=D[nx],r=round(),last=S.log[S.log.length-1];
   todayEl.style.setProperty("--c",col(d.k));
   const segs=D.map((_,i)=>`<i class="${r.has(i)?"f":""}"></i>`).join("");
-  const lastTxt=last?`Last: ${esc(D[last.d].t)} on ${fmt(last.at)}`:"Nothing ticked off yet. Start with Day 1.";
-  todayEl.innerHTML=`<div><div class="lb">Up next</div><div class="big">${d.n}: ${esc(d.t)}</div><div class="sub">${lastTxt} · Round ${roundNo()}, ${r.size} of 7 days</div><div class="segs" aria-hidden="true">${segs}</div></div>${S.day!==nx?`<button class="go" id="go">Open ${d.n}</button>`:""}`;
+  const lastTxt=last?`Zuletzt: ${esc(D[last.d].t)} am ${fmt(last.at)}`:"Noch nichts abgehakt. Los geht's mit Tag 1.";
+  todayEl.innerHTML=`<div><div class="lb">Als Nächstes dran</div><div class="big">${d.n}: ${esc(d.t)}</div><div class="sub">${lastTxt} · Runde ${roundNo()}, ${r.size} von 7 Tagen</div><div class="segs" aria-hidden="true">${segs}</div></div>${S.day!==nx?`<button class="go" id="go">${d.n} öffnen</button>`:""}`;
 }
 function drawHist(){
   const t=today(),now=new Date(),wk=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6);
   const wkS=`${wk.getFullYear()}-${pad(wk.getMonth()+1)}-${pad(wk.getDate())}`;
   const tr=S.log.filter(e=>!D[e.d].rest),last7=tr.filter(e=>e.at>=wkS).length,sets=tr.reduce((a,e)=>a+(e.sets||0),0);
   const rows=S.log.map((e,k)=>({e,k})).reverse().slice(0,60).map(({e,k})=>{const d=D[e.d];
-    return `<li style="--c:${col(d.k)}"><span class="dt">${e.at===t?"Today":fmt(e.at)}</span><span class="nm"><i></i>${d.n}: ${esc(d.t)}</span><span class="ss">${d.rest?"Rest":`${e.sets}/${e.tot} sets`}</span><button class="rm" data-k="${k}" aria-label="Remove ${esc(d.t)} entry">Remove</button></li>`}).join("");
-  hist.innerHTML=`<div class="head" id="history"><h2>History</h2></div><div class="stats"><span class="chip">${tr.length} workout${tr.length===1?"":"s"} total</span><span class="chip">${last7} in the last 7 days</span><span class="chip">${sets} set${sets===1?"":"s"} ticked</span></div>`+(rows?`<ol>${rows}</ol>`:`<p class="empty">Every finished day shows up here with its date.</p>`);
+    return `<li style="--c:${col(d.k)}"><span class="dt">${e.at===t?"Heute":fmt(e.at)}</span><span class="nm"><i></i>${d.n}: ${esc(d.t)}</span><span class="ss">${d.rest?"Pause":`${e.sets}/${e.tot} Sätze`}</span><button class="rm" data-k="${k}" aria-label="Eintrag ${esc(d.t)} entfernen">Entfernen</button></li>`}).join("");
+  hist.innerHTML=`<div class="head" id="history"><h2>Verlauf</h2></div><div class="stats"><span class="chip">${tr.length} Trainings gesamt</span><span class="chip">${last7} in den letzten 7 Tagen</span><span class="chip">${sets} Sätze abgehakt</span></div>`+(rows?`<ol>${rows}</ol>`:`<p class="empty">Hier erscheint jeder abgeschlossene Tag mit Datum.</p>`);
 }
 function render(){drawToday();drawWeek();drawDay();drawHist();loadReels(sess)}
 document.getElementById("fab").addEventListener("click",()=>{const f=document.getElementById("finish");if(f)f.click()});
@@ -348,7 +316,7 @@ sess.addEventListener("click",e=>{if(e.target.id!=="finish")return;const i=+e.ta
   S.day=next();save();render();todayEl.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
 week.addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;S.day=+b.dataset.i;save();render()});
 sess.addEventListener("click",e=>{const b=e.target.closest(".set");if(!b)return;const k=b.dataset.s;S.done[k]=!S.done[k];save();render();const nb=sess.querySelector(`[data-s="${k}"]`);if(nb)nb.focus()});
-const loadReels=root=>root.querySelectorAll(".reel:not(.ld)").forEach(b=>{if(!b.closest("details")||b.closest("details").open){b.classList.add("ld");const f=document.createElement("iframe");f.src="https://www.instagram.com/reel/"+encodeURIComponent(b.dataset.c)+"/embed/";f.loading="lazy";f.title="Harley's Instagram reel";f.setAttribute("allowfullscreen","");b.appendChild(f)}});
+const loadReels=root=>root.querySelectorAll(".reel:not(.ld)").forEach(b=>{if(!b.closest("details")||b.closest("details").open){b.classList.add("ld");const f=document.createElement("iframe");f.src="https://www.instagram.com/reel/"+encodeURIComponent(b.dataset.c)+"/embed/";f.loading="lazy";f.title="Harleys Instagram-Reel";f.setAttribute("allowfullscreen","");b.appendChild(f)}});
 document.addEventListener("toggle",e=>{const d=e.target;if(d.tagName!=="DETAILS")return;if(d.dataset.h!=null){d.open?openHow.add(d.dataset.h):openHow.delete(d.dataset.h)}if(d.open)loadReels(d)},true);
 sess.addEventListener("input",e=>{const t=e.target;if(t.dataset.k==null)return;S.kg[t.dataset.k]=t.value;save()});
 side.addEventListener("click",e=>{if(e.target.id!=="reset")return;Object.keys(S.done).forEach(k=>{if(k.startsWith(S.day+"-"))delete S.done[k]});save();render()});

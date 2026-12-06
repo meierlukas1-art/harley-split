@@ -19,7 +19,7 @@ async function loginToken(pw) {
 async function sha(s) { return hex(await crypto.subtle.digest("SHA-256", enc(s))); }
 
 function page(msg, status) {
-  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#141414"><title>Harley 6-Day Split</title>
+  const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#141414"><title>Harley 6-Tage-Split</title>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#141414;color:#f4f4f4;font:500 16px/1.5 Quicksand,system-ui,sans-serif;padding:24px}
 form{width:min(360px,100%);background:#232323;border-radius:20px;padding:28px 24px}
@@ -28,9 +28,9 @@ h1{font-size:26px;margin:0 0 4px}p{margin:0 0 18px;color:#a3a3a3;font-size:15px}
 input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid #3a3a3a;background:#141414;color:#f4f4f4;margin-bottom:14px}
 button{width:100%;font:inherit;font-weight:700;font-size:17px;min-height:48px;border:0;border-radius:999px;background:#b3120f;color:#fff;cursor:pointer}
 input:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}.err{color:#ff8a80}</style></head>
-<body><form method="post" action="/login"><div class="av">L</div><h1>Hello Lukas!</h1><p class="${msg ? "err" : ""}">${msg || "Enter your password to open your training plan."}</p>
-<label for="pw" style="position:absolute;left:-9999px">Password</label><input id="pw" name="pw" type="password" autocomplete="current-password" autofocus required>
-<button type="submit">Open</button></form></body></html>`;
+<body><form method="post" action="/login"><div class="av">L</div><h1>Hallo Lukas!</h1><p class="${msg ? "err" : ""}">${msg || "Gib dein Passwort ein, um deinen Trainingsplan zu öffnen."}</p>
+<label for="pw" style="position:absolute;left:-9999px">Passwort</label><input id="pw" name="pw" type="password" autocomplete="current-password" autofocus required>
+<button type="submit">Öffnen</button></form></body></html>`;
   return new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }
 
@@ -44,7 +44,7 @@ export default {
         const t = await loginToken(pw);
         return new Response(null, { status: 303, headers: { Location: "/", "Set-Cookie": `${COOKIE}=${t}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax` } });
       }
-      return page("Wrong password, try again.", 401);
+      return page("Falsches Passwort, versuch es nochmal.", 401);
     }
     if (url.pathname === "/logout") {
       return new Response(null, { status: 303, headers: { Location: "/", "Set-Cookie": `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
