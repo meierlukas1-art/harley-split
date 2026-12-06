@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Harley Split">
-<title>Harley 6-Tage-Split</title>
+<title>Harley 6-Day Split</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -100,19 +100,19 @@ h2{font-size:clamp(28px,3.5vw,38px)}
 <main class="band">
   <div class="top">
     <div>
-      <h1>Harley Spanns 6-Tage-Split</h1>
-      <p>Push, Pull, Legs, aktiver Ruhetag, dann Push B, Pull B, Legs B. Wenige Sätze, jeder bis zum Muskelversagen.</p>
+      <h1>Harley Spann's 6-Day Split</h1>
+      <p>Push, Pull, Legs, active rest day, then Push B, Pull B, Legs B. Few sets, every one taken to failure.</p>
     </div>
     <div class="rules">
-      <span class="chip">Meist 2 × 10</span>
-      <span class="chip">Jeder Satz bis Versagen</span>
-      <span class="chip">7 Übungen pro Tag</span>
+      <span class="chip">Mostly 2 × 10</span>
+      <span class="chip">Every set to failure</span>
+      <span class="chip">7 exercises per day</span>
     </div>
   </div>
 
   <div class="today" id="today" aria-live="polite"></div>
 
-  <div class="week" id="week" role="group" aria-label="Wochentage"></div>
+  <div class="week" id="week" role="group" aria-label="Days of the week"></div>
 
   <div class="grid">
     <section id="session"></section>
@@ -121,64 +121,64 @@ h2{font-size:clamp(28px,3.5vw,38px)}
 
   <section class="hist" id="hist"></section>
 
-  <p class="note">Quelle: seine Reels „My full 6 day workout split“, „Full push workout“, „Full pull workout“, „My full leg day“, „My full pull workout (variation 1 of 2)“, „My full leg workout“ und „Training abs the right way“ auf <a href="https://www.instagram.com/harleyalexanderr/">@harleyalexanderr</a>. Pull B und Legs B kommen aus seinen zweiten Pull- und Leg-Videos. Laut den Muskelzahlen im Split-Video fehlt dort je eine Übung; diese Ergänzungen sind mit „nicht im Video“ markiert. Für Push B gibt es kein eigenes Video: dort stehen seine Push-A-Übungen in der B-Reihenfolge. Haken, Gewichte und Verlauf bleiben in diesem Browser gespeichert, also immer auf demselben Gerät öffnen.</p>
+  <p class="note">Source: his reels "My full 6 day workout split", "Full push workout", "Full pull workout", "My full leg day", "My full pull workout (variation 1 of 2)", "My full leg workout" and "Training abs the right way" on <a href="https://www.instagram.com/harleyalexanderr/">@harleyalexanderr</a>. Pull B and Legs B come from his second pull and leg videos. Going by the muscle counts in the split video, each is missing one exercise; those additions are marked "not in video". Push B has no video of its own: it lists his Push A exercises in the B order. Ticks, weights and history are saved in this browser, so always open it on the same device.</p>
 </main>
 
 <script>
 {
 const D=[
- {k:"push",t:"Push A",n:"Tag 1",src:"Aus „Full push workout“",mus:[["Brust",3],["Schulter",2],["Trizeps",2],["Bauch",1]],ex:[
-  ["Kurzhantel-Bankdrücken, Ellbogen ausgestellt","Brust",2],
-  ["Schulterdrücken an der Multipresse","Schulter",2],
-  ["Schrägbankdrücken, neutraler Griff (Maschine)","Brust",2],
-  ["Einarmiges Trizepsdrücken am Kabel mit Manschette","Trizeps",2],
-  ["Seitheben an der Maschine","Schulter",2],
-  ["Skull Crushers (SZ-Stange)","Trizeps",2],
-  ["Butterfly (Pec Deck)","Brust",1],
-  ["Kabel-Crunch kniend","Bauch",2,"aus „Training abs“, Sätze geschätzt"]]},
- {k:"pull",t:"Pull A",n:"Tag 2",src:"Aus „Full pull workout“",mus:[["Latissimus",2],["Oberer Rücken",2],["Hintere Schulter",1],["Bizeps",2]],ex:[
-  ["T-Bar-Rudern","Oberer Rücken",2],
-  ["Latziehen","Latissimus",2],
-  ["Scott-Curls (Maschine)","Bizeps",3],
-  ["Reverse Butterfly","Hintere Schulter",3],
-  ["Kurzhantel-Hammercurls","Bizeps",2],
-  ["Shrugs mit Kurzhanteln","Oberer Rücken",2],
-  ["Einarmiges Rudern an der Maschine","Latissimus",1]]},
- {k:"legs",t:"Legs A",n:"Tag 3",src:"Aus „My full leg day“",mus:[["Beinbeuger",2],["Gesäß",1],["Quadrizeps",2],["Adduktoren",1],["Waden",2]],ex:[
-  ["Wadenheben sitzend","Waden",2],
-  ["Wadenheben stehend","Waden",2],
-  ["Beinstrecker","Quadrizeps",2],
-  ["Pendulum Squat","Quadrizeps",2],
-  ["Beinbeuger sitzend","Beinbeuger",2],
-  ["Hip Extension (Rückenstrecker-Maschine)","Gesäß / Beinbeuger",2],
-  ["Adduktoren-Maschine","Adduktoren",2]]},
- {k:"rest",t:"Aktive Pause",n:"Tag 4",src:"Aus „My full 6 day workout split“",rest:true},
- {k:"push",t:"Push B",n:"Tag 5",src:"Nur Struktur aus dem Split-Video",mus:[["Schulter",2],["Brust",3],["Trizeps",2],["Bauch",1]],ex:[
-  ["Schulterdrücken an der Multipresse","Schulter",2,"nicht im Video"],
-  ["Seitheben an der Maschine","Schulter",2,"nicht im Video"],
-  ["Schrägbankdrücken, neutraler Griff (Maschine)","Brust",2,"nicht im Video"],
-  ["Kurzhantel-Bankdrücken, Ellbogen ausgestellt","Brust",2,"nicht im Video"],
-  ["Butterfly (Pec Deck)","Brust",2,"nicht im Video"],
-  ["Skull Crushers (SZ-Stange)","Trizeps",2,"nicht im Video"],
-  ["Einarmiges Trizepsdrücken am Kabel mit Manschette","Trizeps",2,"nicht im Video"],
-  ["Kabel-Crunch kniend","Bauch",2,"aus „Training abs“, Sätze geschätzt"]]},
- {k:"pull",t:"Pull B",n:"Tag 6",src:"Aus „My full pull workout (variation 1 of 2)“",mus:[["Oberer Rücken",2],["Latissimus",2],["Bizeps",2],["Hintere Schulter",1]],ex:[
-  ["Latziehen","Latissimus",2],
-  ["Rudern für den oberen Rücken (Maschine)","Oberer Rücken",2],
-  ["Kurzhantel-Curls auf der Schrägbank","Bizeps",2],
-  ["Shrugs mit Brustauflage","Oberer Rücken",2],
-  ["Hammercurls am Kabel (Seil)","Bizeps",2],
-  ["Reverse Flys am Kabel","Hintere Schulter",2],
-  ["Einarmiges Rudern an der Maschine","Latissimus",2,"nicht im Video"]]},
- {k:"legs",t:"Legs B",n:"Tag 7",src:"Aus „My full leg workout“",mus:[["Quadrizeps",3],["Beinbeuger",1],["Adduktoren",1],["Waden",2],["Gesäß",1]],ex:[
-  ["Rumänisches Kreuzheben, gestreckte Beine (SLDL)","Gesäß / Beinbeuger",2],
-  ["Wadenheben stehend","Waden",3],
-  ["Beinbeuger liegend","Beinbeuger",2],
-  ["Beinstrecker einbeinig","Quadrizeps",2],
-  ["Hackenschmidt-Kniebeuge (Hack Squat)","Quadrizeps",2],
-  ["Adduktoren-Maschine","Adduktoren",3],
-  ["Pendulum Squat","Quadrizeps",2,"nicht im Video"],
-  ["Wadenheben sitzend","Waden",2,"nicht im Video"]]}
+ {k:"push",t:"Push A",n:"Day 1",src:"From "Full push workout"",mus:[["Chest",3],["Shoulders",2],["Triceps",2],["Abs",1]],ex:[
+  ["Dumbbell bench press, elbows flared","Chest",2],
+  ["Smith machine shoulder press","Shoulders",2],
+  ["Incline press, neutral grip (machine)","Chest",2],
+  ["Single-arm cable triceps pushdown with cuff","Triceps",2],
+  ["Machine lateral raise","Shoulders",2],
+  ["Skull crushers (EZ bar)","Triceps",2],
+  ["Pec deck fly","Chest",1],
+  ["Kneeling cable crunch","Abs",2,"from "Training abs", sets estimated"]]},
+ {k:"pull",t:"Pull A",n:"Day 2",src:"From "Full pull workout"",mus:[["Lats",2],["Upper back",2],["Rear delts",1],["Biceps",2]],ex:[
+  ["T-bar row","Upper back",2],
+  ["Lat pulldown","Lats",2],
+  ["Preacher curl (machine)","Biceps",3],
+  ["Reverse pec deck","Rear delts",3],
+  ["Dumbbell hammer curl","Biceps",2],
+  ["Dumbbell shrugs","Upper back",2],
+  ["Single-arm machine row","Lats",1]]},
+ {k:"legs",t:"Legs A",n:"Day 3",src:"From "My full leg day"",mus:[["Hamstrings",2],["Glutes",1],["Quads",2],["Adductors",1],["Calves",2]],ex:[
+  ["Seated calf raise","Calves",2],
+  ["Standing calf raise","Calves",2],
+  ["Leg extension","Quads",2],
+  ["Pendulum Squat","Quads",2],
+  ["Seated leg curl","Hamstrings",2],
+  ["Hip extension (back extension machine)","Glutes / hamstrings",2],
+  ["Adductor machine","Adductors",2]]},
+ {k:"rest",t:"Active rest",n:"Day 4",src:"From "My full 6 day workout split"",rest:true},
+ {k:"push",t:"Push B",n:"Day 5",src:"Only the structure from the split video",mus:[["Shoulders",2],["Chest",3],["Triceps",2],["Abs",1]],ex:[
+  ["Smith machine shoulder press","Shoulders",2,"not in video"],
+  ["Machine lateral raise","Shoulders",2,"not in video"],
+  ["Incline press, neutral grip (machine)","Chest",2,"not in video"],
+  ["Dumbbell bench press, elbows flared","Chest",2,"not in video"],
+  ["Pec deck fly","Chest",2,"not in video"],
+  ["Skull crushers (EZ bar)","Triceps",2,"not in video"],
+  ["Single-arm cable triceps pushdown with cuff","Triceps",2,"not in video"],
+  ["Kneeling cable crunch","Abs",2,"from "Training abs", sets estimated"]]},
+ {k:"pull",t:"Pull B",n:"Day 6",src:"From "My full pull workout (variation 1 of 2)"",mus:[["Upper back",2],["Lats",2],["Biceps",2],["Rear delts",1]],ex:[
+  ["Lat pulldown","Lats",2],
+  ["Upper back row (machine)","Upper back",2],
+  ["Incline dumbbell curl","Biceps",2],
+  ["Chest-supported shrugs","Upper back",2],
+  ["Cable rope hammer curl","Biceps",2],
+  ["Cable reverse fly","Rear delts",2],
+  ["Single-arm machine row","Lats",2,"not in video"]]},
+ {k:"legs",t:"Legs B",n:"Day 7",src:"From "My full leg workout"",mus:[["Quads",3],["Hamstrings",1],["Adductors",1],["Calves",2],["Glutes",1]],ex:[
+  ["Stiff-leg deadlift (SLDL)","Glutes / hamstrings",2],
+  ["Standing calf raise","Calves",3],
+  ["Lying leg curl","Hamstrings",2],
+  ["Single-leg leg extension","Quads",2],
+  ["Hack squat","Quads",2],
+  ["Adductor machine","Adductors",3],
+  ["Pendulum Squat","Quads",2,"not in video"],
+  ["Seated calf raise","Calves",2,"not in video"]]}
 ];
 const KEY="harley-split-v1";
 let S={day:0,done:{},kg:{},log:[]};
@@ -186,8 +186,8 @@ try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catc
 if(!Array.isArray(S.log))S.log=[];
 const pad=n=>String(n).padStart(2,"0");
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
-const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
-const fmt=s=>{const [y,m,d]=s.split("-").map(Number);const t=new Date(y,m-1,d);return `${WD[t.getDay()]}, ${d}.${m}.`};
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const fmt=s=>{const [y,m,d]=s.split("-").map(Number);const t=new Date(y,m-1,d);return `${WD[t.getDay()]} ${d}/${m}`};
 const next=()=>S.log.length?(S.log[S.log.length-1].d+1)%7:0;
 const round=()=>{const r=new Set(),L=S.log;if(!L.length||L[L.length-1].d===6)return r;let p=7;for(let k=L.length-1;k>=0;k--){const d=L[k].d;if(d<p){r.add(d);p=d}else break}return r};
 const roundNo=()=>S.log.filter(e=>e.d===6).length+1;
@@ -202,48 +202,48 @@ const week=document.getElementById("week"),sess=document.getElementById("session
 function drawWeek(){
   const r=round(),nx=next();
   week.innerHTML=D.map((d,i)=>{const tot=total(d),dc=doneCount(i),fin=r.has(i);
-    const sub=d.rest?"Rad, locker":`${d.ex.length} Übungen`;
-    const badge=fin?`<span class="done">✓ erledigt</span>`:i===nx?`<span class="nx">Heute</span>`:tot&&dc?`<span class="done">${dc}/${tot}</span>`:"";
-    return `<button class="day ${d.k}${fin?" fin":""}" data-i="${i}" aria-pressed="${i===S.day}" aria-label="${d.n} ${esc(d.t)}${fin?", erledigt":i===nx?", heute dran":""}"><span class="n">${d.n}</span>${badge}<span><span class="t">${esc(d.t)}</span><br><span class="s">${sub}</span></span></button>`}).join("");
+    const sub=d.rest?"Easy cycling":`${d.ex.length} exercises`;
+    const badge=fin?`<span class="done">✓ done</span>`:i===nx?`<span class="nx">Today</span>`:tot&&dc?`<span class="done">${dc}/${tot}</span>`:"";
+    return `<button class="day ${d.k}${fin?" fin":""}" data-i="${i}" aria-pressed="${i===S.day}" aria-label="${d.n} ${esc(d.t)}${fin?", done":i===nx?", up today":""}"><span class="n">${d.n}</span>${badge}<span><span class="t">${esc(d.t)}</span><br><span class="s">${sub}</span></span></button>`}).join("");
 }
 function drawDay(){
   const i=S.day,d=D[i];
   if(d.rest){
-    sess.innerHTML=`<div class="head"><h2>${d.n}: ${esc(d.t)}</h2><span class="src">${esc(d.src)}</span></div><div class="rest-box">Kein Krafttraining. Im Video sitzt er auf dem Ergometer: lockeres Radfahren, damit du dich erholst und trotzdem in Bewegung bleibst.</div>`;
+    sess.innerHTML=`<div class="head"><h2>${d.n}: ${esc(d.t)}</h2><span class="src">${esc(d.src)}</span></div><div class="rest-box">No weights. In the video he is on the bike: easy cycling so you recover and still keep moving.</div>`;
     sess.style.setProperty("--c",col(d.k));sess.insertAdjacentHTML("beforeend",finishHtml(i,0,0));
-    side.innerHTML=`<h3>Warum ein Ruhetag?</h3><p style="margin:0;font-size:15px">Nach drei harten Tagen bis zum Versagen braucht der Körper Erholung. Danach startet der B-Block mit einer anderen Reihenfolge der Übungen.</p>`;
+    side.innerHTML=`<h3>Why a rest day?</h3><p style="margin:0;font-size:15px">After three hard days to failure your body needs to recover. Then the B block starts with the exercises in a different order.</p>`;
     return;
   }
   sess.style.setProperty("--c",col(d.k));side.style.setProperty("--c",col(d.k));
   sess.innerHTML=`<div class="head"><h2>${d.n}: ${esc(d.t)}</h2><span class="src">${esc(d.src)}</span></div>`+
    d.ex.map((e,j)=>{const id=`${i}-${j}`;
-    const sets=Array.from({length:e[2]},(_,s)=>{const on=S.done[`${id}-${s}`];return `<button class="set${on?" on":""}" data-s="${id}-${s}" aria-pressed="${!!on}" aria-label="Satz ${s+1} ${esc(e[0])}">${s+1}×10</button>`}).join("");
-    return `<div class="ex"><span class="i">${j+1}</span><div><div class="nm">${esc(e[0])}${e[3]?'<span class="tag">'+esc(e[3])+'</span>':""}</div><div class="mu">${esc(e[1])} · ${e[2]} × 10</div></div><div class="sets">${sets}</div><label class="kg" for="kg-${id}">Gewicht <input id="kg-${id}" data-k="${id}" inputmode="decimal" placeholder="z. B. 30 kg" value="${esc(S.kg[id]||"")}"></label></div>`}).join("");
+    const sets=Array.from({length:e[2]},(_,s)=>{const on=S.done[`${id}-${s}`];return `<button class="set${on?" on":""}" data-s="${id}-${s}" aria-pressed="${!!on}" aria-label="Set ${s+1} ${esc(e[0])}">${s+1}×10</button>`}).join("");
+    return `<div class="ex"><span class="i">${j+1}</span><div><div class="nm">${esc(e[0])}${e[3]?'<span class="tag">'+esc(e[3])+'</span>':""}</div><div class="mu">${esc(e[1])} · ${e[2]} × 10</div></div><div class="sets">${sets}</div><label class="kg" for="kg-${id}">Weight <input id="kg-${id}" data-k="${id}" inputmode="decimal" placeholder="e.g. 30 kg" value="${esc(S.kg[id]||"")}"></label></div>`}).join("");
   const max=Math.max(...d.mus.map(m=>m[1]));
   const tot=total(d),dc=doneCount(i);
   sess.insertAdjacentHTML("beforeend",finishHtml(i,dc,tot));
-  side.innerHTML=`<h3>Übungen pro Muskel</h3>`+d.mus.map(m=>`<div class="bar"><span>${esc(m[0])}</span><span class="tr"><i style="width:${m[1]/max*100}%"></i></span><b>${m[1]}</b></div>`).join("")+
-   `<ul><li>${tot} Arbeitssätze heute, ${dc} erledigt</li><li>10 Wiederholungen, jeder Satz bis zum Versagen</li><li>Die Zahlen oben zeigt er so im Split-Video</li></ul><button class="btn" id="reset">Haken für diesen Tag löschen</button>`;
+  side.innerHTML=`<h3>Exercises per muscle</h3>`+d.mus.map(m=>`<div class="bar"><span>${esc(m[0])}</span><span class="tr"><i style="width:${m[1]/max*100}%"></i></span><b>${m[1]}</b></div>`).join("")+
+   `<ul><li>${tot} working sets today, ${dc} done</li><li>10 reps, every set to failure</li><li>He shows these numbers in the split video</li></ul><button class="btn" id="reset">Clear ticks for this day</button>`;
 }
 function finishHtml(i,dc,tot){
   const t=today(),already=S.log.some(e=>e.d===i&&e.at===t);
-  const info=already?"Heute schon abgehakt.":tot?`${dc} von ${tot} Sätzen abgehakt. Gewichte bleiben gespeichert.`:"Lockeres Radfahren reicht.";
-  return `<div class="finish"><button class="btn main" id="finish" data-i="${i}">${D[i].rest?"Ruhetag abhaken":"Training abschließen"}</button><span>${info}</span></div>`;
+  const info=already?"Already ticked off today.":tot?`${dc} of ${tot} sets ticked. Weights stay saved.`:"Easy cycling is enough.";
+  return `<div class="finish"><button class="btn main" id="finish" data-i="${i}">${D[i].rest?"Tick off rest day":"Finish workout"}</button><span>${info}</span></div>`;
 }
 function drawToday(){
   const nx=next(),d=D[nx],r=round(),last=S.log[S.log.length-1];
   todayEl.style.setProperty("--c",col(d.k));
   const segs=D.map((_,i)=>`<i class="${r.has(i)?"f":""}"></i>`).join("");
-  const lastTxt=last?`Zuletzt: ${esc(D[last.d].t)} am ${fmt(last.at)}`:"Noch nichts abgehakt. Los geht's mit Tag 1.";
-  todayEl.innerHTML=`<div><div class="lb">Als Nächstes dran</div><div class="big">${d.n}: ${esc(d.t)}</div><div class="sub">${lastTxt} · Runde ${roundNo()}, ${r.size} von 7 Tagen</div><div class="segs" aria-hidden="true">${segs}</div></div>${S.day!==nx?`<button class="go" id="go">${d.n} öffnen</button>`:""}`;
+  const lastTxt=last?`Last: ${esc(D[last.d].t)} on ${fmt(last.at)}`:"Nothing ticked off yet. Start with Day 1.";
+  todayEl.innerHTML=`<div><div class="lb">Up next</div><div class="big">${d.n}: ${esc(d.t)}</div><div class="sub">${lastTxt} · Round ${roundNo()}, ${r.size} of 7 days</div><div class="segs" aria-hidden="true">${segs}</div></div>${S.day!==nx?`<button class="go" id="go">Open ${d.n}</button>`:""}`;
 }
 function drawHist(){
   const t=today(),now=new Date(),wk=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6);
   const wkS=`${wk.getFullYear()}-${pad(wk.getMonth()+1)}-${pad(wk.getDate())}`;
   const tr=S.log.filter(e=>!D[e.d].rest),last7=tr.filter(e=>e.at>=wkS).length,sets=tr.reduce((a,e)=>a+(e.sets||0),0);
   const rows=S.log.map((e,k)=>({e,k})).reverse().slice(0,60).map(({e,k})=>{const d=D[e.d];
-    return `<li style="--c:${col(d.k)}"><span class="dt">${e.at===t?"Heute":fmt(e.at)}</span><span class="nm"><i></i>${d.n}: ${esc(d.t)}</span><span class="ss">${d.rest?"Pause":`${e.sets}/${e.tot} Sätze`}</span><button class="rm" data-k="${k}" aria-label="Eintrag ${esc(d.t)} entfernen">Entfernen</button></li>`}).join("");
-  hist.innerHTML=`<div class="head"><h2>Verlauf</h2></div><div class="stats"><span class="chip">${tr.length} Trainings gesamt</span><span class="chip">${last7} in den letzten 7 Tagen</span><span class="chip">${sets} Sätze abgehakt</span></div>`+(rows?`<ol>${rows}</ol>`:`<p class="empty">Hier erscheint jeder abgeschlossene Tag mit Datum.</p>`);
+    return `<li style="--c:${col(d.k)}"><span class="dt">${e.at===t?"Today":fmt(e.at)}</span><span class="nm"><i></i>${d.n}: ${esc(d.t)}</span><span class="ss">${d.rest?"Rest":`${e.sets}/${e.tot} sets`}</span><button class="rm" data-k="${k}" aria-label="Remove ${esc(d.t)} entry">Remove</button></li>`}).join("");
+  hist.innerHTML=`<div class="head"><h2>History</h2></div><div class="stats"><span class="chip">${tr.length} workouts total</span><span class="chip">${last7} in the last 7 days</span><span class="chip">${sets} sets ticked</span></div>`+(rows?`<ol>${rows}</ol>`:`<p class="empty">Every finished day shows up here with its date.</p>`);
 }
 function render(){drawToday();drawWeek();drawDay();drawHist()}
 todayEl.addEventListener("click",e=>{if(e.target.id!=="go")return;S.day=next();save();render()});
