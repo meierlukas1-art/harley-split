@@ -91,6 +91,17 @@ h2{font-size:clamp(28px,3.5vw,38px)}
 .hist .rm:focus-visible{outline:3px solid var(--ink)}
 .hist .empty{color:var(--mute);padding:14px 0;border-top:1px solid var(--line)}
 @media(max-width:480px){.hist li{grid-template-columns:minmax(0,1fr) auto}.hist .ss{grid-column:1}.hist .rm{grid-row:1/3;grid-column:2}}
+.how{grid-column:2/4;background:var(--card);border-radius:14px;padding:0 14px}
+.how summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"+";margin-left:auto;color:var(--mute);font-size:20px}
+.how[open] summary::after{content:"−"}
+.how ol{margin:0 0 10px;padding-left:20px;font-size:15px;color:var(--ink)}
+.how li{margin:4px 0}
+.vid{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:10px;padding:0 16px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.vid svg{width:18px;height:18px}
+.how summary:focus-visible,.vid:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:480px){.how{grid-column:1/3}}
 .app{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px max(5vw,16px) 0;border-bottom:1px solid var(--line)}
 .app .in{max-width:1240px;margin:0 auto}
 .hi{display:flex;align-items:center;gap:12px}
@@ -201,6 +212,40 @@ const D=[
   ["Pendulum Squat","Quads",2,"not in video"],
   ["Seated calf raise","Calves",2,"not in video"]]}
 ];
+const H={
+"Dumbbell bench press, elbows flared":["dumbbell bench press","Shoulder blades pulled back and down, slight arch.","Lower the dumbbells slowly to chest level with elbows flared to about 70°.","Press up and slightly in, stop just short of lockout."],
+"Smith machine shoulder press":["smith machine shoulder press","Bench upright, bar lined up just in front of your face.","Lower to about chin height, elbows under the bar.","Press up without locking out hard; keep your back on the pad."],
+"Incline press, neutral grip (machine)":["incline machine press neutral grip","Seat so the handles start at upper chest height.","Keep chest up and shoulders down against the pad.","Press out, control the way back for a deep stretch."],
+"Single-arm cable triceps pushdown with cuff":["single arm cable tricep pushdown cuff","Cuff on the wrist, elbow pinned to your side.","Only the forearm moves: push down to full extension.","Let it come up slowly until the elbow is fully bent."],
+"Machine lateral raise":["machine lateral raise","Pads on the outside of the arms, shoulders down.","Lead with the elbows, raise to shoulder height.","Lower slowly, don't swing with your body."],
+"Skull crushers (EZ bar)":["ez bar skull crusher","Arms slightly angled back over your head, not straight up.","Bend only at the elbow, lower the bar behind your forehead.","Extend fully; keep the elbows from flaring out."],
+"Pec deck fly":["pec deck fly","Handles at chest height, chest proud, shoulders back.","Bring the hands together in a wide arc, squeeze the chest.","Open slowly for a big stretch without shrugging."],
+"Kneeling cable crunch":["kneeling cable crunch","Kneel, rope beside your head, hips stay fixed.","Curl the ribs down towards the pelvis, round the spine.","Don't pull with the arms or sit back on the heels."],
+"T-bar row":["t bar row","Hinge forward, flat back, chest over the bar.","Row towards the lower chest, drive the elbows back.","Lower until the arms are straight, no jerking."],
+"Lat pulldown":["lat pulldown","Grip a bit wider than shoulders, thighs locked under the pad.","Pull the bar to the upper chest, elbows down and back.","Let it rise slowly for a full stretch at the top."],
+"Preacher curl (machine)":["machine preacher curl","Armpits tight to the pad, arms fully on it.","Curl up without lifting the elbows off the pad.","Lower all the way down slowly, that is the hard part."],
+"Reverse pec deck":["reverse pec deck rear delt","Chest on the pad, arms long, slight bend in the elbows.","Sweep the arms out and back, lead with the pinkies.","Don't squeeze the shoulder blades; let the rear delts do it."],
+"Dumbbell hammer curl":["dumbbell hammer curl","Palms face each other the whole time.","Elbows stay at your sides, curl up to the shoulder.","Lower under control, no swinging."],
+"Dumbbell shrugs":["dumbbell shrug","Stand tall, dumbbells at your sides.","Shrug straight up towards the ears, pause at the top.","Lower slowly; don't roll the shoulders."],
+"Single-arm machine row":["single arm machine row","Chest on the pad, reach forward for a full stretch.","Row with the elbow close to the body towards the hip.","Squeeze, then let the weight pull your arm long again."],
+"Seated calf raise":["seated calf raise","Balls of the feet on the edge, pad on the lower thighs.","Drop the heels as low as you can and pause.","Push up as high as possible, no bouncing."],
+"Standing calf raise":["standing calf raise","Legs straight, balls of the feet on the edge.","Full stretch at the bottom with a short pause.","Rise up to the tips of the toes, lower slowly."],
+"Leg extension":["leg extension","Knee lined up with the machine's pivot, back on the pad.","Kick up to fully straight legs and squeeze the quads.","Lower slowly all the way down."],
+"Single-leg leg extension":["single leg leg extension","Same setup as normal leg extensions, one leg at a time.","Straighten fully and squeeze at the top.","Lower slowly; start with your weaker leg."],
+"Pendulum Squat":["pendulum squat","Feet mid-platform, shoulders and back firm on the pads.","Sink as deep as you can, knees travel forward.","Push up through the whole foot, don't lock out hard."],
+"Seated leg curl":["seated leg curl","Knee lined up with the pivot, thigh pad locked tight.","Lean forward a little for a bigger hamstring stretch.","Curl all the way under, return slowly."],
+"Lying leg curl":["lying leg curl","Hips pressed into the pad, knees just off the edge.","Curl the heels towards your glutes.","Lower slowly until the legs are almost straight."],
+"Hip extension (back extension machine)":["45 degree hip extension glutes","Pad just below the hip bone so you can hinge.","Lower with a slightly rounded upper back.","Come up by squeezing the glutes, stop at a straight line."],
+"Adductor machine":["adductor machine","Sit upright, pads on the inside of the knees.","Start wide for a stretch, squeeze the legs together.","Open slowly, don't let the weights slam."],
+"Upper back row (machine)":["machine row upper back wide grip","Chest on the pad, wide grip, elbows flared out.","Row the elbows back and out to shoulder height.","Reach forward to stretch the upper back."],
+"Incline dumbbell curl":["incline dumbbell curl","Bench at about 45°, arms hanging straight down.","Curl up without moving the elbows forward.","Lower all the way for a full biceps stretch."],
+"Chest-supported shrugs":["chest supported shrug","Lie chest down on an incline bench, arms hanging.","Shrug up and slightly back towards the ears.","Pause at the top, lower slowly."],
+"Cable rope hammer curl":["cable rope hammer curl","Rope on a low pulley, palms facing each other.","Elbows at your sides, curl up to the shoulders.","Lower slowly, keep tension on the cable."],
+"Cable reverse fly":["cable reverse fly","Cables crossed at shoulder height, arms almost straight.","Pull the hands out wide and back.","Return slowly; keep the shoulders down."],
+"Stiff-leg deadlift (SLDL)":["stiff leg deadlift","Knees almost straight, bar close to the legs.","Push the hips back until you feel a strong hamstring stretch.","Drive the hips forward to stand up, back stays flat."],
+"Hack squat":["hack squat","Feet shoulder width, back flat on the pad.","Go down deep with control, knees follow the toes.","Push up through the whole foot."]};
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q+" proper form");
+const openHow=new Set();
 const KEY="harley-split-v1";
 let S={day:0,done:{},kg:{},log:[]};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
@@ -239,7 +284,7 @@ function drawDay(){
   sess.innerHTML=`<div class="head"><h2>${d.n}: ${esc(d.t)}</h2><span class="src">${esc(d.src)}</span></div>`+
    d.ex.map((e,j)=>{const id=`${i}-${j}`;
     const sets=Array.from({length:e[2]},(_,s)=>{const on=S.done[`${id}-${s}`];return `<button class="set${on?" on":""}" data-s="${id}-${s}" aria-pressed="${!!on}" aria-label="Set ${s+1} ${esc(e[0])}">${s+1}×10</button>`}).join("");
-    return `<div class="ex"><span class="i">${j+1}</span><div><div class="nm">${esc(e[0])}${e[3]?'<span class="tag">'+esc(e[3])+'</span>':""}</div><div class="mu">${esc(e[1])} · ${e[2]} × 10</div></div><div class="sets">${sets}</div><label class="kg" for="kg-${id}">Weight <input id="kg-${id}" data-k="${id}" inputmode="decimal" placeholder="e.g. 30 kg" value="${esc(S.kg[id]||"")}"></label></div>`}).join("");
+    return `<div class="ex"><span class="i">${j+1}</span><div><div class="nm">${esc(e[0])}${e[3]?'<span class="tag">'+esc(e[3])+'</span>':""}</div><div class="mu">${esc(e[1])} · ${e[2]} × 10</div></div><div class="sets">${sets}</div><label class="kg" for="kg-${id}">Weight <input id="kg-${id}" data-k="${id}" inputmode="decimal" placeholder="e.g. 30 kg" value="${esc(S.kg[id]||"")}"></label>${H[e[0]]?`<details class="how" data-h="${id}"${openHow.has(id)?" open":""}><summary>How to do it</summary><ol>${H[e[0]].slice(1).map(c=>`<li>${esc(c)}</li>`).join("")}</ol><a class="vid" href="${yt(H[e[0]][0])}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Watch form videos</a></details>`:""}</div>`}).join("");
   const max=Math.max(...d.mus.map(m=>m[1]));
   const tot=total(d),dc=doneCount(i);
   sess.insertAdjacentHTML("beforeend",finishHtml(i,dc,tot));
@@ -279,6 +324,7 @@ sess.addEventListener("click",e=>{if(e.target.id!=="finish")return;const i=+e.ta
   S.day=next();save();render();todayEl.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
 week.addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;S.day=+b.dataset.i;save();render()});
 sess.addEventListener("click",e=>{const b=e.target.closest(".set");if(!b)return;const k=b.dataset.s;S.done[k]=!S.done[k];save();render();const nb=sess.querySelector(`[data-s="${k}"]`);if(nb)nb.focus()});
+sess.addEventListener("toggle",e=>{const d=e.target;if(!d.dataset||d.dataset.h==null)return;d.open?openHow.add(d.dataset.h):openHow.delete(d.dataset.h)},true);
 sess.addEventListener("input",e=>{const t=e.target;if(t.dataset.k==null)return;S.kg[t.dataset.k]=t.value;save()});
 side.addEventListener("click",e=>{if(e.target.id!=="reset")return;Object.keys(S.done).forEach(k=>{if(k.startsWith(S.day+"-"))delete S.done[k]});save();render()});
 render();
