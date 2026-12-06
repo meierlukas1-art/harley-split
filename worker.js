@@ -1,12 +1,22 @@
 // Password gate for the Harley split page.
-// Set the password in Cloudflare: Settings > Variables and Secrets > Add > Secret, name PASSWORD.
+// Only one-way hashes are stored here; the password itself is not in this repo.
 const COOKIE = "hs";
+const SALT = "922b6bb110d5d8222cb645324e72522e";
+const PW_HASH = "dde03fc2a9ade8b777894ceab26b9a9e2724554835ca9fb0502386477f36a395";
+const TOKEN_HASH = "df9b1d24a8ec6990735a7b3b890bac34ff07242d555ae5dc76d1dc4fb0b23707";
+const enc = s => new TextEncoder().encode(s);
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+const unhex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
 
-async function token(pw) {
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode("harley-split-login-v1"));
-  return [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, "0")).join("");
+async function pwHash(pw) {
+  const key = await crypto.subtle.importKey("raw", enc(pw), "PBKDF2", false, ["deriveBits"]);
+  return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: unhex(SALT), iterations: 100000, hash: "SHA-256" }, key, 256));
 }
+async function loginToken(pw) {
+  const key = await crypto.subtle.importKey("raw", enc(pw), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", key, enc("harley-split-login-v1")));
+}
+async function sha(s) { return hex(await crypto.subtle.digest("SHA-256", enc(s))); }
 
 function page(msg, status) {
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#141414"><title>Harley 6-Day Split</title>
@@ -26,22 +36,21 @@ input:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2
 
 export default {
   async fetch(req, env) {
-    const pw = env.PASSWORD;
-    if (!pw) return page("No password set yet. Add the secret PASSWORD in Cloudflare.", 503);
     const url = new URL(req.url);
-    const good = await token(pw);
     if (url.pathname === "/login" && req.method === "POST") {
       const form = await req.formData();
-      if (form.get("pw") === pw) {
-        return new Response(null, { status: 303, headers: { Location: "/", "Set-Cookie": `${COOKIE}=${good}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax` } });
+      const pw = String(form.get("pw") || "");
+      if (pw && (await pwHash(pw)) === PW_HASH) {
+        const t = await loginToken(pw);
+        return new Response(null, { status: 303, headers: { Location: "/", "Set-Cookie": `${COOKIE}=${t}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax` } });
       }
       return page("Wrong password, try again.", 401);
     }
     if (url.pathname === "/logout") {
       return new Response(null, { status: 303, headers: { Location: "/", "Set-Cookie": `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
     }
-    const cookies = (req.headers.get("Cookie") || "").split(/;\s*/);
-    if (!cookies.includes(`${COOKIE}=${good}`)) return page("", 401);
+    const c = (req.headers.get("Cookie") || "").split(/;\s*/).find(x => x.startsWith(COOKIE + "="));
+    if (!c || (await sha(c.slice(COOKIE.length + 1))) !== TOKEN_HASH) return page("", 401);
     const res = await env.ASSETS.fetch(req);
     const out = new Response(res.body, res);
     out.headers.set("Cache-Control", "no-store");
