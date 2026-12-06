@@ -102,6 +102,10 @@ h2{font-size:clamp(28px,3.5vw,38px)}
 .vid svg{width:18px;height:18px}
 .how summary:focus-visible,.vid:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(max-width:480px){.how{grid-column:1/3}}
+.reel{margin:2px 0 12px}
+.reel .rl{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.reel iframe{display:block;width:100%;max-width:400px;height:min(640px,150vw);border:0;border-radius:14px;background:#000}
+.split-how{margin-top:14px;max-width:440px}
 .app{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px max(5vw,16px) 0;border-bottom:1px solid var(--line)}
 .app .in{max-width:1240px;margin:0 auto}
 .hi{display:flex;align-items:center;gap:12px}
@@ -136,6 +140,7 @@ h2{font-size:clamp(28px,3.5vw,38px)}
     <span class="chip">Every set to failure</span>
     <span class="chip">7 exercises per day</span>
   </div>
+  <details class="how split-how"><summary>Watch Harley explain the split</summary><div class="reel" data-c="DgKeE9Viy8C"></div></details>
 
   <div class="today" id="today" aria-live="polite"></div>
 
@@ -246,6 +251,15 @@ const H={
 "Hack squat":["hack squat","Feet shoulder width, back flat on the pad.","Go down deep with control, knees follow the toes.","Push up through the whole foot."]};
 const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q+" proper form");
 const openHow=new Set();
+/* Harley's own reels (Instagram codes). Empty = not sent yet. */
+const REEL={split:"DgKeE9Viy8C",pushA:"",pullA:"",legsA:"",pullB:"",legsB:"",abs:""};
+const DAYREEL=["pushA","pullA","legsA","split","pushA","pullB","legsB"];
+const reelFor=(i,j,e)=>{
+  if(e[0]==="Kneeling cable crunch")return REEL.abs?{c:REEL.abs,pos:0}:null;
+  if(e[3]&&e[3].startsWith("not in video"))return null;
+  if(i===4){const k=D[0].ex.findIndex(x=>x[0]===e[0]);return REEL.pushA&&k>=0?{c:REEL.pushA,pos:k+1}:null}
+  const c=REEL[DAYREEL[i]];return c?{c,pos:j+1}:null};
+const reelBox=(r,label)=>`<div class="reel" data-c="${esc(r.c)}"><p class="rl">${label}</p></div>`;
 const KEY="harley-split-v1";
 let S={day:0,done:{},kg:{},log:[]};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
@@ -275,7 +289,7 @@ function drawWeek(){
 function drawDay(){
   const i=S.day,d=D[i];
   if(d.rest){
-    sess.innerHTML=`<div class="head"><h2>${d.n}: ${esc(d.t)}</h2><span class="src">${esc(d.src)}</span></div><div class="rest-box">No weights. In the video he is on the bike: easy cycling so you recover and still keep moving.</div>`;
+    sess.innerHTML=`<div class="head"><h2>${d.n}: ${esc(d.t)}</h2><span class="src">${esc(d.src)}</span></div><div class="rest-box">No weights. In the video he is on the bike: easy cycling so you recover and still keep moving.</div>${REEL.split?`<details class="how" open><summary>Harley explains the split</summary>${reelBox({c:REEL.split},"")}</details>`:""}`;
     sess.style.setProperty("--c",col(d.k));sess.insertAdjacentHTML("beforeend",finishHtml(i,0,0));
     side.innerHTML=`<h3>Why a rest day?</h3><p style="margin:0;font-size:15px">After three hard days to failure your body needs to recover. Then the B block starts with the exercises in a different order.</p>`;
     return;
@@ -284,7 +298,7 @@ function drawDay(){
   sess.innerHTML=`<div class="head"><h2>${d.n}: ${esc(d.t)}</h2><span class="src">${esc(d.src)}</span></div>`+
    d.ex.map((e,j)=>{const id=`${i}-${j}`;
     const sets=Array.from({length:e[2]},(_,s)=>{const on=S.done[`${id}-${s}`];return `<button class="set${on?" on":""}" data-s="${id}-${s}" aria-pressed="${!!on}" aria-label="Set ${s+1} ${esc(e[0])}">${s+1}×10</button>`}).join("");
-    return `<div class="ex"><span class="i">${j+1}</span><div><div class="nm">${esc(e[0])}${e[3]?'<span class="tag">'+esc(e[3])+'</span>':""}</div><div class="mu">${esc(e[1])} · ${e[2]} × 10</div></div><div class="sets">${sets}</div><label class="kg" for="kg-${id}">Weight <input id="kg-${id}" data-k="${id}" inputmode="decimal" placeholder="e.g. 30 kg" value="${esc(S.kg[id]||"")}"></label>${H[e[0]]?`<details class="how" data-h="${id}"${openHow.has(id)?" open":""}><summary>How to do it</summary><ol>${H[e[0]].slice(1).map(c=>`<li>${esc(c)}</li>`).join("")}</ol><a class="vid" href="${yt(H[e[0]][0])}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Watch form videos</a></details>`:""}</div>`}).join("");
+    return `<div class="ex"><span class="i">${j+1}</span><div><div class="nm">${esc(e[0])}${e[3]?'<span class="tag">'+esc(e[3])+'</span>':""}</div><div class="mu">${esc(e[1])} · ${e[2]} × 10</div></div><div class="sets">${sets}</div><label class="kg" for="kg-${id}">Weight <input id="kg-${id}" data-k="${id}" inputmode="decimal" placeholder="e.g. 30 kg" value="${esc(S.kg[id]||"")}"></label>${H[e[0]]?`<details class="how" data-h="${id}"${openHow.has(id)?" open":""}><summary>How to do it</summary>${(()=>{const r=reelFor(i,j,e);return r?reelBox(r,r.pos?`Harley's video: this is exercise ${r.pos} in it`:"Harley's video"):""})()}<ol>${H[e[0]].slice(1).map(c=>`<li>${esc(c)}</li>`).join("")}</ol><a class="vid" href="${yt(H[e[0]][0])}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Watch form videos</a></details>`:""}</div>`}).join("");
   const max=Math.max(...d.mus.map(m=>m[1]));
   const tot=total(d),dc=doneCount(i);
   sess.insertAdjacentHTML("beforeend",finishHtml(i,dc,tot));
@@ -311,7 +325,7 @@ function drawHist(){
     return `<li style="--c:${col(d.k)}"><span class="dt">${e.at===t?"Today":fmt(e.at)}</span><span class="nm"><i></i>${d.n}: ${esc(d.t)}</span><span class="ss">${d.rest?"Rest":`${e.sets}/${e.tot} sets`}</span><button class="rm" data-k="${k}" aria-label="Remove ${esc(d.t)} entry">Remove</button></li>`}).join("");
   hist.innerHTML=`<div class="head" id="history"><h2>History</h2></div><div class="stats"><span class="chip">${tr.length} workout${tr.length===1?"":"s"} total</span><span class="chip">${last7} in the last 7 days</span><span class="chip">${sets} set${sets===1?"":"s"} ticked</span></div>`+(rows?`<ol>${rows}</ol>`:`<p class="empty">Every finished day shows up here with its date.</p>`);
 }
-function render(){drawToday();drawWeek();drawDay();drawHist()}
+function render(){drawToday();drawWeek();drawDay();drawHist();loadReels(sess)}
 document.getElementById("fab").addEventListener("click",()=>{const f=document.getElementById("finish");if(f)f.click()});
 const navA=[...document.querySelectorAll(".tabs a,.bar-nav a")];
 const markNav=()=>{const y=window.scrollY+140,h=document.getElementById("hist").offsetTop,x=document.getElementById("exercises").offsetTop;const id=(y>=h||innerHeight+scrollY>=document.documentElement.scrollHeight-4)?"#history":y>=x?"#exercises":"#plan";navA.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===id||(id==="#exercises"&&a.closest(".bar-nav")&&a.getAttribute("href")==="#plan")))};
@@ -324,7 +338,8 @@ sess.addEventListener("click",e=>{if(e.target.id!=="finish")return;const i=+e.ta
   S.day=next();save();render();todayEl.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
 week.addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;S.day=+b.dataset.i;save();render()});
 sess.addEventListener("click",e=>{const b=e.target.closest(".set");if(!b)return;const k=b.dataset.s;S.done[k]=!S.done[k];save();render();const nb=sess.querySelector(`[data-s="${k}"]`);if(nb)nb.focus()});
-sess.addEventListener("toggle",e=>{const d=e.target;if(!d.dataset||d.dataset.h==null)return;d.open?openHow.add(d.dataset.h):openHow.delete(d.dataset.h)},true);
+const loadReels=root=>root.querySelectorAll(".reel:not(.ld)").forEach(b=>{if(!b.closest("details")||b.closest("details").open){b.classList.add("ld");const f=document.createElement("iframe");f.src="https://www.instagram.com/reel/"+encodeURIComponent(b.dataset.c)+"/embed/";f.loading="lazy";f.title="Harley's Instagram reel";f.setAttribute("allowfullscreen","");b.appendChild(f)}});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.tagName!=="DETAILS")return;if(d.dataset.h!=null){d.open?openHow.add(d.dataset.h):openHow.delete(d.dataset.h)}if(d.open)loadReels(d)},true);
 sess.addEventListener("input",e=>{const t=e.target;if(t.dataset.k==null)return;S.kg[t.dataset.k]=t.value;save()});
 side.addEventListener("click",e=>{if(e.target.id!=="reset")return;Object.keys(S.done).forEach(k=>{if(k.startsWith(S.day+"-"))delete S.done[k]});save();render()});
 render();
