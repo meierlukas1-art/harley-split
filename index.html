@@ -98,7 +98,7 @@ h2{font-size:clamp(28px,3.5vw,38px)}
 .how[open] summary::after{content:"−"}
 .how ol{margin:0 0 10px;padding-left:20px;font-size:15px;color:var(--ink)}
 .how li{margin:4px 0}
-.vid{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:10px;padding:0 16px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.vid{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:10px;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
 .vid svg{width:18px;height:18px}
 .how summary:focus-visible,.vid:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(max-width:480px){.how{grid-column:1/3}}
@@ -109,6 +109,8 @@ h2{font-size:clamp(28px,3.5vw,38px)}
 @media(prefers-reduced-motion:reduce){.anim img+img{animation:none;opacity:0}}
 .anim.sm{width:96px;height:72px;float:left;margin:2px 12px 4px 0}
 .anim.lg{width:100%;max-width:400px;aspect-ratio:4/3;margin:2px 0 12px}
+.yt{margin:2px 0 10px;width:min(100%,300px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
+.yt iframe{display:block;width:100%;height:100%;border:0}
 .reel{margin:2px 0 12px}
 .reel .rl{margin:0 0 8px;font-size:14px;color:var(--mute)}
 .reel iframe{display:block;width:100%;max-width:400px;height:min(640px,150vw);border:0;border-radius:14px;background:#000}
@@ -276,7 +278,7 @@ function drawDay(){
   sess.innerHTML=`<div class="head"><h2>${d.n}: ${esc(d.t)}</h2><span class="src">${esc(d.src)}</span></div>`+
    d.ex.map((e,j)=>{const id=`${i}-${j}`;
     const sets=Array.from({length:e[2]},(_,s)=>{const on=S.done[`${id}-${s}`];return `<button class="set${on?" on":""}" data-s="${id}-${s}" aria-pressed="${!!on}" aria-label="Satz ${s+1} ${esc(e[0])}">${s+1}×10</button>`}).join("");
-    return `<div class="ex"><span class="i">${j+1}</span><div>${anim(e[0],"sm")}<div class="nm">${esc(e[0])}${e[3]?'<span class="tag">'+esc(e[3])+'</span>':""}</div><div class="mu">${esc(e[1])} · ${e[2]} × 10</div></div><div class="sets">${sets}</div><label class="kg" for="kg-${id}">Gewicht <input id="kg-${id}" data-k="${id}" inputmode="decimal" placeholder="z. B. 30 kg" value="${esc(S.kg[id]||"")}"></label>${H[e[0]]?`<details class="how" data-h="${id}"${openHow.has(id)?" open":""}><summary>So geht's</summary>${anim(e[0],"lg")}${(()=>{const r=reelFor(i,j,e);return r?reelBox(r,r.pos?`Harleys Video: Übung ${r.pos} darin`:"Harleys Video"):""})()}<ol>${H[e[0]].slice(1).map(c=>`<li>${esc(c)}</li>`).join("")}</ol><a class="vid" href="${yt(H[e[0]][0])}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Technik-Video ansehen</a></details>`:""}</div>`}).join("");
+    return `<div class="ex"><span class="i">${j+1}</span><div>${anim(e[0],"sm")}<div class="nm">${esc(e[0])}${e[3]?'<span class="tag">'+esc(e[3])+'</span>':""}</div><div class="mu">${esc(e[1])} · ${e[2]} × 10</div></div><div class="sets">${sets}</div><label class="kg" for="kg-${id}">Gewicht <input id="kg-${id}" data-k="${id}" inputmode="decimal" placeholder="z. B. 30 kg" value="${esc(S.kg[id]||"")}"></label>${H[e[0]]?`<details class="how" data-h="${id}"${openHow.has(id)?" open":""}><summary>So geht's</summary><div class="yt" data-y="${esc(H[e[0]][0])}"></div>${(()=>{const r=reelFor(i,j,e);return r?reelBox(r,r.pos?`Harleys Video: Übung ${r.pos} darin`:"Harleys Video"):""})()}<ol>${H[e[0]].slice(1).map(c=>`<li>${esc(c)}</li>`).join("")}</ol><a class="vid" href="${yt(H[e[0]][0])}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Auf YouTube öffnen</a></details>`:""}</div>`}).join("");
   const max=Math.max(...d.mus.map(m=>m[1]));
   const tot=total(d),dc=doneCount(i);
   sess.insertAdjacentHTML("beforeend",finishHtml(i,dc,tot));
@@ -303,7 +305,7 @@ function drawHist(){
     return `<li style="--c:${col(d.k)}"><span class="dt">${e.at===t?"Heute":fmt(e.at)}</span><span class="nm"><i></i>${d.n}: ${esc(d.t)}</span><span class="ss">${d.rest?"Pause":`${e.sets}/${e.tot} Sätze`}</span><button class="rm" data-k="${k}" aria-label="Eintrag ${esc(d.t)} entfernen">Entfernen</button></li>`}).join("");
   hist.innerHTML=`<div class="head" id="history"><h2>Verlauf</h2></div><div class="stats"><span class="chip">${tr.length} Trainings gesamt</span><span class="chip">${last7} in den letzten 7 Tagen</span><span class="chip">${sets} Sätze abgehakt</span></div>`+(rows?`<ol>${rows}</ol>`:`<p class="empty">Hier erscheint jeder abgeschlossene Tag mit Datum.</p>`);
 }
-function render(){drawToday();drawWeek();drawDay();drawHist();loadReels(sess)}
+function render(){drawToday();drawWeek();drawDay();drawHist();loadReels(sess);loadYT(sess)}
 document.getElementById("fab").addEventListener("click",()=>{const f=document.getElementById("finish");if(f)f.click()});
 const navA=[...document.querySelectorAll(".tabs a,.bar-nav a")];
 const markNav=()=>{const y=window.scrollY+140,h=document.getElementById("hist").offsetTop,x=document.getElementById("exercises").offsetTop;const id=(y>=h||innerHeight+scrollY>=document.documentElement.scrollHeight-4)?"#history":y>=x?"#exercises":"#plan";navA.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===id||(id==="#exercises"&&a.closest(".bar-nav")&&a.getAttribute("href")==="#plan")))};
@@ -316,8 +318,9 @@ sess.addEventListener("click",e=>{if(e.target.id!=="finish")return;const i=+e.ta
   S.day=next();save();render();todayEl.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
 week.addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;S.day=+b.dataset.i;save();render()});
 sess.addEventListener("click",e=>{const b=e.target.closest(".set");if(!b)return;const k=b.dataset.s;S.done[k]=!S.done[k];save();render();const nb=sess.querySelector(`[data-s="${k}"]`);if(nb)nb.focus()});
+const loadYT=root=>root.querySelectorAll(".yt:not(.ld)").forEach(b=>{const d=b.closest("details");if(d&&!d.open)return;b.classList.add("ld");const id=encodeURIComponent(b.dataset.y);const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&controls=1&rel=0&modestbranding=1`;f.title="Technik-Video";f.allow="autoplay; encrypted-media; picture-in-picture";f.setAttribute("allowfullscreen","");b.appendChild(f)});
 const loadReels=root=>root.querySelectorAll(".reel:not(.ld)").forEach(b=>{if(!b.closest("details")||b.closest("details").open){b.classList.add("ld");const f=document.createElement("iframe");f.src="https://www.instagram.com/reel/"+encodeURIComponent(b.dataset.c)+"/embed/";f.loading="lazy";f.title="Harleys Instagram-Reel";f.setAttribute("allowfullscreen","");b.appendChild(f)}});
-document.addEventListener("toggle",e=>{const d=e.target;if(d.tagName!=="DETAILS")return;if(d.dataset.h!=null){d.open?openHow.add(d.dataset.h):openHow.delete(d.dataset.h)}if(d.open)loadReels(d)},true);
+document.addEventListener("toggle",e=>{const d=e.target;if(d.tagName!=="DETAILS")return;if(d.dataset.h!=null){d.open?openHow.add(d.dataset.h):openHow.delete(d.dataset.h)}if(d.open){loadReels(d);loadYT(d)}},true);
 sess.addEventListener("input",e=>{const t=e.target;if(t.dataset.k==null)return;S.kg[t.dataset.k]=t.value;save()});
 side.addEventListener("click",e=>{if(e.target.id!=="reset")return;Object.keys(S.done).forEach(k=>{if(k.startsWith(S.day+"-"))delete S.done[k]});save();render()});
 render();
