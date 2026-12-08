@@ -9,7 +9,7 @@ import * as VALENTIN_IMG from "./valentin-bg.js";
 // Seiten fuer Freunde: eigenes Passwort, eigener Cookie, verschluesseltes Hintergrundfoto.
 const FRIENDS = {
   casper: { name: "Casper", cookie: "hk", salt: "11b1641f779131e82e1714520e732071", pw: "0235ceabc93a4b7bbac53bf67f1bfbe47aeb5e05f639c43f7aea1dd2f4ee9920", token: "8c530909e90cd8131b8bb860c5a16d558d61e7117655ec14888765f7312c68fb", label: "harley-split-kaspar-login-v1", img: CASPER_IMG },
-  valentin: { name: "Valentin", cookie: "hv", salt: "ffe4b39ccd9995c6d57715df0fe5de94", pw: "5617f519b49feb25d5098ecc34edff6fac828545946e8d134a7bf46f7f816fce", token: "c5b335e6ff7f3efa19ccaeac98a25455984b6ce0a7c24eee525c05fcad39b21f", label: "harley-split-valentin-login-v1", img: VALENTIN_IMG },
+  valentin: { name: "Valentin", cookie: "hv", salt: "d6bccd2e2e5ee7aa1da2c55f94d5ef03", pw: "f66d0ab7d071db25f6d988cb75fad005e6af8d1ff2904f4c0727c3cf3c51ffbf", token: "461260ebfe1ac608c1eeca5d51721de5db7ae6a83cf3b07371491e140f36024e", label: "harley-split-valentin-login-v1", img: VALENTIN_IMG },
 };
 const enc = s => new TextEncoder().encode(s);
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
