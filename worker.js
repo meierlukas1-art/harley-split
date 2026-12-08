@@ -49,12 +49,13 @@ async function casper(req, env, url) {
     const pw = String((await req.formData()).get("pw") || "");
     if (pw && (await pwHash(pw, K_SALT)) === K_PW_HASH) {
       const t = await loginToken(pw, "harley-split-kaspar-login-v1");
-      return new Response(null, { status: 303, headers: { Location: "/casper/", "Set-Cookie": `${K_COOKIE}=${t}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax` } });
+      const nx = url.searchParams.get("next") || "";
+      return new Response(null, { status: 303, headers: { Location: /^\/casper\/[\w\/-]*$/.test(nx) ? nx : "/casper/", "Set-Cookie": `${K_COOKIE}=${t}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax` } });
     }
-    return page("Falsches Passwort, versuch es nochmal.", 401, "Casper", "/casper/login");
+    return page("Falsches Passwort, versuch es nochmal.", 401, "Casper", "/casper/login" + url.search);
   }
   if (url.pathname === "/casper/logout") return new Response(null, { status: 303, headers: { Location: "/casper/", "Set-Cookie": `${K_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
-  if (!(await okCookie(req, K_COOKIE, K_TOKEN_HASH))) return page("", 401, "Casper", "/casper/login");
+  if (!(await okCookie(req, K_COOKIE, K_TOKEN_HASH))) return page("", 401, "Casper", "/casper/login?next=" + encodeURIComponent(url.pathname));
   if (url.pathname === "/casper/bg.jpg") {
     const key = await crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", enc("img:" + cookie(req, K_COOKIE))), "AES-GCM", false, ["decrypt"]);
     const img = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unhex(K_IV) }, key, Uint8Array.from(atob(K_DATA), c => c.charCodeAt(0)));
