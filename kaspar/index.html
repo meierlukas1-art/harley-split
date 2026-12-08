@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Harley Split">
+<title>Harley 6-Tage-Split</title>
+<meta name="theme-color" content="#141414">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a training app you use between sets
+   IDEA a dark fitness app: greeting, tabs, red programme tiles, bottom bar with a round red action button
+   PICTURE the red "up next" hero tile and the row of red day tiles
+   COLOUR charcoal #141414 / cards #232323, deep red #b3120f in three shades, white text
+   TYPE Quicksand 700 + 500, rounded and friendly
+   LAYOUT app header + tabs, hero tile, day tiles, session list beside tally (stacked on phone), fixed bottom bar */
+:root{color-scheme:dark;--bg:#141414;--card:#232323;--ink:#f4f4f4;--mute:#a3a3a3;--line:#333333;--red:#b3120f;--push:#c0150f;--pull:#9e110c;--legs:#7e0d0a;--rest:#3d3d3d}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{scroll-padding-top:130px;scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);font:500 16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Quicksand,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,50px);text-wrap:balance}
+h2{font-size:clamp(28px,3.5vw,38px)}
+.intro{margin:0 0 12px;color:var(--mute);max-width:60ch}
+.rules{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:22px}
+.day{all:unset;cursor:pointer;border-radius:16px;background-image:linear-gradient(160deg,rgba(255,255,255,.10),rgba(0,0,0,.25));padding:12px 12px 14px;color:#fff;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;position:relative;transition:transform .15s}
+.day:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.day .n{font-size:14px;font-weight:600;opacity:.85}
+.day .t{font-family:Quicksand,system-ui,sans-serif;font-weight:700;font-size:clamp(20px,2.6vw,30px);line-height:1}
+.day .s{font-size:13px;opacity:.9}
+.day[aria-pressed=true]{transform:translateY(-4px);box-shadow:0 0 0 3px var(--bg),0 0 0 5px #fff}
+.day .done{position:absolute;top:10px;right:10px;font-size:13px;font-weight:600;background:rgba(255,255,255,.22);border-radius:999px;padding:1px 8px}
+.push{background:var(--push)}.pull{background:var(--pull)}.legs{background:var(--legs)}.rest{background:var(--rest)}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:28px;align-items:start}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:12px}
+.head .src{font-size:14px;color:var(--mute)}
+.ex{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.ex:last-child{border-bottom:1px solid var(--line)}
+.ex .i{font-family:Quicksand,system-ui,sans-serif;font-weight:700;font-size:22px;color:var(--mute)}
+.ex .nm{font-weight:600;font-size:17px}
+.ex .mu{font-size:14px;color:var(--mute)}
+.ex .tag{font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:6px;padding:0 6px;margin-left:6px;white-space:nowrap}
+.sets{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.set{all:unset;cursor:pointer;width:44px;height:44px;border-radius:12px;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:14px;white-space:nowrap}
+.set:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.set.on{background:var(--red);border-color:var(--red);color:#fff}
+.kg{grid-column:2/4;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.kg input{font:inherit;font-size:16px;width:7.5em;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.side{background:var(--card);border-radius:18px;padding:20px}
+.side h3{font-size:24px;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:15px;margin:8px 0}
+.bar .tr{height:14px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--c)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.side ul{margin:16px 0 0;padding-left:18px;font-size:15px}
+.side li{margin:6px 0}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin-top:16px}
+.rest-box{padding:24px;border-radius:18px;background:var(--card);font-size:17px}
+.note{font-size:14px;color:var(--mute);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.note a{color:inherit}
+.today{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin-top:20px;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,var(--c),#3a0605);color:#fff}
+.today .lb{font-size:14px;font-weight:600;opacity:.9}
+.today .big{font-family:Quicksand,system-ui,sans-serif;font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1}
+.today .sub{font-size:14px;opacity:.9;margin-top:4px}
+.segs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:min(300px,100%);margin-top:10px}
+.segs i{height:10px;border-radius:3px;background:rgba(255,255,255,.3)}.segs i.f{background:#fff}
+.today .go{font:inherit;font-weight:700;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:#fff;color:#151617;cursor:pointer}
+.today .go:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.day .nx{position:absolute;top:10px;right:10px;font-size:13px;font-weight:600;background:#fff;color:#151617;border-radius:999px;padding:1px 8px}
+.day.fin{opacity:.6}
+.finish{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:20px}
+.finish .btn{margin:0}.finish span{font-size:14px;color:var(--mute)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff;font-size:17px;padding:0 22px}
+.hist{margin-top:36px}
+.hist .stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.hist ol{list-style:none;margin:0;padding:0}
+.hist li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.hist li:last-child{border-bottom:1px solid var(--line)}
+.hist .dt{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hist .nm{font-weight:600;display:flex;align-items:center;gap:8px}
+.hist .nm i{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.hist .ss{color:var(--mute);white-space:nowrap}
+.hist .rm{all:unset;cursor:pointer;min-height:44px;padding:0 10px;display:grid;place-items:center;font-size:14px;color:var(--mute);border-radius:6px}
+.hist .rm:focus-visible{outline:3px solid var(--ink)}
+.hist .empty{color:var(--mute);padding:14px 0;border-top:1px solid var(--line)}
+@media(max-width:480px){.hist li{grid-template-columns:minmax(0,1fr) auto}.hist .ss{grid-column:1}.hist .rm{grid-row:1/3;grid-column:2}}
+.how{grid-column:2/4;background:var(--card);border-radius:14px;padding:0 14px}
+.how summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"+";margin-left:auto;color:var(--mute);font-size:20px}
+.how[open] summary::after{content:"−"}
+.how ol{margin:0 0 10px;padding-left:20px;font-size:15px;color:var(--ink)}
+.how li{margin:4px 0}
+.swap summary{color:var(--mute)}
+.sw-i{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.alts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.alt-b{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:8px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+.alt-b small{font-size:12px;color:var(--mute);font-weight:600}
+.alt-b.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.alt-b.on::after{content:"✓";color:var(--red);font-weight:800}
+.alt-b:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ex .tag.alt{color:#fff;border:0;background:var(--red)}
+.vid{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:10px;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.vid svg{width:18px;height:18px}
+.how summary:focus-visible,.vid:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:480px){.how{grid-column:1/3}}
+.anim{position:relative;display:block;background:#fff;border-radius:12px;overflow:hidden}
+.anim img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6%}
+.anim img+img{animation:flip 1.8s steps(1,end) infinite}
+@keyframes flip{0%{opacity:0}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.anim img+img{animation:none;opacity:0}}
+.anim.sm{width:96px;height:72px;float:left;margin:2px 12px 4px 0}
+.anim.lg{width:100%;max-width:400px;aspect-ratio:4/3;margin:2px 0 12px}
+.yt{margin:2px 0 10px;width:min(100%,300px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
+.yt iframe{display:block;width:100%;height:100%;border:0}
+.reel{margin:2px 0 12px}
+.reel .rl{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.reel iframe{display:block;width:100%;max-width:400px;height:min(640px,150vw);border:0;border-radius:14px;background:#000}
+.split-how{margin-top:14px;max-width:440px}
+.app{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px max(5vw,16px) 0;border-bottom:1px solid var(--line)}
+.app .in{max-width:1240px;margin:0 auto}
+.hi{display:flex;align-items:center;gap:12px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.hi b{font-size:20px;display:block;line-height:1.2}.hi small{color:var(--mute);font-size:14px}
+.tabs{display:flex;gap:22px;margin-top:10px}
+.tabs a{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:8px 0 10px;border-bottom:3px solid transparent}
+.tabs a.on{color:var(--ink);border-color:var(--red)}
+.bar-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#1c1c1c;border-top:1px solid var(--line);padding:8px max(5vw,16px) calc(8px + env(safe-area-inset-bottom))}
+.bar-nav .in{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-around;gap:8px}
+.bar-nav a{display:grid;justify-items:center;gap:2px;min-width:64px;min-height:44px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600}
+.bar-nav a.on{color:var(--ink)}
+.bar-nav svg{width:24px;height:24px}
+.fab{width:60px;height:60px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(179,18,15,.45);margin-top:-30px}
+.fab svg{width:28px;height:28px}
+.fab:focus-visible,.bar-nav a:focus-visible,.tabs a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.week{grid-template-columns:repeat(4,minmax(0,1fr))}.day{min-height:104px}}
+@media(max-width:600px){.week{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px;margin-inline:-2px}.week .day{flex:0 0 42%;scroll-snap-align:start;min-height:110px}}
+@media(max-width:480px){.ex{grid-template-columns:22px minmax(0,1fr)}.sets{grid-column:2;justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.day{transition:none}}
+body{background:transparent}body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(20,20,20,.55),rgba(20,20,20,.7)),url(/kaspar/bg.jpg) center 30%/cover no-repeat #141414}
+</style>
+</head>
+<body>
+<header class="app"><div class="in">
+  <div class="hi"><span class="av" aria-hidden="true">K</span><div><b>Hallo Kaspar!</b><small>Harley Spanns 6-Tage-Split</small></div></div>
+  <nav class="tabs" aria-label="Bereiche"><a href="#plan" class="on">Training</a><a href="#exercises">Übungen</a><a href="#history">Verlauf</a></nav>
+</div></header>
+<main class="band" id="plan">
+  <p class="intro">Push, Pull, Legs, aktiver Ruhetag, dann Push B, Pull B, Legs B. Wenige Sätze, jeder bis zum Muskelversagen.</p>
+  <div class="rules">
+    <span class="chip">Meist 2 × 10</span>
+    <span class="chip">Jeder Satz bis Versagen</span>
+    <span class="chip">7 Übungen pro Tag</span>
+  </div>
+
+  <div class="today" id="today" aria-live="polite"></div>
+
+  <div class="week" id="week" role="group" aria-label="Wochentage"></div>
+
+  <div class="grid" id="exercises">
+    <section id="session"></section>
+    <aside class="side" id="side"></aside>
+  </div>
+
+  <section class="hist" id="hist"></section>
+
+  <p class="note">Quelle: seine Reels „My full 6 day workout split“, „Full push workout“, „Full pull workout“, „My full leg day“, „My full pull workout (variation 1 of 2)“, „My full leg workout“ und „Training abs the right way“ auf <a href="https://www.instagram.com/harleyalexanderr/">@harleyalexanderr</a>. Pull B und Legs B kommen aus seinen zweiten Pull- und Leg-Videos. Laut den Muskelzahlen im Split-Video fehlt dort je eine Übung; diese Ergänzungen sind mit „nicht im Video“ markiert. Für Push B gibt es kein eigenes Video: dort stehen seine Push-A-Übungen in der B-Reihenfolge. Haken, Gewichte und Verlauf bleiben in diesem Browser gespeichert, also immer auf demselben Gerät öffnen. Übungs-Zeichnungen: <a href="https://github.com/everkinetic/data">Everkinetic</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; sie zeigen die Standard-Bewegung, nicht immer genau Harleys Maschine.</p>
+</main>
+<nav class="bar-nav" aria-label="App"><div class="in">
+  <a href="#plan" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Training</a>
+  <button class="fab" id="fab" aria-label="Heutiges Training abschließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <a href="#history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Verlauf</a>
+</div></nav>
+
+<script>
+{
+const D=[
+ {k:"push",t:"Push A",n:"Tag 1",src:"Aus „Full push workout“",mus:[["Brust",3],["Schulter",2],["Trizeps",2],["Bauch",1]],ex:[
+  ["Kurzhantel-Bankdrücken, Ellbogen ausgestellt","Brust",2],
+  ["Schulterdrücken an der Multipresse","Schulter",2],
+  ["Schrägbankdrücken, neutraler Griff (Maschine)","Brust",2],
+  ["Einarmiges Trizepsdrücken am Kabel mit Manschette","Trizeps",2],
+  ["Seitheben an der Maschine","Schulter",2],
+  ["Skull Crushers (SZ-Stange)","Trizeps",2],
+  ["Butterfly (Pec Deck)","Brust",1],
+  ["Kabel-Crunch kniend","Bauch",2,"aus „Training abs“, Sätze geschätzt"]]},
+ {k:"pull",t:"Pull A",n:"Tag 2",src:"Aus „Full pull workout“",mus:[["Latissimus",2],["Oberer Rücken",2],["Hintere Schulter",1],["Bizeps",2]],ex:[
+  ["T-Bar-Rudern","Oberer Rücken",2],
+  ["Latziehen","Latissimus",2],
+  ["Scott-Curls (Maschine)","Bizeps",3],
+  ["Reverse Butterfly","Hintere Schulter",3],
+  ["Kurzhantel-Hammercurls","Bizeps",2],
+  ["Shrugs mit Kurzhanteln","Oberer Rücken",2],
+  ["Einarmiges Rudern an der Maschine","Latissimus",1]]},
+ {k:"legs",t:"Legs A",n:"Tag 3",src:"Aus „My full leg day“",mus:[["Beinbeuger",2],["Gesäß",1],["Quadrizeps",2],["Adduktoren",1],["Waden",2]],ex:[
+  ["Wadenheben sitzend","Waden",2],
+  ["Wadenheben stehend","Waden",2],
+  ["Beinstrecker","Quadrizeps",2],
+  ["Pendulum Squat","Quadrizeps",2],
+  ["Beinbeuger sitzend","Beinbeuger",2],
+  ["Hip Extension (Rückenstrecker-Maschine)","Gesäß / Beinbeuger",2],
+  ["Adduktoren-Maschine","Adduktoren",2]]},
+ {k:"rest",t:"Aktive Pause",n:"Tag 4",src:"Aus „My full 6 day workout split“",rest:true},
+ {k:"push",t:"Push B",n:"Tag 5",src:"Nur Struktur aus dem Split-Video",mus:[["Schulter",2],["Brust",3],["Trizeps",2],["Bauch",1]],ex:[
+  ["Schulterdrücken an der Multipresse","Schulter",2,"nicht im Video"],
+  ["Seitheben an der Maschine","Schulter",2,"nicht im Video"],
+  ["Schrägbankdrücken, neutraler Griff (Maschine)","Brust",2,"nicht im Video"],
+  ["Kurzhantel-Bankdrücken, Ellbogen ausgestellt","Brust",2,"nicht im Video"],
+  ["Butterfly (Pec Deck)","Brust",2,"nicht im Video"],
+  ["Skull Crushers (SZ-Stange)","Trizeps",2,"nicht im Video"],
+  ["Einarmiges Trizepsdrücken am Kabel mit Manschette","Trizeps",2,"nicht im Video"],
+  ["Kabel-Crunch kniend","Bauch",2,"aus „Training abs“, Sätze geschätzt"]]},
+ {k:"pull",t:"Pull B",n:"Tag 6",src:"Aus „My full pull workout (variation 1 of 2)“",mus:[["Oberer Rücken",2],["Latissimus",2],["Bizeps",2],["Hintere Schulter",1]],ex:[
+  ["Latziehen","Latissimus",2],
+  ["Rudern für den oberen Rücken (Maschine)","Oberer Rücken",2],
+  ["Kurzhantel-Curls auf der Schrägbank","Bizeps",2],
+  ["Shrugs mit Brustauflage","Oberer Rücken",2],
+  ["Hammercurls am Kabel (Seil)","Bizeps",2],
+  ["Reverse Flys am Kabel","Hintere Schulter",2],
+  ["Einarmiges Rudern an der Maschine","Latissimus",2,"nicht im Video"]]},
+ {k:"legs",t:"Legs B",n:"Tag 7",src:"Aus „My full leg workout“",mus:[["Quadrizeps",3],["Beinbeuger",1],["Adduktoren",1],["Waden",2],["Gesäß",1]],ex:[
+  ["Rumänisches Kreuzheben, gestreckte Beine (SLDL)","Gesäß / Beinbeuger",2],
+  ["Wadenheben stehend","Waden",3],
+  ["Beinbeuger liegend","Beinbeuger",2],
+  ["Beinstrecker einbeinig","Quadrizeps",2],
+  ["Hackenschmidt-Kniebeuge (Hack Squat)","Quadrizeps",2],
+  ["Adduktoren-Maschine","Adduktoren",3],
+  ["Pendulum Squat","Quadrizeps",2,"nicht im Video"],
+  ["Wadenheben sitzend","Waden",2,"nicht im Video"]]}
+];
+const H={"Kurzhantel-Bankdrücken, Ellbogen ausgestellt": ["mTaiQemkEpU", "Schulterblätter zurück und runter, leichtes Hohlkreuz.", "Hanteln langsam bis auf Brusthöhe senken, Ellbogen etwa 70° ausgestellt.", "Nach oben und leicht zusammen drücken, kurz vor dem Durchstrecken stoppen."], "Schulterdrücken an der Multipresse": ["E7ngsffMPR0", "Bank aufrecht, Stange knapp vor dem Gesicht.", "Bis etwa Kinnhöhe absenken, Ellbogen unter der Stange.", "Hochdrücken ohne hart durchzustrecken, Rücken bleibt an der Lehne."], "Schrägbankdrücken, neutraler Griff (Maschine)": ["gNy12HrCMoU", "Sitz so einstellen, dass die Griffe auf Höhe der oberen Brust starten.", "Brust raus, Schultern unten gegen das Polster.", "Nach vorn drücken, langsam zurück für eine tiefe Dehnung."], "Einarmiges Trizepsdrücken am Kabel mit Manschette": ["ZUR1YqaAMEo", "Manschette ans Handgelenk, Ellbogen fest an der Seite.", "Nur der Unterarm bewegt sich: bis zur vollen Streckung drücken.", "Langsam hochkommen lassen, bis der Ellbogen ganz gebeugt ist."], "Seitheben an der Maschine": ["e8xAk2N7_ME", "Polster außen an den Oberarmen, Schultern unten.", "Mit den Ellbogen führen, bis auf Schulterhöhe heben.", "Langsam ablassen, nicht mit dem Körper schwingen."], "Skull Crushers (SZ-Stange)": ["zR9gty7LUxE", "Arme leicht nach hinten geneigt, nicht senkrecht.", "Nur im Ellbogen beugen, Stange hinter die Stirn senken.", "Ganz strecken, Ellbogen nicht nach außen kippen lassen."], "Butterfly (Pec Deck)": ["a9vQ_hwIksU", "Griffe auf Brusthöhe, Brust raus, Schultern zurück.", "Hände im weiten Bogen zusammenführen, Brust anspannen.", "Langsam öffnen für eine starke Dehnung, ohne die Schultern hochzuziehen."], "Kabel-Crunch kniend": ["dkGwcfo9zto", "Knien, Seil neben dem Kopf, Hüfte bleibt fest.", "Rippen Richtung Becken einrollen, Rücken rund machen.", "Nicht mit den Armen ziehen und nicht auf die Fersen setzen."], "T-Bar-Rudern": ["GXZWgdWllIA", "Nach vorn beugen, gerader Rücken, Brust über der Stange.", "Zur unteren Brust rudern, Ellbogen nach hinten ziehen.", "Senken, bis die Arme gestreckt sind, ohne Schwung."], "Latziehen": ["bNmvKpJSWKM", "Griff etwas breiter als schulterbreit, Oberschenkel fest unter dem Polster.", "Stange zur oberen Brust ziehen, Ellbogen runter und nach hinten.", "Langsam hochlassen für eine volle Dehnung oben."], "Scott-Curls (Maschine)": ["S4dDLfp3e8w", "Achseln fest ans Polster, Arme liegen komplett auf.", "Hochcurlen, ohne die Ellbogen vom Polster zu heben.", "Ganz langsam ganz runter, das ist der schwere Teil."], "Reverse Butterfly": ["-TKqxK7-ehc", "Brust ans Polster, Arme lang, Ellbogen leicht gebeugt.", "Arme weit nach außen und hinten führen, kleine Finger voran.", "Schulterblätter nicht zusammenpressen, die hintere Schulter arbeitet."], "Kurzhantel-Hammercurls": ["lmIo_gVE8T4", "Handflächen zeigen die ganze Zeit zueinander.", "Ellbogen bleiben an der Seite, bis zur Schulter curlen.", "Kontrolliert senken, kein Schwung."], "Shrugs mit Kurzhanteln": ["rFsSeClGnNA", "Aufrecht stehen, Hanteln an den Seiten.", "Schultern gerade Richtung Ohren ziehen, oben kurz halten.", "Langsam senken, Schultern nicht kreisen."], "Einarmiges Rudern an der Maschine": ["xrpMQ5YqQ2E", "Brust am Polster, weit nach vorn greifen für volle Dehnung.", "Ellbogen nah am Körper Richtung Hüfte rudern.", "Anspannen, dann den Arm wieder lang ziehen lassen."], "Wadenheben sitzend": ["60XGTGOjdXA", "Fußballen auf der Kante, Polster auf den unteren Oberschenkeln.", "Fersen so tief wie möglich senken und kurz halten.", "So hoch wie möglich drücken, nicht wippen."], "Wadenheben stehend": ["95itLfMBG40", "Beine gestreckt, Fußballen auf der Kante.", "Unten voll dehnen und kurz pausieren.", "Bis auf die Zehenspitzen hoch, langsam runter."], "Beinstrecker": ["uM86QE59Tgc", "Knie auf Höhe des Drehpunkts, Rücken am Polster.", "Bis die Beine ganz gestreckt sind, Oberschenkel anspannen.", "Langsam ganz absenken."], "Beinstrecker einbeinig": ["00oU4iadGsY", "Gleiche Einstellung wie normal, ein Bein nach dem anderen.", "Ganz strecken und oben anspannen.", "Langsam senken, mit dem schwächeren Bein anfangen."], "Pendulum Squat": ["Q7Lqm4BMslc", "Füße mittig auf der Platte, Schultern und Rücken fest am Polster.", "So tief wie möglich gehen, Knie wandern nach vorn.", "Über den ganzen Fuß hochdrücken, nicht hart durchstrecken."], "Beinbeuger sitzend": ["xdbEG3xGLI8", "Knie auf Höhe des Drehpunkts, Oberschenkelpolster fest.", "Etwas nach vorn lehnen für mehr Dehnung im Beinbeuger.", "Ganz nach unten curlen, langsam zurück."], "Beinbeuger liegend": ["lGNeJsdqJwg", "Hüfte ins Polster drücken, Knie knapp über der Kante.", "Fersen Richtung Po curlen.", "Langsam senken, bis die Beine fast gestreckt sind."], "Hip Extension (Rückenstrecker-Maschine)": ["Uw__s5Cty70", "Polster knapp unter dem Hüftknochen, damit du in der Hüfte beugen kannst.", "Mit leicht rundem oberen Rücken absenken.", "Mit dem Po hochkommen, bei gerader Linie stoppen."], "Adduktoren-Maschine": ["ktLkqP1upq0", "Aufrecht sitzen, Polster innen an den Knien.", "Weit starten für Dehnung, Beine zusammendrücken.", "Langsam öffnen, Gewichte nicht knallen lassen."], "Rudern für den oberen Rücken (Maschine)": ["NOVwAWGi3nE", "Brust am Polster, weiter Griff, Ellbogen nach außen.", "Ellbogen nach hinten und außen bis auf Schulterhöhe ziehen.", "Nach vorn strecken, um den oberen Rücken zu dehnen."], "Kurzhantel-Curls auf der Schrägbank": ["uH3eBjuvhvI", "Bank auf etwa 45°, Arme hängen gerade nach unten.", "Hochcurlen, ohne die Ellbogen nach vorn zu bewegen.", "Ganz runter für eine volle Bizeps-Dehnung."], "Shrugs mit Brustauflage": ["GrglvBfGeP4", "Bauchlings auf die Schrägbank, Arme hängen.", "Schultern hoch und leicht nach hinten Richtung Ohren ziehen.", "Oben kurz halten, langsam senken."], "Hammercurls am Kabel (Seil)": ["HTtd5uMFVz8", "Seil am unteren Kabel, Handflächen zueinander.", "Ellbogen an der Seite, bis zu den Schultern curlen.", "Langsam senken, Spannung auf dem Kabel halten."], "Reverse Flys am Kabel": ["FeERX9UwspY", "Kabel auf Schulterhöhe gekreuzt, Arme fast gestreckt.", "Hände weit nach außen und hinten ziehen.", "Langsam zurück, Schultern unten lassen."], "Rumänisches Kreuzheben, gestreckte Beine (SLDL)": ["4qNCiZJQ5o4", "Knie fast gestreckt, Stange nah an den Beinen.", "Hüfte nach hinten schieben, bis die Beinbeuger stark gedehnt sind.", "Hüfte nach vorn bringen und aufrichten, Rücken bleibt gerade."], "Hackenschmidt-Kniebeuge (Hack Squat)": ["UTivyDdBBBs", "Füße schulterbreit, Rücken flach am Polster.", "Kontrolliert tief runter, Knie folgen den Zehen.", "Über den ganzen Fuß hochdrücken."]};
+/* Gleichwertige Alternativen: [Name, YouTube-Short-ID, Tipp] */
+const ALT={"Kurzhantel-Bankdrücken, Ellbogen ausgestellt": [["Brustpresse an der Maschine", "Qu7-ceCvq7w", "Griffe auf Brusthöhe, Schulterblätter zurück, kontrolliert drücken."], ["Langhantel-Bankdrücken", "XjrsqShr-Ic", "Stange zur unteren Brust senken, Füße fest, Schulterblätter zusammen."]], "Schulterdrücken an der Multipresse": [["Kurzhantel-Schulterdrücken sitzend", "k6tzKisR3NY", "Bank fast senkrecht, Hanteln bis Ohrhöhe senken, hochdrücken."], ["Schulterdrücken an der Maschine", "_kFTngr9Agw", "Griffe auf Schulterhöhe, Rücken am Polster, ohne Schwung drücken."]], "Schrägbankdrücken, neutraler Griff (Maschine)": [["Kurzhantel-Schrägbankdrücken", "8fXfwG4ftaQ", "Bank auf 30°, Hanteln zur oberen Brust senken."], ["Schrägbankdrücken an der Multipresse", "VXaBbUYMfIs", "Stange zur oberen Brust, Ellbogen leicht angelegt."]], "Einarmiges Trizepsdrücken am Kabel mit Manschette": [["Trizepsdrücken am Seil", "4NWWB0f0vzQ", "Ellbogen fest an der Seite, unten das Seil auseinanderziehen."], ["Einarmiges Trizepsdrücken mit Griff", "CsUQLMngO7w", "Wie mit Manschette, nur mit Griff; Ellbogen bleibt fixiert."]], "Seitheben an der Maschine": [["Seitheben am Kabel", "xrBcuPNTxLg", "Kabel von unten, Arm leicht gebeugt, bis Schulterhöhe führen."], ["Seitheben mit Kurzhanteln", "Kl3LEzQ5Zqs", "Leicht nach vorn lehnen, Ellbogen führen, kein Schwung."]], "Skull Crushers (SZ-Stange)": [["Skull Crushers mit Kurzhanteln", "iuYB_fLp26Q", "Handflächen zueinander, nur im Ellbogen beugen."], ["Trizepsstrecken über Kopf am Kabel", "NTk0Igxqcsk", "Mit dem Rücken zum Kabel, Arme über Kopf strecken, tief dehnen."]], "Butterfly (Pec Deck)": [["Cable Flys", "I-Ue34qLxc4", "Kabel auf Brusthöhe, Hände im Bogen zusammenführen."], ["Kurzhantel-Flys", "rk8YayRoTRQ", "Arme leicht gebeugt, weit öffnen, über der Brust zusammenführen."]], "Kabel-Crunch kniend": [["Crunch an der Bauchmaschine", "b6ONE9Rfgl8", "Füße fixiert, Rippen zum Becken rollen, nicht mit Armen ziehen."], ["Crunch mit Gewichtsscheibe", "G9XfQJPBJVI", "Rückenlage, Scheibe auf der Brust, Oberkörper einrollen."], ["Beinheben hängend", "XQc0WHO90Lk", "An der Stange hängen, Becken einrollen, Beine kontrolliert heben."]], "T-Bar-Rudern": [["Langhantelrudern vorgebeugt", "Nqh7q3zDCoQ", "Rücken gerade, Stange zum Bauchnabel ziehen."], ["Rudern mit Brustauflage (Maschine)", "FTwvmczf7bE", "Brust am Polster, Ellbogen nach hinten ziehen."]], "Latziehen": [["Klimmzüge", "xKCwNG-L1Zo", "Schulterbreit greifen, Brust zur Stange, langsam ablassen."], ["Einarmiges Latziehen am Kabel", "CHyEi1kZMv0", "Ellbogen Richtung Hüfte ziehen, oben voll dehnen."]], "Scott-Curls (Maschine)": [["Scott-Curls mit SZ-Stange", "NF0m4_YA4sE", "Arme voll auf dem Polster, ganz runter, ohne Schwung hoch."], ["Einarmige Kurzhantel-Scott-Curls", "Mg0NnlF5NZQ", "Achsel ans Polster, langsam ablassen."]], "Reverse Butterfly": [["Reverse Flys am Kabel", "FeERX9UwspY", "Kabel gekreuzt auf Schulterhöhe, weit nach außen ziehen."], ["Vorgebeugtes Seitheben", "LsT-bR_zxLo", "Oberkörper fast waagerecht, Arme seitlich heben."]], "Kurzhantel-Hammercurls": [["Hammercurls am Kabel (Seil)", "YC9QZiti-40", "Seil unten, Handflächen zueinander, Ellbogen fest."], ["Cross-Body-Hammercurls", "qmQkt1Y-FX8", "Hantel quer zur gegenüberliegenden Schulter curlen."]], "Shrugs mit Kurzhanteln": [["Langhantel-Shrugs", "PSX1GeOQ2Qs", "Stange vor dem Körper, Schultern gerade hochziehen."], ["Shrugs an der Multipresse", "RFQrA19g8f0", "Stange hinter oder vor dem Körper, oben kurz halten."]], "Einarmiges Rudern an der Maschine": [["Einarmiges Kurzhantelrudern", "i9BJwVCK5VQ", "Hand und Knie auf der Bank, Hantel zur Hüfte ziehen."], ["Einarmiges Rudern am Kabel", "yIvvQc2Z6uM", "Sitzend, weit nach vorn dehnen, Ellbogen nah am Körper ziehen."]], "Wadenheben sitzend": [["Wadenheben sitzend mit Kurzhantel", "ar8nav0jGoE", "Hantel auf den Knien, Fersen tief, ganz hoch."], ["Wadenheben an der Beinpresse", "qAQexys5Bv4", "Nur Fußballen auf der Platte, Knie fast gestreckt."]], "Wadenheben stehend": [["Wadenheben an der Multipresse", "wlqTemUXPXY", "Fußballen auf einer Erhöhung, unten voll dehnen."], ["Wadenheben an der Beinpresse", "qAQexys5Bv4", "Nur Fußballen auf der Platte, Knie fast gestreckt."]], "Beinstrecker": [["Sissy Squat", "AYN-U5nZieY", "An etwas festhalten, Knie nach vorn, Oberkörper zurücklehnen."], ["Spanische Kniebeuge", "a-CZ0P9i2do", "Band hinter den Knien, aufrecht tief runter, Knie nach vorn."]], "Beinstrecker einbeinig": [["Beinstrecker beidbeinig", "uM86QE59Tgc", "Knie am Drehpunkt, oben anspannen, langsam runter."], ["Sissy Squat", "AYN-U5nZieY", "An etwas festhalten, Knie nach vorn, Oberkörper zurücklehnen."]], "Pendulum Squat": [["Hackenschmidt-Kniebeuge", "Zgd6eFxPTxM", "Füße schulterbreit, tief und kontrolliert."], ["Beinpresse", "EotSw18oR9w", "Füße mittig, tief runter ohne dass das Becken abhebt."]], "Beinbeuger sitzend": [["Beinbeuger liegend", "lGNeJsdqJwg", "Hüfte ins Polster, Fersen zum Po curlen."], ["Nordic Curls", "7o_-YMUdLdM", "Füße fixiert, langsam nach vorn ablassen, mit Händen abfangen."]], "Beinbeuger liegend": [["Beinbeuger sitzend", "xdbEG3xGLI8", "Oberschenkel fest, etwas nach vorn lehnen, ganz durchcurlen."], ["Rumänisches Kreuzheben mit Kurzhanteln", "hu3jRvTc_po", "Hüfte nach hinten, Hanteln nah an den Beinen."]], "Hip Extension (Rückenstrecker-Maschine)": [["Rumänisches Kreuzheben", "g5u75sgpn04", "Hüfte nach hinten schieben, Rücken gerade, Po anspannen."], ["Kabel Pull-Through", "wGFw_9gr7rY", "Mit Rücken zum Kabel, Hüfte nach hinten, nach vorn strecken."]], "Adduktoren-Maschine": [["Adduktion am Kabel", "5OhrZM-HwKg", "Manschette am inneren Bein, Bein vor das Standbein ziehen."], ["Kopenhagen-Plank", "kXTHTV6--Bo", "Seitstütz, oberes Bein auf der Bank, Hüfte hoch halten."]], "Rudern für den oberen Rücken (Maschine)": [["Kabelrudern mit breitem Griff", "vqPY3fDessY", "Breite Stange, Ellbogen nach außen zur Schulterhöhe ziehen."], ["Rudern mit Brustauflage (Kurzhantel)", "2ByilQ4NaAs", "Bauchlings auf Schrägbank, Ellbogen breit nach hinten."]], "Kurzhantel-Curls auf der Schrägbank": [["Bayesian Curls am Kabel", "EhC6ejgDGF0", "Mit Rücken zum Kabel, Arm hinter dem Körper, nach vorn curlen."], ["Kurzhantel-Curls stehend", "MKWBV29S6c0", "Ellbogen fest, Handfläche nach oben drehen, langsam runter."]], "Shrugs mit Brustauflage": [["Shrugs mit Kurzhanteln", "rFsSeClGnNA", "Aufrecht, Schultern gerade hoch, oben halten."], ["Shrugs am Kabel", "m2ifHLnEIaA", "Kabel unten, Schultern hoch und leicht zurück."]], "Hammercurls am Kabel (Seil)": [["Kurzhantel-Hammercurls", "lmIo_gVE8T4", "Handflächen zueinander, Ellbogen an der Seite."], ["Cross-Body-Hammercurls", "qmQkt1Y-FX8", "Hantel quer zur gegenüberliegenden Schulter curlen."]], "Reverse Flys am Kabel": [["Reverse Butterfly (Maschine)", "7tgx6QHB0-A", "Brust ans Polster, Arme weit nach außen führen."], ["Vorgebeugtes Seitheben", "LsT-bR_zxLo", "Oberkörper fast waagerecht, Arme seitlich heben."]], "Rumänisches Kreuzheben, gestreckte Beine (SLDL)": [["Rumänisches Kreuzheben mit Kurzhanteln", "hu3jRvTc_po", "Hüfte nach hinten, Hanteln nah an den Beinen."], ["Beinbeuger liegend", "lGNeJsdqJwg", "Hüfte ins Polster, Fersen zum Po curlen."]], "Hackenschmidt-Kniebeuge (Hack Squat)": [["Pendulum Squat", "RsSGq7aN_ww", "Tief runter, Knie nach vorn, über den ganzen Fuß drücken."], ["Beinpresse", "EotSw18oR9w", "Füße mittig, tief runter ohne dass das Becken abhebt."]]};
+const yt=id=>"https://www.youtube.com/shorts/"+encodeURIComponent(id);
+const openHow=new Set();
+/* Exercise illustrations: Everkinetic (everkinetic.com), CC BY-SA 4.0 */
+const ANIM={"Kurzhantel-Bankdrücken, Ellbogen ausgestellt": "0055", "Schulterdrücken an der Multipresse": "0004", "Schrägbankdrücken, neutraler Griff (Maschine)": "0059", "Einarmiges Trizepsdrücken am Kabel mit Manschette": "0205", "Seitheben an der Maschine": "0018", "Skull Crushers (SZ-Stange)": "0168", "Butterfly (Pec Deck)": "0056", "Kabel-Crunch kniend": "0288", "T-Bar-Rudern": "0029", "Latziehen": "0093", "Scott-Curls (Maschine)": "0236", "Reverse Butterfly": "0035", "Kurzhantel-Hammercurls": "0227", "Shrugs mit Kurzhanteln": "0005", "Einarmiges Rudern an der Maschine": "0025", "Wadenheben sitzend": "0279", "Wadenheben stehend": "0282", "Beinstrecker": "0142", "Beinstrecker einbeinig": "0142", "Pendulum Squat": "0123", "Beinbeuger sitzend": "0119", "Beinbeuger liegend": "0117", "Hip Extension (Rückenstrecker-Maschine)": "0103", "Adduktoren-Maschine": "0157", "Rudern für den oberen Rücken (Maschine)": "0025", "Kurzhantel-Curls auf der Schrägbank": "0214", "Shrugs mit Brustauflage": "0005", "Hammercurls am Kabel (Seil)": "0216", "Reverse Flys am Kabel": "0035", "Rumänisches Kreuzheben, gestreckte Beine (SLDL)": "0118", "Hackenschmidt-Kniebeuge (Hack Squat)": "0123"};
+const anim=(n,cls)=>ANIM[n]?`<span class="anim ${cls}" aria-hidden="true"><img src="/anim/${ANIM[n]}-relaxation.svg" alt="" loading="lazy"><img src="/anim/${ANIM[n]}-tension.svg" alt="" loading="lazy"></span>`:"";
+/* Harley's own reels (Instagram codes). Empty = not sent yet. */
+const REEL={split:"",pushA:"",pullA:"",legsA:"",pullB:"",legsB:"",abs:""};
+const DAYREEL=["pushA","pullA","legsA","split","pushA","pullB","legsB"];
+const reelFor=(i,j,e)=>{
+  if(e[0]==="Kabel-Crunch kniend")return REEL.abs?{c:REEL.abs,pos:0}:null;
+  if(e[3]&&e[3].startsWith("nicht im Video"))return null;
+  if(i===4){const k=D[0].ex.findIndex(x=>x[0]===e[0]);return REEL.pushA&&k>=0?{c:REEL.pushA,pos:k+1}:null}
+  const c=REEL[DAYREEL[i]];return c?{c,pos:j+1}:null};
+const reelBox=(r,label)=>`<div class="reel" data-c="${esc(r.c)}"><p class="rl">${label}</p></div>`;
+const KEY="harley-split-kaspar-v1";
+let S={day:0,done:{},kg:{},log:[],alt:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(!Array.isArray(S.log))S.log=[];
+if(!S.alt||typeof S.alt!=="object")S.alt={};
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
+const fmt=s=>{const [y,m,d]=s.split("-").map(Number);const t=new Date(y,m-1,d);return `${WD[t.getDay()]}, ${d}.${m}.`};
+const next=()=>S.log.length?(S.log[S.log.length-1].d+1)%7:0;
+const round=()=>{const r=new Set(),L=S.log;if(!L.length||L[L.length-1].d===6)return r;let p=7;for(let k=L.length-1;k>=0;k--){const d=L[k].d;if(d<p){r.add(d);p=d}else break}return r};
+const roundNo=()=>S.log.filter(e=>e.d===6).length+1;
+S.day=next();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=k=>`var(--${k})`;
+const total=d=>d.rest?0:d.ex.reduce((a,e)=>a+e[2],0);
+const doneCount=i=>Object.keys(S.done).filter(k=>k.startsWith(i+"-")&&S.done[k]).length;
+const todayEl=document.getElementById("today"),hist=document.getElementById("hist");
+const week=document.getElementById("week"),sess=document.getElementById("session"),side=document.getElementById("side");
+function drawWeek(){
+  const r=round(),nx=next();
+  week.innerHTML=D.map((d,i)=>{const tot=total(d),dc=doneCount(i),fin=r.has(i);
+    const sub=d.rest?"Rad, locker":`${d.ex.length} Übungen`;
+    const badge=fin?`<span class="done">✓ erledigt</span>`:i===nx?`<span class="nx">Heute</span>`:tot&&dc?`<span class="done">${dc}/${tot}</span>`:"";
+    return `<button class="day ${d.k}${fin?" fin":""}" data-i="${i}" aria-pressed="${i===S.day}" aria-label="${d.n} ${esc(d.t)}${fin?", erledigt":i===nx?", heute dran":""}"><span class="n">${d.n}</span>${badge}<span><span class="t">${esc(d.t)}</span><br><span class="s">${sub}</span></span></button>`}).join("");
+}
+function drawDay(){
+  const i=S.day,d=D[i];
+  if(d.rest){
+    sess.innerHTML=`<div class="head"><h2>${d.n}: ${esc(d.t)}</h2><span class="src">${esc(d.src)}</span></div><div class="rest-box">Kein Krafttraining. Im Video sitzt er auf dem Ergometer: lockeres Radfahren, damit du dich erholst und trotzdem in Bewegung bleibst.</div>${REEL.split?`<details class="how" open><summary>Harley erklärt den Split</summary>${reelBox({c:REEL.split},"")}</details>`:""}`;
+    sess.style.setProperty("--c",col(d.k));sess.insertAdjacentHTML("beforeend",finishHtml(i,0,0));
+    side.innerHTML=`<h3>Warum ein Ruhetag?</h3><p style="margin:0;font-size:15px">Nach drei harten Tagen bis zum Versagen braucht der Körper Erholung. Danach startet der B-Block mit einer anderen Reihenfolge der Übungen.</p>`;
+    return;
+  }
+  sess.style.setProperty("--c",col(d.k));side.style.setProperty("--c",col(d.k));
+  sess.innerHTML=`<div class="head"><h2>${d.n}: ${esc(d.t)}</h2><span class="src">${esc(d.src)}</span></div>`+
+   d.ex.map((e,j)=>{const id=`${i}-${j}`;
+    const sets=Array.from({length:e[2]},(_,s)=>{const on=S.done[`${id}-${s}`];return `<button class="set${on?" on":""}" data-s="${id}-${s}" aria-pressed="${!!on}" aria-label="Satz ${s+1} ${esc(e[0])}">${s+1}×10</button>`}).join("");
+    const A=ALT[e[0]]||[],ak=Math.min(S.alt[e[0]]|0,A.length),cur=ak?A[ak-1]:null;
+    const nm=cur?cur[0]:e[0],vid=cur?cur[1]:(H[e[0]]||[])[0],tips=cur?[cur[2]]:(H[e[0]]||[]).slice(1);
+    const tag=cur?`<span class="tag alt">Alternative</span>`:e[3]?'<span class="tag">'+esc(e[3])+'</span>':"";
+    const how=vid?`<details class="how" data-h="${id}"${openHow.has(id)?" open":""}><summary>So geht's</summary><div class="yt" data-y="${esc(vid)}"></div>${(()=>{if(cur)return "";const r=reelFor(i,j,e);return r?reelBox(r,r.pos?`Harleys Video: Übung ${r.pos} darin`:"Harleys Video"):""})()}<ol>${tips.map(c=>`<li>${esc(c)}</li>`).join("")}</ol><a class="vid" href="${yt(vid)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Auf YouTube öffnen</a></details>`:"";
+    const opts=[[e[0]]].concat(A);
+    const swap=A.length?`<details class="how swap" data-h="sw-${id}"${openHow.has("sw-"+id)?" open":""}><summary><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M7 7h11l-3-3M17 17H6l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Übung tauschen${cur?" · getauscht":""}</summary><p class="sw-i">Gerät belegt oder nicht da? Nimm eine Variante, die fast das Gleiche trainiert. Deine Wahl gilt an jedem Tag mit dieser Übung.</p><div class="alts">${opts.map((o,k)=>`<button class="alt-b${k===ak?" on":""}" data-alt="${esc(e[0])}" data-v="${k}" aria-pressed="${k===ak}">${esc(o[0])}${k?"":'<small>Original</small>'}</button>`).join("")}</div></details>`:"";
+    return `<div class="ex${cur?" swapped":""}"><span class="i">${j+1}</span><div>${cur?"":anim(e[0],"sm")}<div class="nm">${esc(nm)}${tag}</div><div class="mu">${esc(e[1])} · ${e[2]} × 10${cur?` · statt ${esc(e[0])}`:""}</div></div><div class="sets">${sets}</div><label class="kg" for="kg-${id}">Gewicht <input id="kg-${id}" data-k="${id}" inputmode="decimal" placeholder="z. B. 30 kg" value="${esc(S.kg[id]||"")}"></label>${how}${swap}</div>`}).join("");
+  const max=Math.max(...d.mus.map(m=>m[1]));
+  const tot=total(d),dc=doneCount(i);
+  sess.insertAdjacentHTML("beforeend",finishHtml(i,dc,tot));
+  side.innerHTML=`<h3>Übungen pro Muskel</h3>`+d.mus.map(m=>`<div class="bar"><span>${esc(m[0])}</span><span class="tr"><i style="width:${m[1]/max*100}%"></i></span><b>${m[1]}</b></div>`).join("")+
+   `<ul><li>${tot} Arbeitssätze heute, ${dc} erledigt</li><li>10 Wiederholungen, jeder Satz bis zum Versagen</li><li>Die Zahlen oben zeigt er so im Split-Video</li></ul><button class="btn" id="reset">Haken für diesen Tag löschen</button>`;
+}
+function finishHtml(i,dc,tot){
+  const t=today(),already=S.log.some(e=>e.d===i&&e.at===t);
+  const info=already?"Heute schon abgehakt.":tot?`${dc} von ${tot} Sätzen abgehakt. Gewichte bleiben gespeichert.`:"Lockeres Radfahren reicht.";
+  return `<div class="finish"><button class="btn main" id="finish" data-i="${i}">${D[i].rest?"Ruhetag abhaken":"Training abschließen"}</button><span>${info}</span></div>`;
+}
+function drawToday(){
+  const nx=next(),d=D[nx],r=round(),last=S.log[S.log.length-1];
+  todayEl.style.setProperty("--c",col(d.k));
+  const segs=D.map((_,i)=>`<i class="${r.has(i)?"f":""}"></i>`).join("");
+  const lastTxt=last?`Zuletzt: ${esc(D[last.d].t)} am ${fmt(last.at)}`:"Noch nichts abgehakt. Los geht's mit Tag 1.";
+  todayEl.innerHTML=`<div><div class="lb">Als Nächstes dran</div><div class="big">${d.n}: ${esc(d.t)}</div><div class="sub">${lastTxt} · Runde ${roundNo()}, ${r.size} von 7 Tagen</div><div class="segs" aria-hidden="true">${segs}</div></div>${S.day!==nx?`<button class="go" id="go">${d.n} öffnen</button>`:""}`;
+}
+function drawHist(){
+  const t=today(),now=new Date(),wk=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6);
+  const wkS=`${wk.getFullYear()}-${pad(wk.getMonth()+1)}-${pad(wk.getDate())}`;
+  const tr=S.log.filter(e=>!D[e.d].rest),last7=tr.filter(e=>e.at>=wkS).length,sets=tr.reduce((a,e)=>a+(e.sets||0),0);
+  const rows=S.log.map((e,k)=>({e,k})).reverse().slice(0,60).map(({e,k})=>{const d=D[e.d];
+    return `<li style="--c:${col(d.k)}"><span class="dt">${e.at===t?"Heute":fmt(e.at)}</span><span class="nm"><i></i>${d.n}: ${esc(d.t)}</span><span class="ss">${d.rest?"Pause":`${e.sets}/${e.tot} Sätze`}</span><button class="rm" data-k="${k}" aria-label="Eintrag ${esc(d.t)} entfernen">Entfernen</button></li>`}).join("");
+  hist.innerHTML=`<div class="head" id="history"><h2>Verlauf</h2></div><div class="stats"><span class="chip">${tr.length} Trainings gesamt</span><span class="chip">${last7} in den letzten 7 Tagen</span><span class="chip">${sets} Sätze abgehakt</span></div>`+(rows?`<ol>${rows}</ol>`:`<p class="empty">Hier erscheint jeder abgeschlossene Tag mit Datum.</p>`);
+}
+function render(){drawToday();drawWeek();drawDay();drawHist();loadReels(sess);loadYT(sess)}
+document.getElementById("fab").addEventListener("click",()=>{const f=document.getElementById("finish");if(f)f.click()});
+const navA=[...document.querySelectorAll(".tabs a,.bar-nav a")];
+const markNav=()=>{const y=window.scrollY+140,h=document.getElementById("hist").offsetTop,x=document.getElementById("exercises").offsetTop;const id=(y>=h||innerHeight+scrollY>=document.documentElement.scrollHeight-4)?"#history":y>=x?"#exercises":"#plan";navA.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===id||(id==="#exercises"&&a.closest(".bar-nav")&&a.getAttribute("href")==="#plan")))};
+addEventListener("scroll",markNav,{passive:true});
+todayEl.addEventListener("click",e=>{if(e.target.id!=="go")return;S.day=next();save();render()});
+hist.addEventListener("click",e=>{const b=e.target.closest(".rm");if(!b)return;S.log.splice(+b.dataset.k,1);save();render()});
+sess.addEventListener("click",e=>{if(e.target.id!=="finish")return;const i=+e.target.dataset.i,d=D[i];
+  S.log.push({d:i,at:today(),sets:doneCount(i),tot:total(d)});
+  Object.keys(S.done).forEach(k=>{if(k.startsWith(i+"-"))delete S.done[k]});
+  S.day=next();save();render();todayEl.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
+week.addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;S.day=+b.dataset.i;save();render()});
+sess.addEventListener("click",e=>{const b=e.target.closest(".set");if(!b)return;const k=b.dataset.s;S.done[k]=!S.done[k];save();render();const nb=sess.querySelector(`[data-s="${k}"]`);if(nb)nb.focus()});
+const loadYT=root=>root.querySelectorAll(".yt:not(.ld)").forEach(b=>{const d=b.closest("details");if(d&&!d.open)return;b.classList.add("ld");const id=encodeURIComponent(b.dataset.y);const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&controls=1&rel=0&modestbranding=1`;f.title="Technik-Video";f.allow="autoplay; encrypted-media; picture-in-picture";f.setAttribute("allowfullscreen","");b.appendChild(f)});
+const loadReels=root=>root.querySelectorAll(".reel:not(.ld)").forEach(b=>{if(!b.closest("details")||b.closest("details").open){b.classList.add("ld");const f=document.createElement("iframe");f.src="https://www.instagram.com/reel/"+encodeURIComponent(b.dataset.c)+"/embed/";f.loading="lazy";f.title="Harleys Instagram-Reel";f.setAttribute("allowfullscreen","");b.appendChild(f)}});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.tagName!=="DETAILS")return;if(d.dataset.h!=null){d.open?openHow.add(d.dataset.h):openHow.delete(d.dataset.h)}if(d.open){loadReels(d);loadYT(d)}},true);
+sess.addEventListener("click",e=>{const b=e.target.closest(".alt-b");if(!b)return;const n=b.dataset.alt,v=+b.dataset.v;if(v)S.alt[n]=v;else delete S.alt[n];save();render();const nb=sess.querySelector(`.alt-b.on[data-alt="${CSS.escape(n)}"]`);if(nb)nb.focus()});
+sess.addEventListener("input",e=>{const t=e.target;if(t.dataset.k==null)return;S.kg[t.dataset.k]=t.value;save()});
+side.addEventListener("click",e=>{if(e.target.id!=="reset")return;Object.keys(S.done).forEach(k=>{if(k.startsWith(S.day+"-"))delete S.done[k]});save();render()});
+render();
+}
+</script>
+</body>
+</html>
