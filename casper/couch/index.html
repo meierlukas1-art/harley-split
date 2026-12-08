@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Harley Split">
+<title>Caspers 7-Tage-Couch-Split</title>
+<meta name="theme-color" content="#141414">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a training app you use between sets
+   IDEA a dark fitness app: greeting, tabs, red programme tiles, bottom bar with a round red action button
+   PICTURE the red "up next" hero tile and the row of red day tiles
+   COLOUR charcoal #141414 / cards #232323, deep red #b3120f in three shades, white text
+   TYPE Quicksand 700 + 500, rounded and friendly
+   LAYOUT app header + tabs, hero tile, day tiles, session list beside tally (stacked on phone), fixed bottom bar */
+:root{color-scheme:dark;--bg:#141414;--card:#232323;--ink:#f4f4f4;--mute:#a3a3a3;--line:#333333;--red:#b3120f;--push:#c0150f;--pull:#9e110c;--legs:#7e0d0a;--rest:#3d3d3d}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{scroll-padding-top:130px;scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);font:500 16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Quicksand,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,50px);text-wrap:balance}
+h2{font-size:clamp(28px,3.5vw,38px)}
+.intro{margin:0 0 12px;color:var(--mute);max-width:60ch}
+.rules{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:22px}
+.day{all:unset;cursor:pointer;border-radius:16px;background-image:linear-gradient(160deg,rgba(255,255,255,.10),rgba(0,0,0,.25));padding:12px 12px 14px;color:#fff;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;position:relative;transition:transform .15s}
+.day:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.day .n{font-size:14px;font-weight:600;opacity:.85}
+.day .t{font-family:Quicksand,system-ui,sans-serif;font-weight:700;font-size:clamp(20px,2.6vw,30px);line-height:1}
+.day .s{font-size:13px;opacity:.9}
+.day[aria-pressed=true]{transform:translateY(-4px);box-shadow:0 0 0 3px var(--bg),0 0 0 5px #fff}
+.day .done{position:absolute;top:10px;right:10px;font-size:13px;font-weight:600;background:rgba(255,255,255,.22);border-radius:999px;padding:1px 8px}
+.push{background:var(--push)}.pull{background:var(--pull)}.legs{background:var(--legs)}.rest{background:var(--rest)}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:28px;align-items:start}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:12px}
+.head .src{font-size:14px;color:var(--mute)}
+.ex{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.ex:last-child{border-bottom:1px solid var(--line)}
+.ex .i{font-family:Quicksand,system-ui,sans-serif;font-weight:700;font-size:22px;color:var(--mute)}
+.ex .nm{font-weight:600;font-size:17px}
+.ex .mu{font-size:14px;color:var(--mute)}
+.ex .tag{font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:6px;padding:0 6px;margin-left:6px;white-space:nowrap}
+.sets{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.set{all:unset;cursor:pointer;width:44px;height:44px;border-radius:12px;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:14px;white-space:nowrap}
+.set:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.set.on{background:var(--red);border-color:var(--red);color:#fff}
+.kg{grid-column:2/4;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.kg input{font:inherit;font-size:16px;width:7.5em;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.side{background:var(--card);border-radius:18px;padding:20px}
+.side h3{font-size:24px;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:15px;margin:8px 0}
+.bar .tr{height:14px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--c)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.side ul{margin:16px 0 0;padding-left:18px;font-size:15px}
+.side li{margin:6px 0}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin-top:16px}
+.rest-box{padding:24px;border-radius:18px;background:var(--card);font-size:17px}
+.note{font-size:14px;color:var(--mute);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.note a{color:inherit}
+.today{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin-top:20px;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,var(--c),#3a0605);color:#fff}
+.today .lb{font-size:14px;font-weight:600;opacity:.9}
+.today .big{font-family:Quicksand,system-ui,sans-serif;font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1}
+.today .sub{font-size:14px;opacity:.9;margin-top:4px}
+.segs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:min(300px,100%);margin-top:10px}
+.segs i{height:10px;border-radius:3px;background:rgba(255,255,255,.3)}.segs i.f{background:#fff}
+.today .go{font:inherit;font-weight:700;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:#fff;color:#151617;cursor:pointer}
+.today .go:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.day .nx{position:absolute;top:10px;right:10px;font-size:13px;font-weight:600;background:#fff;color:#151617;border-radius:999px;padding:1px 8px}
+.day.fin{opacity:.6}
+.finish{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:20px}
+.finish .btn{margin:0}.finish span{font-size:14px;color:var(--mute)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff;font-size:17px;padding:0 22px}
+.hist{margin-top:36px}
+.hist .stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.hist ol{list-style:none;margin:0;padding:0}
+.hist li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.hist li:last-child{border-bottom:1px solid var(--line)}
+.hist .dt{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hist .nm{font-weight:600;display:flex;align-items:center;gap:8px}
+.hist .nm i{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.hist .ss{color:var(--mute);white-space:nowrap}
+.hist .rm{all:unset;cursor:pointer;min-height:44px;padding:0 10px;display:grid;place-items:center;font-size:14px;color:var(--mute);border-radius:6px}
+.hist .rm:focus-visible{outline:3px solid var(--ink)}
+.hist .empty{color:var(--mute);padding:14px 0;border-top:1px solid var(--line)}
+@media(max-width:480px){.hist li{grid-template-columns:minmax(0,1fr) auto}.hist .ss{grid-column:1}.hist .rm{grid-row:1/3;grid-column:2}}
+.how{grid-column:2/4;background:var(--card);border-radius:14px;padding:0 14px}
+.how summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"+";margin-left:auto;color:var(--mute);font-size:20px}
+.how[open] summary::after{content:"−"}
+.how ol{margin:0 0 10px;padding-left:20px;font-size:15px;color:var(--ink)}
+.how li{margin:4px 0}
+.swap summary{color:var(--mute)}
+.sw-i{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.alts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.alt-b{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:8px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+.alt-b small{font-size:12px;color:var(--mute);font-weight:600}
+.alt-b.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.alt-b.on::after{content:"✓";color:var(--red);font-weight:800}
+.alt-b:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ex .tag.alt{color:#fff;border:0;background:var(--red)}
+.vid{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:10px;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.vid svg{width:18px;height:18px}
+.how summary:focus-visible,.vid:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:480px){.how{grid-column:1/3}}
+.anim{position:relative;display:block;background:#fff;border-radius:12px;overflow:hidden}
+.anim img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6%}
+.anim img+img{animation:flip 1.8s steps(1,end) infinite}
+@keyframes flip{0%{opacity:0}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.anim img+img{animation:none;opacity:0}}
+.anim.sm{width:96px;height:72px;float:left;margin:2px 12px 4px 0}
+.anim.lg{width:100%;max-width:400px;aspect-ratio:4/3;margin:2px 0 12px}
+.yt{margin:2px 0 10px;width:min(100%,300px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
+.yt iframe{display:block;width:100%;height:100%;border:0}
+.reel{margin:2px 0 12px}
+.reel .rl{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.reel iframe{display:block;width:100%;max-width:400px;height:min(640px,150vw);border:0;border-radius:14px;background:#000}
+.split-how{margin-top:14px;max-width:440px}
+.app{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px max(5vw,16px) 0;border-bottom:1px solid var(--line)}
+.app .in{max-width:1240px;margin:0 auto}
+.hi{display:flex;align-items:center;gap:12px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.hi b{font-size:20px;display:block;line-height:1.2}.hi small{color:var(--mute);font-size:14px}
+.tabs{display:flex;gap:22px;margin-top:10px}
+.tabs a{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:8px 0 10px;border-bottom:3px solid transparent}
+.tabs a.on{color:var(--ink);border-color:var(--red)}
+.bar-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#1c1c1c;border-top:1px solid var(--line);padding:8px max(5vw,16px) calc(8px + env(safe-area-inset-bottom))}
+.bar-nav .in{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-around;gap:8px}
+.bar-nav a{display:grid;justify-items:center;gap:2px;min-width:64px;min-height:44px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600}
+.bar-nav a.on{color:var(--ink)}
+.bar-nav svg{width:24px;height:24px}
+.fab{width:60px;height:60px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(179,18,15,.45);margin-top:-30px}
+.fab svg{width:28px;height:28px}
+.fab:focus-visible,.bar-nav a:focus-visible,.tabs a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.week{grid-template-columns:repeat(4,minmax(0,1fr))}.day{min-height:104px}}
+@media(max-width:600px){.week{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px;margin-inline:-2px}.week .day{flex:0 0 42%;scroll-snap-align:start;min-height:110px}}
+@media(max-width:480px){.ex{grid-template-columns:22px minmax(0,1fr)}.sets{grid-column:2;justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.day{transition:none}}
+body{background:transparent}body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(20,20,20,.55),rgba(20,20,20,.7)),url(/casper/bg.jpg) center 30%/cover no-repeat #141414}
+</style>
+</head>
+<body>
+<header class="app"><div class="in">
+  <div class="hi"><span class="av" aria-hidden="true">C</span><div><b>Hallo Casper!</b><small>Caspers 7-Tage-Couch-Split</small></div></div>
+  <nav class="tabs" aria-label="Bereiche"><a href="#plan" class="on">Training</a><a href="#exercises">Übungen</a><a href="#history">Verlauf</a></nav>
+</div></header>
+<main class="band" id="plan">
+  <p class="intro">Snacks, Couch, Gaming, Ruhetag vom Ruhen, dann Snack Day B, Schlaf Day, Cheat Day. Wenige Sätze, jeder bis zum Sofa.</p>
+  <div class="rules">
+    <span class="chip">Meist 3 × 10 Chips</span>
+    <span class="chip">Jeder Satz bis zur Couch</span>
+    <span class="chip">3–4 Übungen pro Tag</span>
+  </div>
+
+  <div class="today" id="today" aria-live="polite"></div>
+
+  <div class="week" id="week" role="group" aria-label="Wochentage"></div>
+
+  <div class="grid" id="exercises">
+    <section id="session"></section>
+    <aside class="side" id="side"></aside>
+  </div>
+
+  <section class="hist" id="hist"></section>
+
+  <p class="note">Wissenschaftlich nicht geprüft. Nebenwirkungen: Krümel im Bett, eckige Augen. Haken und Verlauf bleiben in diesem Browser gespeichert.</p>
+</main>
+<nav class="bar-nav" aria-label="App"><div class="in">
+  <a href="#plan" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Training</a>
+  <button class="fab" id="fab" aria-label="Heutiges Training abschließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <a href="#history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Verlauf</a>
+</div></nav>
+
+<script>
+{
+const D=[{"k": "push", "t": "Snack Day A", "n": "Tag 1", "src": "Aus „Was im Schrank war“", "ex": [["Chips essen", "Kiefer", 3], ["Zum Kühlschrank laufen", "Cardio", 2], ["Zocken", "Daumen", 3], ["Cola exen", "Hals", 2]], "mus": [["Kiefer", 1], ["Cardio", 1], ["Daumen", 1], ["Hals", 1]]}, {"k": "pull", "t": "Couch Day", "n": "Tag 2", "src": "Aus „Sofa, Folge 1–12“", "ex": [["Fernbedienung suchen", "Rücken", 2], ["Serie bingen", "Augen", 3], ["Auf der Couch umdrehen", "Core", 2], ["Pizza bestellen", "Zeigefinger", 1]], "mus": [["Rücken", 1], ["Augen", 1], ["Core", 1], ["Zeigefinger", 1]]}, {"k": "legs", "t": "Gaming Day", "n": "Tag 3", "src": "Aus „Nur noch eine Runde“", "ex": [["Zocken bis 4 Uhr", "Daumen", 3], ["Rage-Quit", "Nerven", 1], ["Energy-Curls", "Bizeps", 2], ["Chips essen", "Kiefer", 2]], "mus": [["Daumen", 1], ["Nerven", 1], ["Bizeps", 1], ["Kiefer", 1]]}, {"k": "rest", "t": "Ruhetag vom Ruhen", "n": "Tag 4", "src": "Aus „Heute mal nichts“", "rest": true}, {"k": "push", "t": "Snack Day B", "n": "Tag 5", "src": "Aus „Kühlschrank leer“", "ex": [["Kühlschrank auf und wieder zu", "Schulter", 3], ["Tiefkühlpizza in den Ofen", "Geduld", 1], ["Chips essen", "Kiefer", 3], ["Krümel vom Pulli wischen", "Unterarm", 2]], "mus": [["Schulter", 1], ["Geduld", 1], ["Kiefer", 1], ["Unterarm", 1]]}, {"k": "pull", "t": "Schlaf Day", "n": "Tag 6", "src": "Aus „5 Minuten noch“", "ex": [["Snooze drücken", "Zeigefinger", 3], ["Mittagsschlaf", "Ganzkörper", 2], ["Zocken", "Daumen", 2]], "mus": [["Zeigefinger", 1], ["Ganzkörper", 1], ["Daumen", 1]]}, {"k": "legs", "t": "Cheat Day", "n": "Tag 7", "src": "Jeder Tag ist Cheat Day", "ex": [["Döner holen", "Beine (leider)", 1], ["Zum Kühlschrank laufen", "Cardio", 3], ["Chips essen", "Kiefer", 3], ["Zocken", "Daumen", 3]], "mus": [["Beine (leider)", 1], ["Cardio", 1], ["Kiefer", 1], ["Daumen", 1]]}];
+const H={"Chips essen": ["", "Tüte oben aufreißen, nie seitlich.", "Immer zwei auf einmal, für die Gains.", "Finger ablecken zählt als Cooldown."], "Zum Kühlschrank laufen": ["", "Tür auf, 30 Sekunden reinstarren.", "Nichts finden, Tür zu.", "Nach 10 Minuten wiederholen, vielleicht ist was Neues drin."], "Zocken": ["", "Controller fest greifen, Daumen warm machen.", "Pausen nur zum Laden.", "„Letzte Runde“ zählt nie als letzte Runde."], "Zocken bis 4 Uhr": ["", "Wecker ignorieren.", "Bildschirmhelligkeit auf 100 %.", "Um 3:59 noch eine Runde starten."], "Cola exen": ["", "Flasche ansetzen, Kopf in den Nacken.", "Nicht absetzen.", "Rülpsen ist der Cooldown."], "Energy-Curls": ["", "Dose in die Hand, Ellbogen am Körper.", "Zum Mund curlen, Schluck, absenken.", "10 Wiederholungen pro Dose."], "Fernbedienung suchen": ["", "Zuerst zwischen den Kissen.", "Dann unterm Sofa.", "Am Ende lag sie in deiner Hand."], "Serie bingen": ["", "„Weiter ansehen?“ immer mit Ja bestätigen.", "Intro überspringen spart Energie.", "Nicht aufstehen."], "Mittagsschlaf": ["", "Handy weglegen, Augen zu.", "„Nur 20 Minuten“ sagen.", "Nach 3 Stunden aufwachen."]};
+/* Gleichwertige Alternativen: [Name, YouTube-Short-ID, Tipp] */
+const ALT={"Chips essen": [["Erdnussflips", "", "Gleiche Bewegung, mehr Krümel."], ["Nachos mit Käsedip", "", "Dip zählt als Zusatzgewicht."]], "Zum Kühlschrank laufen": [["Mama rufen, dass sie was bringt", "", "Spart Kalorien, kostet Nerven."], ["Lieferando öffnen", "", "Cardio auf Daumenebene."]], "Zocken": [["Handy zocken auf dem Klo", "", "Für unterwegs. Beine schlafen ein."], ["Anderen beim Zocken zuschauen", "", "Aktive Erholung."]], "Cola exen": [["Energy exen", "", "Mehr Koffein, gleicher Rülpser."], ["Eistee exen", "", "Für Anfänger."]], "Pizza bestellen": [["Döner bestellen", "", "Gleiche Muskelgruppe."]]};
+const yt=id=>"https://www.youtube.com/shorts/"+encodeURIComponent(id);
+const openHow=new Set();
+/* Exercise illustrations: Everkinetic (everkinetic.com), CC BY-SA 4.0 */
+const ANIM={};
+const anim=(n,cls)=>ANIM[n]?`<span class="anim ${cls}" aria-hidden="true"><img src="/anim/${ANIM[n]}-relaxation.svg" alt="" loading="lazy"><img src="/anim/${ANIM[n]}-tension.svg" alt="" loading="lazy"></span>`:"";
+/* Harley's own reels (Instagram codes). Empty = not sent yet. */
+const REEL={split:"",pushA:"",pullA:"",legsA:"",pullB:"",legsB:"",abs:""};
+const DAYREEL=["pushA","pullA","legsA","split","pushA","pullB","legsB"];
+const reelFor=(i,j,e)=>{
+  if(e[0]==="Kabel-Crunch kniend")return REEL.abs?{c:REEL.abs,pos:0}:null;
+  if(e[3]&&e[3].startsWith("nicht im Video"))return null;
+  if(i===4){const k=D[0].ex.findIndex(x=>x[0]===e[0]);return REEL.pushA&&k>=0?{c:REEL.pushA,pos:k+1}:null}
+  const c=REEL[DAYREEL[i]];return c?{c,pos:j+1}:null};
+const reelBox=(r,label)=>`<div class="reel" data-c="${esc(r.c)}"><p class="rl">${label}</p></div>`;
+const KEY="casper-couch-v1";
+let S={day:0,done:{},kg:{},log:[],alt:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(!Array.isArray(S.log))S.log=[];
+if(!S.alt||typeof S.alt!=="object")S.alt={};
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
+const fmt=s=>{const [y,m,d]=s.split("-").map(Number);const t=new Date(y,m-1,d);return `${WD[t.getDay()]}, ${d}.${m}.`};
+const next=()=>S.log.length?(S.log[S.log.length-1].d+1)%7:0;
+const round=()=>{const r=new Set(),L=S.log;if(!L.length||L[L.length-1].d===6)return r;let p=7;for(let k=L.length-1;k>=0;k--){const d=L[k].d;if(d<p){r.add(d);p=d}else break}return r};
+const roundNo=()=>S.log.filter(e=>e.d===6).length+1;
+S.day=next();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=k=>`var(--${k})`;
+const total=d=>d.rest?0:d.ex.reduce((a,e)=>a+e[2],0);
+const doneCount=i=>Object.keys(S.done).filter(k=>k.startsWith(i+"-")&&S.done[k]).length;
+const todayEl=document.getElementById("today"),hist=document.getElementById("hist");
+const week=document.getElementById("week"),sess=document.getElementById("session"),side=document.getElementById("side");
+function drawWeek(){
+  const r=round(),nx=next();
+  week.innerHTML=D.map((d,i)=>{const tot=total(d),dc=doneCount(i),fin=r.has(i);
+    const sub=d.rest?"Rad, locker":`${d.ex.length} Übungen`;
+    const badge=fin?`<span class="done">✓ erledigt</span>`:i===nx?`<span class="nx">Heute</span>`:tot&&dc?`<span class="done">${dc}/${tot}</span>`:"";
+    return `<button class="day ${d.k}${fin?" fin":""}" data-i="${i}" aria-pressed="${i===S.day}" aria-label="${d.n} ${esc(d.t)}${fin?", erledigt":i===nx?", heute dran":""}"><span class="n">${d.n}</span>${badge}<span><span class="t">${esc(d.t)}</span><br><span class="s">${sub}</span></span></button>`}).join("");
+}
+function drawDay(){
+  const i=S.day,d=D[i];
+  if(d.rest){
+    sess.innerHTML=`<div class="head"><h2>${d.n}: ${esc(d.t)}</h2><span class="src">${esc(d.src)}</span></div><div class="rest-box">Heute auch kein Zocken und keine Snacks. Einfach liegen. Atmen zählt als Satz.</div>${REEL.split?`<details class="how" open><summary>Harley erklärt den Split</summary>${reelBox({c:REEL.split},"")}</details>`:""}`;
+    sess.style.setProperty("--c",col(d.k));sess.insertAdjacentHTML("beforeend",finishHtml(i,0,0));
+    side.innerHTML=`<h3>Warum ein Ruhetag?</h3><p style="margin:0;font-size:15px">Nach drei harten Tagen auf der Couch braucht der Körper Erholung von der Erholung.</p>`;
+    return;
+  }
+  sess.style.setProperty("--c",col(d.k));side.style.setProperty("--c",col(d.k));
+  sess.innerHTML=`<div class="head"><h2>${d.n}: ${esc(d.t)}</h2><span class="src">${esc(d.src)}</span></div>`+
+   d.ex.map((e,j)=>{const id=`${i}-${j}`;
+    const sets=Array.from({length:e[2]},(_,s)=>{const on=S.done[`${id}-${s}`];return `<button class="set${on?" on":""}" data-s="${id}-${s}" aria-pressed="${!!on}" aria-label="Satz ${s+1} ${esc(e[0])}">${s+1}×10</button>`}).join("");
+    const A=ALT[e[0]]||[],ak=Math.min(S.alt[e[0]]|0,A.length),cur=ak?A[ak-1]:null;
+    const nm=cur?cur[0]:e[0],vid=cur?cur[1]:(H[e[0]]||[])[0],tips=cur?[cur[2]]:(H[e[0]]||[]).slice(1);
+    const tag=cur?`<span class="tag alt">Alternative</span>`:e[3]?'<span class="tag">'+esc(e[3])+'</span>':"";
+    const how=(vid||tips.length)?`<details class="how" data-h="${id}"${openHow.has(id)?" open":""}><summary>So geht's</summary>${vid?`<div class="yt" data-y="${esc(vid)}"></div>`:""}${(()=>{if(cur)return "";const r=reelFor(i,j,e);return r?reelBox(r,r.pos?`Harleys Video: Übung ${r.pos} darin`:"Harleys Video"):""})()}<ol>${tips.map(c=>`<li>${esc(c)}</li>`).join("")}</ol>${vid?`<a class="vid" href="${yt(vid)}" target="_blank" rel="noopener">Auf YouTube öffnen</a>`:""}</details>`:"";
+    const opts=[[e[0]]].concat(A);
+    const swap=A.length?`<details class="how swap" data-h="sw-${id}"${openHow.has("sw-"+id)?" open":""}><summary><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M7 7h11l-3-3M17 17H6l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Übung tauschen${cur?" · getauscht":""}</summary><p class="sw-i">Keine Chips mehr da? Nimm eine Variante, die fast genauso faul ist. Deine Wahl gilt an jedem Tag mit dieser Übung.</p><div class="alts">${opts.map((o,k)=>`<button class="alt-b${k===ak?" on":""}" data-alt="${esc(e[0])}" data-v="${k}" aria-pressed="${k===ak}">${esc(o[0])}${k?"":'<small>Original</small>'}</button>`).join("")}</div></details>`:"";
+    return `<div class="ex${cur?" swapped":""}"><span class="i">${j+1}</span><div>${cur?"":anim(e[0],"sm")}<div class="nm">${esc(nm)}${tag}</div><div class="mu">${esc(e[1])} · ${e[2]} × 10${cur?` · statt ${esc(e[0])}`:""}</div></div><div class="sets">${sets}</div><label class="kg" for="kg-${id}">Menge <input id="kg-${id}" data-k="${id}" inputmode="decimal" placeholder="z. B. 2 Tüten" value="${esc(S.kg[id]||"")}"></label>${how}${swap}</div>`}).join("");
+  const max=Math.max(...d.mus.map(m=>m[1]));
+  const tot=total(d),dc=doneCount(i);
+  sess.insertAdjacentHTML("beforeend",finishHtml(i,dc,tot));
+  side.innerHTML=`<h3>Übungen pro Muskel (ungefähr)</h3>`+d.mus.map(m=>`<div class="bar"><span>${esc(m[0])}</span><span class="tr"><i style="width:${m[1]/max*100}%"></i></span><b>${m[1]}</b></div>`).join("")+
+   `<ul><li>${tot} Arbeitssätze heute, ${dc} erledigt</li><li>10 Wiederholungen, jeder Satz bis zum Sofa</li><li>Pause zwischen den Sätzen: so lange du willst</li></ul><button class="btn" id="reset">Haken für diesen Tag löschen</button>`;
+}
+function finishHtml(i,dc,tot){
+  const t=today(),already=S.log.some(e=>e.d===i&&e.at===t);
+  const info=already?"Heute schon abgehakt.":tot?`${dc} von ${tot} Sätzen abgehakt. Gewichte bleiben gespeichert.`:"Lockeres Radfahren reicht.";
+  return `<div class="finish"><button class="btn main" id="finish" data-i="${i}">${D[i].rest?"Ruhetag abhaken":"Training abschließen"}</button><span>${info}</span></div>`;
+}
+function drawToday(){
+  const nx=next(),d=D[nx],r=round(),last=S.log[S.log.length-1];
+  todayEl.style.setProperty("--c",col(d.k));
+  const segs=D.map((_,i)=>`<i class="${r.has(i)?"f":""}"></i>`).join("");
+  const lastTxt=last?`Zuletzt: ${esc(D[last.d].t)} am ${fmt(last.at)}`:"Noch nichts abgehakt. Los geht's mit Tag 1.";
+  todayEl.innerHTML=`<div><div class="lb">Als Nächstes dran</div><div class="big">${d.n}: ${esc(d.t)}</div><div class="sub">${lastTxt} · Runde ${roundNo()}, ${r.size} von 7 Tagen</div><div class="segs" aria-hidden="true">${segs}</div></div>${S.day!==nx?`<button class="go" id="go">${d.n} öffnen</button>`:""}`;
+}
+function drawHist(){
+  const t=today(),now=new Date(),wk=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6);
+  const wkS=`${wk.getFullYear()}-${pad(wk.getMonth()+1)}-${pad(wk.getDate())}`;
+  const tr=S.log.filter(e=>!D[e.d].rest),last7=tr.filter(e=>e.at>=wkS).length,sets=tr.reduce((a,e)=>a+(e.sets||0),0);
+  const rows=S.log.map((e,k)=>({e,k})).reverse().slice(0,60).map(({e,k})=>{const d=D[e.d];
+    return `<li style="--c:${col(d.k)}"><span class="dt">${e.at===t?"Heute":fmt(e.at)}</span><span class="nm"><i></i>${d.n}: ${esc(d.t)}</span><span class="ss">${d.rest?"Pause":`${e.sets}/${e.tot} Sätze`}</span><button class="rm" data-k="${k}" aria-label="Eintrag ${esc(d.t)} entfernen">Entfernen</button></li>`}).join("");
+  hist.innerHTML=`<div class="head" id="history"><h2>Verlauf</h2></div><div class="stats"><span class="chip">${tr.length} Trainings gesamt</span><span class="chip">${last7} in den letzten 7 Tagen</span><span class="chip">${sets} Sätze abgehakt</span></div>`+(rows?`<ol>${rows}</ol>`:`<p class="empty">Hier erscheint jeder abgeschlossene Tag mit Datum.</p>`);
+}
+function render(){drawToday();drawWeek();drawDay();drawHist();loadReels(sess);loadYT(sess)}
+document.getElementById("fab").addEventListener("click",()=>{const f=document.getElementById("finish");if(f)f.click()});
+const navA=[...document.querySelectorAll(".tabs a,.bar-nav a")];
+const markNav=()=>{const y=window.scrollY+140,h=document.getElementById("hist").offsetTop,x=document.getElementById("exercises").offsetTop;const id=(y>=h||innerHeight+scrollY>=document.documentElement.scrollHeight-4)?"#history":y>=x?"#exercises":"#plan";navA.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===id||(id==="#exercises"&&a.closest(".bar-nav")&&a.getAttribute("href")==="#plan")))};
+addEventListener("scroll",markNav,{passive:true});
+todayEl.addEventListener("click",e=>{if(e.target.id!=="go")return;S.day=next();save();render()});
+hist.addEventListener("click",e=>{const b=e.target.closest(".rm");if(!b)return;S.log.splice(+b.dataset.k,1);save();render()});
+sess.addEventListener("click",e=>{if(e.target.id!=="finish")return;const i=+e.target.dataset.i,d=D[i];
+  S.log.push({d:i,at:today(),sets:doneCount(i),tot:total(d)});
+  Object.keys(S.done).forEach(k=>{if(k.startsWith(i+"-"))delete S.done[k]});
+  S.day=next();save();render();todayEl.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
+week.addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;S.day=+b.dataset.i;save();render()});
+sess.addEventListener("click",e=>{const b=e.target.closest(".set");if(!b)return;const k=b.dataset.s;S.done[k]=!S.done[k];save();render();const nb=sess.querySelector(`[data-s="${k}"]`);if(nb)nb.focus()});
+const loadYT=root=>root.querySelectorAll(".yt:not(.ld)").forEach(b=>{const d=b.closest("details");if(d&&!d.open)return;b.classList.add("ld");const id=encodeURIComponent(b.dataset.y);const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&controls=1&rel=0&modestbranding=1`;f.title="Technik-Video";f.allow="autoplay; encrypted-media; picture-in-picture";f.setAttribute("allowfullscreen","");b.appendChild(f)});
+const loadReels=root=>root.querySelectorAll(".reel:not(.ld)").forEach(b=>{if(!b.closest("details")||b.closest("details").open){b.classList.add("ld");const f=document.createElement("iframe");f.src="https://www.instagram.com/reel/"+encodeURIComponent(b.dataset.c)+"/embed/";f.loading="lazy";f.title="Harleys Instagram-Reel";f.setAttribute("allowfullscreen","");b.appendChild(f)}});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.tagName!=="DETAILS")return;if(d.dataset.h!=null){d.open?openHow.add(d.dataset.h):openHow.delete(d.dataset.h)}if(d.open){loadReels(d);loadYT(d)}},true);
+sess.addEventListener("click",e=>{const b=e.target.closest(".alt-b");if(!b)return;const n=b.dataset.alt,v=+b.dataset.v;if(v)S.alt[n]=v;else delete S.alt[n];save();render();const nb=sess.querySelector(`.alt-b.on[data-alt="${CSS.escape(n)}"]`);if(nb)nb.focus()});
+sess.addEventListener("input",e=>{const t=e.target;if(t.dataset.k==null)return;S.kg[t.dataset.k]=t.value;save()});
+side.addEventListener("click",e=>{if(e.target.id!=="reset")return;Object.keys(S.done).forEach(k=>{if(k.startsWith(S.day+"-"))delete S.done[k]});save();render()});
+render();
+}
+</script>
+</body>
+</html>
