@@ -64,5 +64,6 @@ rep('<li>10 Wiederholungen, jeder Satz bis zum Versagen</li><li>Die Zahlen oben 
 rep('Übungen pro Muskel','Übungen pro Muskel (ungefähr)')
 rep('placeholder="z. B. 30 kg"','placeholder="z. B. 2 Tüten"')
 rep('>Gewicht <input','>Menge <input')
+rep('url(/casper/plan.jpg) center','url(/casper/bg.jpg) center 30%')
 out=root/"casper"/"couch"; out.mkdir(exist_ok=True)
 (out/"index.html").write_text(s)

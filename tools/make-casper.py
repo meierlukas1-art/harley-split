@@ -8,5 +8,5 @@ def rep(a,b):
 rep('<span class="av" aria-hidden="true">L</span><div><b>Hallo Lukas!</b>','<span class="av" aria-hidden="true">C</span><div><b>Hallo Casper!</b>')
 rep('<img src="anim/','<img src="/anim/')
 rep('const KEY="harley-split-v1";','const KEY="harley-split-kaspar-v1";')
-rep('</style>','body{background:transparent}body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(20,20,20,.55),rgba(20,20,20,.7)),url(/casper/bg.jpg) center 30%/cover no-repeat #141414}\n</style>')
+rep('</style>','body{background:transparent}body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(20,20,20,.55),rgba(20,20,20,.7)),url(/casper/plan.jpg) center/cover no-repeat #141414}\n</style>')
 (root/"casper"/"index.html").write_text(s)

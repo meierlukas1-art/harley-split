@@ -5,11 +5,12 @@ const SALT = "922b6bb110d5d8222cb645324e72522e";
 const PW_HASH = "dde03fc2a9ade8b777894ceab26b9a9e2724554835ca9fb0502386477f36a395";
 const TOKEN_HASH = "df9b1d24a8ec6990735a7b3b890bac34ff07242d555ae5dc76d1dc4fb0b23707";
 import * as CASPER_IMG from "./casper-bg.js";
+import * as CASPER_PLAN_IMG from "./casper-plan-bg.js";
 import * as VALENTIN_IMG from "./valentin-bg.js";
 // Seiten fuer Freunde: eigenes Passwort, eigener Cookie, verschluesseltes Hintergrundfoto.
 const FRIENDS = {
-  casper: { name: "Casper", cookie: "hk", salt: "11b1641f779131e82e1714520e732071", pw: "0235ceabc93a4b7bbac53bf67f1bfbe47aeb5e05f639c43f7aea1dd2f4ee9920", token: "8c530909e90cd8131b8bb860c5a16d558d61e7117655ec14888765f7312c68fb", label: "harley-split-kaspar-login-v1", img: CASPER_IMG },
-  valentin: { name: "Valentin", cookie: "hv", salt: "d6bccd2e2e5ee7aa1da2c55f94d5ef03", pw: "f66d0ab7d071db25f6d988cb75fad005e6af8d1ff2904f4c0727c3cf3c51ffbf", token: "461260ebfe1ac608c1eeca5d51721de5db7ae6a83cf3b07371491e140f36024e", label: "harley-split-valentin-login-v1", img: VALENTIN_IMG },
+  casper: { name: "Casper", cookie: "hk", salt: "11b1641f779131e82e1714520e732071", pw: "0235ceabc93a4b7bbac53bf67f1bfbe47aeb5e05f639c43f7aea1dd2f4ee9920", token: "8c530909e90cd8131b8bb860c5a16d558d61e7117655ec14888765f7312c68fb", label: "harley-split-kaspar-login-v1", imgs: { "bg.jpg": CASPER_IMG, "plan.jpg": CASPER_PLAN_IMG } },
+  valentin: { name: "Valentin", cookie: "hv", salt: "d6bccd2e2e5ee7aa1da2c55f94d5ef03", pw: "f66d0ab7d071db25f6d988cb75fad005e6af8d1ff2904f4c0727c3cf3c51ffbf", token: "461260ebfe1ac608c1eeca5d51721de5db7ae6a83cf3b07371491e140f36024e", label: "harley-split-valentin-login-v1", imgs: { "bg.jpg": VALENTIN_IMG } },
 };
 const enc = s => new TextEncoder().encode(s);
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
@@ -60,9 +61,11 @@ async function friend(req, env, url, slug) {
   }
   if (url.pathname === base + "logout") return new Response(null, { status: 303, headers: { Location: base, "Set-Cookie": `${F.cookie}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
   if (!(await okCookie(req, F.cookie, F.token))) return page("", 401, F.name, base + "login?next=" + encodeURIComponent(url.pathname));
-  if (url.pathname === base + "bg.jpg") {
+  const imgName = url.pathname.slice(base.length);
+  if (Object.hasOwn(F.imgs, imgName)) {
+    const I = F.imgs[imgName];
     const key = await crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", enc("img:" + cookie(req, F.cookie))), "AES-GCM", false, ["decrypt"]);
-    const img = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unhex(F.img.IV) }, key, Uint8Array.from(atob(F.img.DATA), c => c.charCodeAt(0)));
+    const img = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unhex(I.IV) }, key, Uint8Array.from(atob(I.DATA), c => c.charCodeAt(0)));
     return new Response(img, { headers: { "Content-Type": "image/jpeg", "Cache-Control": "private, max-age=86400", "X-Robots-Tag": "noindex" } });
   }
   return priv(await env.ASSETS.fetch(req));
