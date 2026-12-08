@@ -1,14 +1,16 @@
-// Password gate for the Harley split page (Lukas: /, Casper: /casper/).
+// Password gate for the Harley split page (Lukas: /, Freunde: /casper/, /valentin/).
 // Only one-way hashes are stored here; the password itself is not in this repo.
 const COOKIE = "hs";
 const SALT = "922b6bb110d5d8222cb645324e72522e";
 const PW_HASH = "dde03fc2a9ade8b777894ceab26b9a9e2724554835ca9fb0502386477f36a395";
 const TOKEN_HASH = "df9b1d24a8ec6990735a7b3b890bac34ff07242d555ae5dc76d1dc4fb0b23707";
-const K_COOKIE = "hk";
-const K_SALT = "11b1641f779131e82e1714520e732071";
-const K_PW_HASH = "0235ceabc93a4b7bbac53bf67f1bfbe47aeb5e05f639c43f7aea1dd2f4ee9920";
-const K_TOKEN_HASH = "8c530909e90cd8131b8bb860c5a16d558d61e7117655ec14888765f7312c68fb";
-import { IV as K_IV, DATA as K_DATA } from "./casper-bg.js";
+import * as CASPER_IMG from "./casper-bg.js";
+import * as VALENTIN_IMG from "./valentin-bg.js";
+// Seiten fuer Freunde: eigenes Passwort, eigener Cookie, verschluesseltes Hintergrundfoto.
+const FRIENDS = {
+  casper: { name: "Casper", cookie: "hk", salt: "11b1641f779131e82e1714520e732071", pw: "0235ceabc93a4b7bbac53bf67f1bfbe47aeb5e05f639c43f7aea1dd2f4ee9920", token: "8c530909e90cd8131b8bb860c5a16d558d61e7117655ec14888765f7312c68fb", label: "harley-split-kaspar-login-v1", img: CASPER_IMG },
+  valentin: { name: "Valentin", cookie: "hv", salt: "ffe4b39ccd9995c6d57715df0fe5de94", pw: "5617f519b49feb25d5098ecc34edff6fac828545946e8d134a7bf46f7f816fce", token: "c5b335e6ff7f3efa19ccaeac98a25455984b6ce0a7c24eee525c05fcad39b21f", label: "harley-split-valentin-login-v1", img: VALENTIN_IMG },
+};
 const enc = s => new TextEncoder().encode(s);
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
 const unhex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
@@ -43,22 +45,24 @@ const cookie = (req, name) => { const c = (req.headers.get("Cookie") || "").spli
 const okCookie = async (req, name, hash) => { const t = cookie(req, name); return !!t && (await sha(t)) === hash; };
 const priv = res => { const out = new Response(res.body, res); out.headers.set("Cache-Control", "no-store"); out.headers.set("X-Robots-Tag", "noindex"); return out; };
 
-async function casper(req, env, url) {
-  if (url.pathname === "/casper") return Response.redirect(url.origin + "/casper/", 301);
-  if (url.pathname === "/casper/login" && req.method === "POST") {
+async function friend(req, env, url, slug) {
+  const F = FRIENDS[slug], base = "/" + slug + "/";
+  if (url.pathname === "/" + slug) return Response.redirect(url.origin + base, 301);
+  if (url.pathname === base + "login" && req.method === "POST") {
     const pw = String((await req.formData()).get("pw") || "");
-    if (pw && (await pwHash(pw, K_SALT)) === K_PW_HASH) {
-      const t = await loginToken(pw, "harley-split-kaspar-login-v1");
+    if (pw && (await pwHash(pw, F.salt)) === F.pw) {
+      const t = await loginToken(pw, F.label);
       const nx = url.searchParams.get("next") || "";
-      return new Response(null, { status: 303, headers: { Location: /^\/casper\/[\w\/-]*$/.test(nx) ? nx : "/casper/", "Set-Cookie": `${K_COOKIE}=${t}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax` } });
+      const ok = nx.startsWith(base) && /^[\w\/-]*$/.test(nx);
+      return new Response(null, { status: 303, headers: { Location: ok ? nx : base, "Set-Cookie": `${F.cookie}=${t}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax` } });
     }
-    return page("Falsches Passwort, versuch es nochmal.", 401, "Casper", "/casper/login" + url.search);
+    return page("Falsches Passwort, versuch es nochmal.", 401, F.name, base + "login" + url.search);
   }
-  if (url.pathname === "/casper/logout") return new Response(null, { status: 303, headers: { Location: "/casper/", "Set-Cookie": `${K_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
-  if (!(await okCookie(req, K_COOKIE, K_TOKEN_HASH))) return page("", 401, "Casper", "/casper/login?next=" + encodeURIComponent(url.pathname));
-  if (url.pathname === "/casper/bg.jpg") {
-    const key = await crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", enc("img:" + cookie(req, K_COOKIE))), "AES-GCM", false, ["decrypt"]);
-    const img = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unhex(K_IV) }, key, Uint8Array.from(atob(K_DATA), c => c.charCodeAt(0)));
+  if (url.pathname === base + "logout") return new Response(null, { status: 303, headers: { Location: base, "Set-Cookie": `${F.cookie}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
+  if (!(await okCookie(req, F.cookie, F.token))) return page("", 401, F.name, base + "login?next=" + encodeURIComponent(url.pathname));
+  if (url.pathname === base + "bg.jpg") {
+    const key = await crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", enc("img:" + cookie(req, F.cookie))), "AES-GCM", false, ["decrypt"]);
+    const img = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unhex(F.img.IV) }, key, Uint8Array.from(atob(F.img.DATA), c => c.charCodeAt(0)));
     return new Response(img, { headers: { "Content-Type": "image/jpeg", "Cache-Control": "private, max-age=86400", "X-Robots-Tag": "noindex" } });
   }
   return priv(await env.ASSETS.fetch(req));
@@ -68,8 +72,9 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === "/kaspar" || url.pathname.startsWith("/kaspar/")) return Response.redirect(url.origin + "/casper/", 301);
-    if (url.pathname === "/casper" || url.pathname.startsWith("/casper/")) return casper(req, env, url);
-    if (url.pathname.startsWith("/anim/") && (await okCookie(req, K_COOKIE, K_TOKEN_HASH))) return priv(await env.ASSETS.fetch(req));
+    const slug = url.pathname.split("/")[1];
+    if (Object.hasOwn(FRIENDS, slug)) return friend(req, env, url, slug);
+    if (url.pathname.startsWith("/anim/")) for (const F of Object.values(FRIENDS)) if (await okCookie(req, F.cookie, F.token)) return priv(await env.ASSETS.fetch(req));
     if (url.pathname === "/login" && req.method === "POST") {
       const form = await req.formData();
       const pw = String(form.get("pw") || "");
