@@ -253,7 +253,7 @@ function drawDay(){
 }
 function finishHtml(i,dc,tot){
   const t=today(),already=S.log.some(e=>e.d===i&&e.at===t);
-  const info=already?"Heute schon abgehakt.":tot?`${dc} von ${tot} Sätzen abgehakt. Gewichte bleiben gespeichert.`:"Lockeres Radfahren reicht.";
+  const info=already?"Heute schon abgehakt.":tot?`${dc} von ${tot} Sätzen abgehakt. Beim Abschließen werden alle Sätze abgehakt.`:"Lockeres Radfahren reicht.";
   return `<div class="finish"><button class="btn main" id="finish" data-i="${i}">${D[i].rest?"Ruhetag abhaken":"Training abschließen"}</button><span>${info}</span></div>`;
 }
 function drawToday(){
@@ -279,7 +279,7 @@ addEventListener("scroll",markNav,{passive:true});
 todayEl.addEventListener("click",e=>{if(e.target.id!=="go")return;S.day=next();save();render()});
 hist.addEventListener("click",e=>{const b=e.target.closest(".rm");if(!b)return;S.log.splice(+b.dataset.k,1);save();render()});
 sess.addEventListener("click",e=>{if(e.target.id!=="finish")return;const i=+e.target.dataset.i,d=D[i];
-  S.log.push({d:i,at:today(),sets:doneCount(i),tot:total(d)});
+  S.log.push({d:i,at:today(),sets:total(d),tot:total(d)});
   Object.keys(S.done).forEach(k=>{if(k.startsWith(i+"-"))delete S.done[k]});
   S.day=next();save();render();todayEl.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
 week.addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;S.day=+b.dataset.i;save();render()});
