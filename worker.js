@@ -75,6 +75,9 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === "/kaspar" || url.pathname.startsWith("/kaspar/")) return Response.redirect(url.origin + "/casper/", 301);
+    // Liegestuetz-Zeit: oeffentlich, ohne Passwort (enthaelt keine privaten Daten)
+    if (url.pathname === "/liegestuetze") return Response.redirect(url.origin + "/liegestuetze/", 301);
+    if (url.pathname.startsWith("/liegestuetze/")) return env.ASSETS.fetch(req);
     const slug = url.pathname.split("/")[1];
     if (Object.hasOwn(FRIENDS, slug)) return friend(req, env, url, slug);
     if (url.pathname.startsWith("/anim/")) for (const F of Object.values(FRIENDS)) if (await okCookie(req, F.cookie, F.token)) return priv(await env.ASSETS.fetch(req));

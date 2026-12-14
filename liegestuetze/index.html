@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liegestütz-Zeit</title>
+<meta name="claude:search" content="Eine Handy-Website, mit der man Bildschirmzeit durch Liegestütze verdient. Die Kamera zählt die Liegestütze automatisch, alternativ tippt man bei jeder Wiederholung mit der Nase aufs Display. Jede Liegestütze bringt Minuten Guthaben, die ein Countdown-Timer verbraucht. Kräftiges blaues Design mit großer Zeitanzeige, ähnlich wie Pushup-für-Screentime-Apps.">
+<meta name="theme-color" content="#2140ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Liegestütz-Zeit">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e1a);--ink:light-dark(#0b0e1a,#f3f4fa);--soft:light-dark(#5b6076,#a3a8c0);--card:light-dark(#f1f3ff,#161b30);--line:light-dark(#dfe3f5,#262c47);--blue:#2140ff;--coral:#ff4f2b;--onb:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,.big{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,6vw,36px);margin-bottom:6px}
+p{margin:0}
+button{font:inherit;font-weight:700;font-size:17px;min-height:48px;padding:0 22px;border:0;border-radius:999px;cursor:pointer;color:var(--ink);background:var(--card)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--blue);color:var(--onb);padding:calc(env(safe-area-inset-top) + 18px) 0 30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.top b{font-stretch:112%;font-weight:800;font-size:18px}
+.top span{font-size:14px;opacity:.85}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.ring{width:clamp(150px,40vw,210px);aspect-ratio:1;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .big{font-size:clamp(38px,11vw,56px);font-variant-numeric:tabular-nums}
+.ring small{font-size:13px;opacity:.85}
+.hero p{font-size:17px;opacity:.95;margin-bottom:14px;max-width:34ch}
+.hero .row{display:flex;flex-wrap:wrap;gap:10px}
+.hero button{background:#fff;color:var(--blue)}
+.hero button.go{background:var(--coral);color:#fff}
+.state{display:inline-block;font-size:14px;font-weight:700;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:999px;margin-bottom:10px}
+@media(max-width:520px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}.hero .row{justify-content:center}.hero p{margin-inline:auto}}
+section{padding:34px 0 8px}
+.sub{color:var(--soft);margin-bottom:18px;max-width:60ch}
+.modes{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.stage{position:relative;border-radius:22px;overflow:hidden;background:#0b0e1a;color:#fff;aspect-ratio:4/3;max-height:70vh;width:100%}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.stage .ov{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;gap:12px}
+.stage .cnt{position:absolute;left:16px;top:12px;font-stretch:112%;font-weight:800;font-size:clamp(64px,18vw,120px);line-height:1;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.stage .msg{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(11,14,26,.75);padding:8px 14px;border-radius:14px;font-size:15px}
+.stage .gain{position:absolute;right:16px;top:18px;background:var(--coral);font-weight:800;padding:6px 14px;border-radius:999px;font-size:18px}
+.nose{position:absolute;inset:0;border:0;border-radius:0;background:var(--coral);color:#fff;display:grid;place-content:center;gap:6px;font-size:20px}
+.nose .big{font-size:clamp(90px,28vw,170px)}
+.nose:active{background:#e13d1b}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ctl .go{background:var(--coral);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:var(--card);border-radius:18px;padding:16px}
+.stat .big{font-size:36px;font-variant-numeric:tabular-nums}
+.stat .big.c{color:var(--coral)}
+.stat span{color:var(--soft);font-size:14px}
+.week{display:grid;gap:8px;margin-top:18px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--blue);min-width:3px}
+.bar.today i{background:var(--coral)}
+.bar b{text-align:end;font-variant-numeric:tabular-nums}
+.set{display:grid;gap:14px;max-width:560px}
+.set label{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:10px 14px}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.note{background:var(--card);border-radius:18px;padding:16px 18px;max-width:70ch;color:var(--soft);font-size:15px}
+.note b{color:var(--ink)}
+footer{padding:36px 0 calc(env(safe-area-inset-bottom) + 36px);color:var(--soft);font-size:14px}
+.hide{display:none!important}
+.dlg{position:fixed;inset:0;background:rgba(5,7,15,.6);display:grid;place-items:center;padding:20px;z-index:9}
+.dlg div{background:var(--bg);border-radius:22px;padding:24px;max-width:380px;text-align:center}
+.dlg .big{font-size:34px;margin-bottom:8px}
+.dlg p{color:var(--soft);margin-bottom:18px}
+.dlg button{background:var(--coral);color:#fff}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s}@keyframes pop{40%{transform:scale(1.12)}}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><b>Liegestütz-Zeit</b><span id="today">Heute</span></div>
+  <div class="hero">
+   <div class="ring">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="8"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#ff4f2b" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg>
+    <div class="t"><div class="big" id="bal">0:00</div><small>Minuten Guthaben</small></div>
+   </div>
+   <div>
+    <div class="state" id="state">Timer pausiert</div>
+    <p id="lead">Mach Liegestütze, um Bildschirmzeit zu verdienen. Starte den Timer, wenn du am Handy bist.</p>
+    <div class="row"><button id="run" class="go">Bildschirmzeit starten</button><button id="toTrain">Liegestütze machen</button></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <section id="train">
+  <h2>Zeit verdienen</h2>
+  <p class="sub" id="perTxt">Jede saubere Liegestütze bringt 1 Minute.</p>
+  <div class="modes" role="group" aria-label="Zählart">
+   <button id="mCam" aria-pressed="true">Kamera zählt</button>
+   <button id="mNose" aria-pressed="false">Nase tippt</button>
+  </div>
+  <div class="stage" id="stage">
+   <video id="vid" playsinline muted class="hide"></video>
+   <canvas id="cv" class="hide"></canvas>
+   <div class="ov" id="ov">
+    <p id="ovTxt">Leg das Handy seitlich neben dich auf den Boden, sodass die Kamera deinen ganzen Körper von der Seite sieht.</p>
+    <div><button id="startCam" class="go" style="background:var(--coral);color:#fff">Kamera starten</button></div>
+   </div>
+   <button class="nose hide" id="nose" aria-label="Liegestütze zählen"><span class="big" id="noseCnt">0</span><span>Mit der Nase hier antippen</span></button>
+   <div class="cnt hide" id="cnt">0</div>
+   <div class="gain hide" id="gain">+0 Min</div>
+   <div class="msg hide" id="msg">Lade Erkennung …</div>
+  </div>
+  <div class="ctl">
+   <button id="done" class="go" disabled>Fertig</button>
+   <button id="undo" disabled>Letzte abziehen</button>
+  </div>
+ </section>
+
+ <section>
+  <h2>Deine Woche</h2>
+  <div class="stats">
+   <div class="stat"><div class="big c" id="sToday">0</div><span>Liegestütze heute</span></div>
+   <div class="stat"><div class="big" id="sTotal">0</div><span>Liegestütze insgesamt</span></div>
+   <div class="stat"><div class="big" id="sUsed">0</div><span>Minuten verbraucht</span></div>
+   <div class="stat"><div class="big" id="sStreak">0</div><span>Tage in Folge</span></div>
+  </div>
+  <div class="week" id="week"></div>
+ </section>
+
+ <section>
+  <h2>Einstellungen</h2>
+  <div class="set">
+   <label for="per">Minuten pro Liegestütze <select id="per"><option value="0.5">0,5</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+   <label for="strict">Wie tief runter <select id="strict"><option value="leicht">Leicht</option><option value="normal">Normal</option><option value="streng">Streng</option></select></label>
+   <label for="sound">Ton, wenn die Zeit um ist <select id="sound"><option value="1">An</option><option value="0">Aus</option></select></label>
+   <div><button id="reset">Alles zurücksetzen</button></div>
+  </div>
+ </section>
+
+ <section>
+  <div class="note"><b>Gut zu wissen:</b> Eine Website kann andere Apps nicht sperren. Liegestütz-Zeit ist dein Guthaben-Konto mit Timer: Du startest ihn, wenn du zockst oder scrollst, und hörst auf, wenn er abläuft. Die Kamera wertet alles nur auf deinem Handy aus, es wird kein Bild hochgeladen. Am besten über „Zum Home-Bildschirm“ wie eine App speichern.</div>
+ </section>
+</main>
+<footer><div class="wrap">Liegestütz-Zeit · Daten bleiben nur auf diesem Gerät.</div></footer>
+
+<div class="dlg hide" id="dlg"><div><div class="big" id="dlgH">Zeit ist um!</div><p id="dlgP">Mach ein paar Liegestütze für neue Minuten.</p><button id="dlgOk">Okay</button></div></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const KEY = "liegestuetz-zeit-v1";
+const dayKey = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+let S = { bal: 0, used: 0, hist: {}, run: null, set: { per: 1, strict: "normal", sound: 1 } };
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) S = { ...S, ...o, set: { ...S.set, ...o.set } }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+// ---------- Guthaben + Timer ----------
+const liveBal = () => S.run ? Math.max(0, S.run.bal - (Date.now() - S.run.t) / 1000) : S.bal;
+const fmt = s => { s = Math.ceil(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? h + ":" + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0") : m + ":" + String(x).padStart(2, "0"); };
+let peak = 0;
+function addSeconds(sec) {
+  if (S.run) { S.run.bal += sec; } else S.bal = Math.max(0, S.bal + sec);
+  save(); drawBal();
+}
+function stopRun(ended) {
+  if (!S.run) return;
+  const b = liveBal();
+  S.used += S.run.bal - b; S.bal = b; S.run = null; save(); drawBal();
+  if (ended) { showDlg("Zeit ist um!", "Dein Guthaben ist aufgebraucht. Leg das Handy weg oder verdien dir neue Minuten mit Liegestützen."); alarm(); }
+}
+function drawBal() {
+  const b = liveBal(); peak = Math.max(peak, b, 1);
+  $("bal").textContent = fmt(b);
+  $("arc").style.strokeDashoffset = 276.5 * (1 - Math.min(1, b / peak));
+  $("state").textContent = S.run ? "Timer läuft" : b > 0 ? "Timer pausiert" : "Kein Guthaben";
+  $("run").textContent = S.run ? "Pausieren" : "Bildschirmzeit starten";
+  $("run").disabled = !S.run && b <= 0;
+  $("lead").textContent = S.run ? "Deine Zeit läuft. Pausier den Timer, sobald du das Handy weglegst." : b > 0 ? "Starte den Timer, wenn du am Handy zockst oder scrollst." : "Kein Guthaben mehr. Mach Liegestütze, um Bildschirmzeit zu verdienen.";
+  document.title = S.run ? fmt(b) + " · Liegestütz-Zeit" : "Liegestütz-Zeit";
+}
+$("run").onclick = () => {
+  if (S.run) stopRun(false);
+  else if (S.bal > 0) { peak = S.bal; S.run = { t: Date.now(), bal: S.bal }; save(); unlockAudio(); drawBal(); }
+};
+setInterval(() => { if (S.run) { if (liveBal() <= 0) stopRun(true); else drawBal(); } }, 500);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.run && liveBal() <= 0) stopRun(true); });
+
+let actx = null;
+function unlockAudio() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {} }
+function beep(f, d, when = 0) {
+  if (!actx) return;
+  const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + when;
+  o.frequency.value = f; o.connect(g); g.connect(actx.destination);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.start(t); o.stop(t + d + 0.02);
+}
+function alarm() {
+  try { navigator.vibrate && navigator.vibrate([300, 150, 300, 150, 300]); } catch (e) {}
+  if (+S.set.sound) [0, .3, .6].forEach(w => beep(880, .22, w));
+}
+function showDlg(h, p) { $("dlgH").textContent = h; $("dlgP").textContent = p; $("dlg").classList.remove("hide"); $("dlgOk").focus(); }
+$("dlgOk").onclick = () => $("dlg").classList.add("hide");
+
+// ---------- Statistik ----------
+function drawStats() {
+  const t = dayKey(), reps = Object.values(S.hist).reduce((a, b) => a + b, 0);
+  $("sToday").textContent = S.hist[t] || 0;
+  $("sTotal").textContent = reps;
+  $("sUsed").textContent = Math.round(S.used / 60);
+  let st = 0; const d = new Date(); if (!S.hist[dayKey(d)]) d.setDate(d.getDate() - 1);
+  while (S.hist[dayKey(d)]) { st++; d.setDate(d.getDate() - 1); }
+  $("sStreak").textContent = st;
+  const days = []; for (let i = 6; i >= 0; i--) { const x = new Date(); x.setDate(x.getDate() - i); days.push(x); }
+  const mx = Math.max(10, ...days.map(x => S.hist[dayKey(x)] || 0));
+  const wd = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+  $("week").innerHTML = days.map(x => { const n = S.hist[dayKey(x)] || 0; return `<div class="bar${dayKey(x) === t ? " today" : ""}"><span>${dayKey(x) === t ? "Heute" : wd[x.getDay()]}</span><i style="width:${n / mx * 100}%"></i><b>${n}</b></div>`; }).join("");
+  $("today").textContent = new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" });
+  $("perTxt").textContent = "Jede saubere Liegestütze bringt " + String(S.set.per).replace(".", ",") + (S.set.per == 1 ? " Minute." : " Minuten.");
+}
+
+// ---------- Session ----------
+let reps = 0, mode = "cam", lastRep = 0;
+function rep() {
+  const now = Date.now(); if (now - lastRep < 300) return; lastRep = now;
+  reps++; const t = dayKey(); S.hist[t] = (S.hist[t] || 0) + 1;
+  addSeconds(S.set.per * 60); drawStats(); drawSession(true);
+  beep(660, .08);
+  try { navigator.vibrate && navigator.vibrate(40); } catch (e) {}
+}
+function drawSession(pop) {
+  for (const id of ["cnt", "noseCnt"]) { const el = $(id); el.textContent = reps; if (pop) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); } }
+  $("gain").textContent = "+" + String(reps * S.set.per).replace(".", ",") + " Min";
+  $("done").disabled = $("undo").disabled = reps === 0;
+}
+$("undo").onclick = () => {
+  if (!reps) return; reps--; const t = dayKey(); S.hist[t] = Math.max(0, (S.hist[t] || 0) - 1);
+  addSeconds(-S.set.per * 60); drawStats(); drawSession(false);
+};
+$("done").onclick = () => {
+  const n = reps; stopCam(); reps = 0; drawSession(false); setMode(mode);
+  if (n) showDlg("+" + String(n * S.set.per).replace(".", ",") + " Minuten", n + (n === 1 ? " Liegestütze" : " Liegestütze") + " geschafft. Dein Guthaben: " + fmt(liveBal()) + " Minuten.");
+};
+$("toTrain").onclick = () => $("train").scrollIntoView({ behavior: "smooth" });
+
+function setMode(m) {
+  mode = m;
+  $("mCam").setAttribute("aria-pressed", m === "cam"); $("mNose").setAttribute("aria-pressed", m === "nose");
+  if (m === "nose") { stopCam(); ["ov", "msg", "cnt", "vid", "cv"].forEach(i => $(i).classList.add("hide")); $("nose").classList.remove("hide"); $("gain").classList.remove("hide"); }
+  else { $("nose").classList.add("hide"); if (!stream) { $("ov").classList.remove("hide"); $("gain").classList.add("hide"); } }
+}
+$("mCam").onclick = () => setMode("cam");
+$("mNose").onclick = () => { unlockAudio(); setMode("nose"); };
+$("nose").addEventListener("pointerdown", e => { e.preventDefault(); unlockAudio(); rep(); });
+
+// ---------- Kamera + Pose-Erkennung ----------
+let stream = null, landmarker = null, raf = 0, phase = "up", ang = null, lastTs = -1;
+const vid = $("vid"), cv = $("cv"), cx = cv.getContext("2d");
+const MP = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3";
+const MODEL = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
+const msg = t => { $("msg").textContent = t; $("msg").classList.remove("hide"); };
+
+async function startCam() {
+  unlockAudio();
+  $("startCam").disabled = true; $("ovTxt").textContent = "Kamera wird gestartet …";
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+  } catch (e) {
+    stream = null; $("startCam").disabled = false;
+    $("ovTxt").textContent = "Die Kamera ist hier nicht erlaubt. Erlaube den Kamera-Zugriff im Browser oder nimm „Nase tippt“: Handy unter dein Gesicht legen und bei jeder Liegestütze mit der Nase aufs Display tippen.";
+    return;
+  }
+  vid.srcObject = stream; await vid.play().catch(() => {});
+  $("ov").classList.add("hide"); ["vid", "cv", "cnt", "gain"].forEach(i => $(i).classList.remove("hide"));
+  drawSession(false);
+  if (!landmarker) {
+    msg("Lade Erkennung … (einmalig ein paar MB)");
+    try {
+      const { PoseLandmarker, FilesetResolver } = await import(MP + "/vision_bundle.mjs");
+      const fs = await FilesetResolver.forVisionTasks(MP + "/wasm");
+      const opt = gpu => ({ baseOptions: { modelAssetPath: MODEL, delegate: gpu ? "GPU" : "CPU" }, runningMode: "VIDEO", numPoses: 1 });
+      try { landmarker = await PoseLandmarker.createFromOptions(fs, opt(true)); }
+      catch (e) { landmarker = await PoseLandmarker.createFromOptions(fs, opt(false)); }
+    } catch (e) {
+      msg("Die Erkennung konnte nicht geladen werden. Prüf dein Internet oder nimm „Nase tippt“.");
+      return;
+    }
+  }
+  if (!stream) return;
+  msg("Geh in Position: Arme gestreckt, ganzer Körper im Bild.");
+  phase = "up"; ang = null; loop();
+}
+$("startCam").onclick = startCam;
+
+function stopCam() {
+  cancelAnimationFrame(raf); raf = 0;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null; vid.srcObject = null;
+  ["vid", "cv", "cnt", "msg", "gain"].forEach(i => $(i).classList.add("hide"));
+  $("startCam").disabled = false;
+  $("ovTxt").textContent = "Leg das Handy seitlich neben dich auf den Boden, sodass die Kamera deinen ganzen Körper von der Seite sieht.";
+  if (mode === "cam") $("ov").classList.remove("hide");
+}
+
+const angle = (a, b, c) => { const v1 = [a.x - b.x, a.y - b.y], v2 = [c.x - b.x, c.y - b.y]; const d = Math.hypot(...v1) * Math.hypot(...v2) || 1; return Math.acos(Math.max(-1, Math.min(1, (v1[0] * v2[0] + v1[1] * v2[1]) / d))) * 180 / Math.PI; };
+const vis = p => p ? (p.visibility ?? 1) : 0;
+const DOWN = { leicht: 115, normal: 100, streng: 85 };
+const BONES = [[11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24], [23, 25], [25, 27], [24, 26], [26, 28]];
+
+function loop() {
+  raf = requestAnimationFrame(loop);
+  if (!landmarker || vid.readyState < 2) return;
+  const ts = performance.now(); if (ts <= lastTs) return; lastTs = ts;
+  let res; try { res = landmarker.detectForVideo(vid, ts); } catch (e) { return; }
+  const w = vid.videoWidth, h = vid.videoHeight;
+  if (cv.width !== w) { cv.width = w; cv.height = h; }
+  cx.clearRect(0, 0, w, h);
+  const L = res.landmarks && res.landmarks[0];
+  if (!L) { msg("Ich sehe dich nicht. Geh weiter weg, bis dein ganzer Oberkörper im Bild ist."); return; }
+  // Seite mit besserer Sicht nehmen (links 11-13-15, rechts 12-14-16)
+  const sides = [[11, 13, 15, 23], [12, 14, 16, 24]].map(s => ({ s, v: Math.min(vis(L[s[0]]), vis(L[s[1]]), vis(L[s[2]])) }));
+  const best = sides[0].v >= sides[1].v ? sides[0] : sides[1];
+  cx.lineWidth = Math.max(3, w / 160); cx.lineCap = "round";
+  for (const [a, b] of BONES) { if (vis(L[a]) < .4 || vis(L[b]) < .4) continue; const arm = best.s.includes(a) && best.s.includes(b) && a !== best.s[3] && b !== best.s[3]; cx.strokeStyle = arm ? "#ff4f2b" : "rgba(255,255,255,.8)"; cx.beginPath(); cx.moveTo(L[a].x * w, L[a].y * h); cx.lineTo(L[b].x * w, L[b].y * h); cx.stroke(); }
+  if (best.v < .5) { msg("Arme nicht gut zu sehen. Leg das Handy so hin, dass es dich von der Seite filmt."); return; }
+  const [sh, el, wr, hip] = best.s.map(i => L[i]);
+  // Stehen? Dann nicht zählen (Schulter deutlich über Hüfte)
+  if (vis(hip) > .5 && hip.y - sh.y > .25 && hip.y - sh.y > Math.abs(hip.x - sh.x) * 1.5) { msg("Geh in die Liegestütz-Position, im Stehen zähle ich nicht."); return; }
+  const a = angle(sh, el, wr);
+  ang = ang == null ? a : ang * .6 + a * .4;
+  const down = DOWN[S.set.strict] || 100;
+  if (phase === "up" && ang < down) phase = "down";
+  else if (phase === "down" && ang > 150) { phase = "up"; rep(); }
+  msg((phase === "down" ? "Gut, jetzt hochdrücken! " : "Runter! ") + "Ellbogen " + Math.round(ang) + "°");
+}
+
+// ---------- Einstellungen ----------
+$("per").value = String(S.set.per); $("strict").value = S.set.strict; $("sound").value = String(S.set.sound);
+$("per").onchange = e => { S.set.per = +e.target.value; save(); drawStats(); drawSession(false); };
+$("strict").onchange = e => { S.set.strict = e.target.value; save(); };
+$("sound").onchange = e => { S.set.sound = +e.target.value; save(); };
+let resetArmed = 0;
+$("reset").onclick = () => {
+  if (Date.now() - resetArmed > 4000) { resetArmed = Date.now(); $("reset").textContent = "Wirklich? Nochmal tippen"; setTimeout(() => $("reset").textContent = "Alles zurücksetzen", 4000); return; }
+  S = { bal: 0, used: 0, hist: {}, run: null, set: S.set }; save(); peak = 0; drawBal(); drawStats(); $("reset").textContent = "Alles zurücksetzen";
+};
+
+peak = S.run ? S.run.bal : S.bal;
+drawBal(); drawStats(); drawSession(false);
+if (S.run && liveBal() <= 0) stopRun(true);
+try { if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window) navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
+}
+</script>
+</body>
+</html>
