@@ -79,6 +79,42 @@ h2{font-size:clamp(28px,3.5vw,38px)}
 .finish .btn{margin:0}.finish span{font-size:14px;color:var(--mute)}
 .btn.main{background:var(--red);border-color:var(--red);color:#fff;font-size:17px;padding:0 22px}
 .hist{margin-top:36px}
+.goal{margin-top:36px}
+.goal .card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
+.goal .cd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.goal .cd b{font-size:40px;line-height:1;font-weight:700}
+.goal .cd span{color:var(--mute)}
+.goal .ph{display:inline-block;margin:10px 0 6px;padding:4px 12px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:14px}
+.goal .ph-info{margin:0;font-size:15px}
+.goal .tl{display:flex;gap:4px;margin-top:12px}
+.goal .tl i{height:8px;border-radius:4px;background:#3a3a3a;position:relative;overflow:hidden}
+.goal .tl i b{position:absolute;inset:0;background:var(--red);transform-origin:left}
+.goal .tl-l{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+.goal form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.goal form label{font-weight:700}
+.goal form input{font:inherit;font-size:16px;width:7em;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.goal form .btn{margin:0}
+.goal .stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.goal .chip.ok{border-color:#2e7d32;color:#a5d6a7}.goal .chip.warn{border-color:#b26a00;color:#ffcc80}
+.goal svg{display:block;width:100%;height:auto;margin-top:12px}
+.goal ol{list-style:none;margin:10px 0 0;padding:0;max-height:260px;overflow:auto}
+.goal li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
+.goal li .rm{all:unset;cursor:pointer;min-height:40px;padding:0 10px;display:grid;place-items:center;font-size:14px;color:var(--mute)}
+.goal li .rm:focus-visible,.goal form input:focus-visible{outline:3px solid var(--ink)}
+.goal .bars{display:grid;gap:10px;margin-top:6px}
+.goal .bars div{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.goal .bars .tr{height:10px;border-radius:5px;background:#3a3a3a;overflow:hidden}
+.goal .bars .tr i{display:block;height:100%;background:var(--red);border-radius:5px}
+.goal .bars .tr i.full{background:#2e7d32}
+.goal .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.goal .quick button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:4px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.goal .quick button small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.goal .quick button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.goal #fform{margin-top:12px}
+.goal #fform input{width:auto;flex:1 1 7em;min-width:0}
+.goal #fform input.n{flex:2 1 10em}
+.goal h3{margin:0 0 8px;font-size:18px}
+.goal .hint{font-size:14px;color:var(--mute);margin:10px 0 0}
 .hist .stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
 .hist ol{list-style:none;margin:0;padding:0}
 .hist li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
@@ -152,7 +188,7 @@ body{background:transparent}body::before{content:"";position:fixed;inset:0;z-ind
 <body>
 <header class="app"><div class="in">
   <div class="hi"><span class="av" aria-hidden="true">V</span><div><b>Hallo Valentin!</b><small>Valentins 7-Tage-Couch-Split</small></div></div>
-  <nav class="tabs" aria-label="Bereiche"><a href="#plan" class="on">Training</a><a href="#exercises">Übungen</a><a href="#history">Verlauf</a></nav>
+  <nav class="tabs" aria-label="Bereiche"><a href="#plan" class="on">Training</a><a href="#exercises">Übungen</a><a href="#history">Verlauf</a><a href="#goal" class="goal-tab">Ziel</a></nav>
 </div></header>
 <main class="band" id="plan">
   <p class="intro">Snacks, Couch, Gaming, Ruhetag vom Ruhen, dann Snack Day B, Schlaf Day, Cheat Day. Wenige Sätze, jeder bis zum Sofa.</p>
@@ -172,6 +208,8 @@ body{background:transparent}body::before{content:"";position:fixed;inset:0;z-ind
   </div>
 
   <section class="hist" id="hist"></section>
+
+  <section class="goal" id="goalbox"></section>
 
   <p class="note">Wissenschaftlich nicht geprüft. Nebenwirkungen: Krümel im Bett, eckige Augen. Haken und Verlauf bleiben in diesem Browser gespeichert.</p>
 </main>
@@ -207,6 +245,8 @@ const KEY="valentin-couch-v1";
 let S={day:0,done:{},kg:{},log:[],alt:{}};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 if(!Array.isArray(S.log))S.log=[];
+if(!Array.isArray(S.w))S.w=[];
+if(!S.food||typeof S.food!=="object")S.food={};
 if(!S.alt||typeof S.alt!=="object")S.alt={};
 /* Gewichte gelten pro Übung (gleiche Übung an anderen Tagen = gleiches Gewicht).
    Alte Einträge pro Tag übernehmen; bei Doppelten gewinnt der zuletzt trainierte Tag. */
@@ -280,10 +320,65 @@ function drawHist(){
     return `<li style="--c:${col(d.k)}"><span class="dt">${e.at===t?"Heute":fmt(e.at)}</span><span class="nm"><i></i>${d.n}: ${esc(d.t)}</span><span class="ss">${d.rest?"Pause":`${e.sets}/${e.tot} Sätze`}</span><button class="rm" data-k="${k}" aria-label="Eintrag ${esc(d.t)} entfernen">Entfernen</button></li>`}).join("");
   hist.innerHTML=`<div class="head" id="history"><h2>Verlauf</h2></div><div class="stats"><span class="chip">${tr.length} Trainings gesamt</span><span class="chip">${last7} in den letzten 7 Tagen</span><span class="chip">${sets} Sätze abgehakt</span></div>`+(rows?`<ol>${rows}</ol>`:`<p class="empty">Hier erscheint jeder abgeschlossene Tag mit Datum.</p>`);
 }
-function render(){drawToday();drawWeek();drawDay();drawHist();loadReels(sess);loadYT(sess)}
+
+/* Ziel: lean bis 10. Juni 2027, Gewicht tracken */
+const GOAL={on:false,end:"2027-06-10",start:"2026-12-26",phases:[
+ {to:"2027-02-14",n:"Bulk zu Ende bringen",t:"Bedarf + 250–300 kcal, Ziel +0,25 kg pro Woche.",lo:0.05,hi:0.4,kcal:3100,prot:150},
+ {to:"2027-05-31",n:"Diät",t:"Ca. 2.400 kcal, 160 g Eiweiß, 8.000–10.000 Schritte. Ziel −0,5 bis −0,7 kg pro Woche. Sinkt der Schnitt 2 Wochen nicht: 150 kcal weniger.",lo:-0.9,hi:-0.3,kcal:2400,prot:160},
+ {to:"2027-06-10",n:"Feinschliff",t:"Kalorien auf Erhaltung, viel Wasser, normal salzen, gut schlafen. Keine Crash-Diät.",lo:-0.3,hi:0.3,kcal:2850,prot:150}]};
+const goalbox=document.getElementById("goalbox");
+const dnum=s=>{const [y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)/864e5};
+const avg7=(W,day)=>{const v=W.filter(e=>dnum(e.at)<=day&&dnum(e.at)>day-7).map(e=>e.kg);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+const f1=n=>n.toFixed(1).replace(".",",");
+
+/* Essen: kcal + Eiweiß pro Tag */
+const FOODS=[["Skyr 250 g",160,28],["Magerquark 250 g",170,30],["3 Eier",230,20],["Tofu 200 g",250,30],["Haferflocken 80 g + 300 ml Milch",440,21],["Proteinshake mit Milch",250,33],["Linsen 250 g gekocht",290,22],["Hüttenkäse 200 g",200,25],["Banane",105,1],["2 Scheiben Vollkornbrot",220,8],["Reis 300 g gekocht",390,8],["Nudeln 125 g roh",450,16]];
+function foodHtml(ph){
+  const t=today(),L=S.food[t]||[],kc=L.reduce((a,e)=>a+e[1],0),pr=L.reduce((a,e)=>a+e[2],0);
+  const bar=(lb,v,goal,u)=>{const p=Math.min(100,v/goal*100);return `<div><span>${lb}</span><span class="tr"><i class="${v>=goal?"full":""}" style="width:${p}%"></i></span><b>${Math.round(v)} / ${goal} ${u}</b></div>`};
+  const d7=[...Array(7)].map((_,k)=>{const dd=new Date();dd.setDate(dd.getDate()-k-1);return `${dd.getFullYear()}-${pad(dd.getMonth()+1)}-${pad(dd.getDate())}`}).filter(d=>S.food[d]&&S.food[d].length);
+  const avgK=d7.length?Math.round(d7.reduce((a,d)=>a+S.food[d].reduce((x,e)=>x+e[1],0),0)/d7.length):null;
+  const avgP=d7.length?Math.round(d7.reduce((a,d)=>a+S.food[d].reduce((x,e)=>x+e[2],0),0)/d7.length):null;
+  const rows=L.map((e,k)=>`<li><span>${esc(e[0])}</span><b>${e[1]} kcal · ${e[2]} g</b><button class="rm" data-f="${k}" aria-label="${esc(e[0])} löschen">Löschen</button></li>`).join("");
+  return `<div class="card"><h3>Essen heute</h3><div class="bars">${bar("Kalorien",kc,ph.kcal,"kcal")}${bar("Eiweiß",pr,ph.prot,"g")}</div>
+<div class="quick" aria-label="Schnell hinzufügen">${FOODS.map((f,k)=>`<button type="button" data-q="${k}">${esc(f[0])}<small>${f[1]} kcal · ${f[2]} g Eiweiß</small></button>`).join("")}</div>
+<form id="fform"><input class="n" id="fn" placeholder="Eigenes Essen" aria-label="Name"><input id="fk" inputmode="numeric" placeholder="kcal" aria-label="Kalorien"><input id="fp" inputmode="numeric" placeholder="Eiweiß g" aria-label="Eiweiß in Gramm"><button class="btn" type="submit">Hinzufügen</button></form>
+${rows?`<ol>${rows}</ol>`:`<p class="hint">Tipp auf ein Essen oben, oder trag eigenes ein. Kalorien stehen hinten auf der Packung.</p>`}
+${avgK!=null?`<div class="stats"><span class="chip">Schnitt letzte ${d7.length} Tage: ${avgK} kcal · ${avgP} g Eiweiß</span></div>`:""}
+<p class="hint">Ziel in dieser Phase: ca. ${ph.kcal} kcal und ${ph.prot} g Eiweiß. Passe die Kalorien an, wenn der Gewichts-Schnitt nicht wie geplant läuft.</p></div>`;
+}
+const addFood=(n,k,p)=>{const t=today();(S.food[t]=S.food[t]||[]).push([n,k,p]);const keep=new Set([...Array(60)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}));Object.keys(S.food).forEach(d=>{if(!keep.has(d))delete S.food[d]});save();drawGoal()};
+function drawGoal(){
+  if(!GOAL.on){goalbox.remove();document.querySelectorAll(".goal-tab").forEach(a=>a.remove());return}
+  const t=today(),td=dnum(t),left=Math.max(0,dnum(GOAL.end)-td);
+  const ph=GOAL.phases.find(p=>t<=p.to)||GOAL.phases[GOAL.phases.length-1];
+  let prev=GOAL.start;
+  const tl=GOAL.phases.map(p=>{const a=dnum(prev),b=dnum(p.to),w=b-a,fr=Math.max(0,Math.min(1,(td-a)/w));prev=p.to;return `<i style="flex:${w}"><b style="transform:scaleX(${fr})"></b></i>`}).join("");
+  const W=[...S.w].sort((a,b)=>a.at<b.at?-1:1);
+  const now=avg7(W,td),wk=avg7(W,td-7);
+  let chips="";
+  if(now!=null)chips+=`<span class="chip">Schnitt 7 Tage: ${f1(now)} kg</span>`;
+  if(now!=null&&wk!=null){const d=now-wk,ok=d>=ph.lo&&d<=ph.hi;chips+=`<span class="chip ${ok?"ok":"warn"}">${d>=0?"+":"−"}${f1(Math.abs(d))} kg zur Vorwoche · ${ok?"im Plan":d<ph.lo?"zu schnell runter":"zu viel"}</span>`}
+  let svg="";
+  if(W.length>=2){
+    const x0=dnum(W[0].at),x1=Math.max(dnum(W[W.length-1].at),x0+7),ks=W.map(e=>e.kg),lo=Math.min(...ks)-0.5,hi=Math.max(...ks)+0.5;
+    const X=d=>10+(d-x0)/(x1-x0)*300,Y=k=>110-(k-lo)/(hi-lo)*100;
+    const dots=W.map(e=>`<circle cx="${X(dnum(e.at)).toFixed(1)}" cy="${Y(e.kg).toFixed(1)}" r="2.5" fill="#777"/>`).join("");
+    const line=W.map(e=>{const a=avg7(W,dnum(e.at));return `${X(dnum(e.at)).toFixed(1)},${Y(a).toFixed(1)}`}).join(" ");
+    svg=`<svg viewBox="0 0 320 130" role="img" aria-label="Gewichtsverlauf, ${W.length} Einträge, zuletzt ${f1(W[W.length-1].kg)} kg"><text x="10" y="126" fill="#a3a3a3" font-size="10">${fmt(W[0].at)}</text><text x="310" y="126" fill="#a3a3a3" font-size="10" text-anchor="end">${fmt(W[W.length-1].at)}</text><text x="312" y="${Y(hi-0.5)+3}" fill="#a3a3a3" font-size="9" text-anchor="end">${f1(hi-0.5)}</text><text x="312" y="${Y(lo+0.5)+3}" fill="#a3a3a3" font-size="9" text-anchor="end">${f1(lo+0.5)}</text>${dots}<polyline points="${line}" fill="none" stroke="#e53935" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg><p class="hint">Grau: jede Messung · Rot: Schnitt der letzten 7 Tage</p>`;
+  }
+  const todayKg=(S.w.find(e=>e.at===t)||{}).kg;
+  const rows=W.slice().reverse().map(e=>`<li><span>${e.at===t?"Heute":fmt(e.at)}</span><b>${f1(e.kg)} kg</b><button class="rm" data-w="${e.at}" aria-label="Eintrag ${fmt(e.at)} löschen">Löschen</button></li>`).join("");
+  goalbox.innerHTML=`<div class="head" id="goal"><h2>Ziel: lean bis 10. Juni</h2></div>
+<div class="card"><div class="cd"><b>${left}</b><span>Tage bis zum 10. Juni</span></div><span class="ph">Jetzt: ${esc(ph.n)}</span><p class="ph-info">${esc(ph.t)}</p><div class="tl" aria-hidden="true">${tl}</div><div class="tl-l"><span>Bulk bis 14.2.</span><span>Diät bis 31.5.</span><span>10.6.</span></div></div>
+<div class="card"><form id="wform"><label for="wkg">Gewicht heute</label><input id="wkg" inputmode="decimal" placeholder="z. B. 80,2" value="${todayKg?f1(todayKg):""}"><span>kg</span><button class="btn main" type="submit">${todayKg?"Ändern":"Eintragen"}</button></form><p class="hint">Morgens nach dem Klo wiegen. Nur der Wochenschnitt zählt, einzelne Tage schwanken.</p><div class="stats">${chips}</div>${svg}${rows?`<ol>${rows}</ol>`:""}</div>${foodHtml(ph)}`;
+}
+goalbox.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="fform"){const n=document.getElementById("fn").value.trim()||"Essen",k=parseInt(document.getElementById("fk").value,10)||0,p=parseInt(document.getElementById("fp").value,10)||0;if(k||p)addFood(n,k,p);return}const v=parseFloat(String(document.getElementById("wkg").value).replace(",","."));if(!(v>20&&v<300))return;const t=today();S.w=S.w.filter(x=>x.at!==t);S.w.push({at:t,kg:Math.round(v*10)/10});save();drawGoal()});
+goalbox.addEventListener("click",e=>{const q=e.target.closest("[data-q]");if(q){const f=FOODS[+q.dataset.q];addFood(f[0],f[1],f[2]);return}const fr=e.target.closest("[data-f]");if(fr){const t=today();(S.food[t]||[]).splice(+fr.dataset.f,1);save();drawGoal();return}const b=e.target.closest(".rm");if(!b)return;S.w=S.w.filter(x=>x.at!==b.dataset.w);save();drawGoal()});
+function render(){drawToday();drawWeek();drawDay();drawHist();drawGoal();loadReels(sess);loadYT(sess)}
 document.getElementById("fab").addEventListener("click",()=>{const f=document.getElementById("finish");if(f)f.click()});
 const navA=[...document.querySelectorAll(".tabs a,.bar-nav a")];
-const markNav=()=>{const y=window.scrollY+140,h=document.getElementById("hist").offsetTop,x=document.getElementById("exercises").offsetTop;const id=(y>=h||innerHeight+scrollY>=document.documentElement.scrollHeight-4)?"#history":y>=x?"#exercises":"#plan";navA.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===id||(id==="#exercises"&&a.closest(".bar-nav")&&a.getAttribute("href")==="#plan")))};
+const markNav=()=>{const y=window.scrollY+140,h=document.getElementById("hist").offsetTop,x=document.getElementById("exercises").offsetTop,gb=document.getElementById("goalbox"),g=gb?gb.offsetTop:1e9,bottom=innerHeight+scrollY>=document.documentElement.scrollHeight-4;const id=(gb&&(y>=g||bottom))?"#goal":(y>=h||(!gb&&bottom))?"#history":y>=x?"#exercises":"#plan";navA.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===id||(id==="#exercises"&&a.closest(".bar-nav")&&a.getAttribute("href")==="#plan")))};
 addEventListener("scroll",markNav,{passive:true});
 todayEl.addEventListener("click",e=>{if(e.target.id!=="go")return;S.day=next();save();render()});
 hist.addEventListener("click",e=>{const b=e.target.closest(".rm");if(!b)return;S.log.splice(+b.dataset.k,1);save();render()});
