@@ -71,6 +71,34 @@ async function friend(req, env, url, slug) {
   return priv(await env.ASSETS.fetch(req));
 }
 
+
+// Essen-Foto -> geschätzte Kalorien/Eiweiß (Workers AI, Gratis-Kontingent 10.000 Neurons/Tag)
+const FOOD_PROMPT = `Du bist Ernährungsberater. Schätze für das Essen auf dem Foto jede erkennbare Speise mit realistischer Portionsgröße.
+Antworte NUR mit JSON in genau diesem Format, ohne weiteren Text:
+{"items":[{"name":"kurzer deutscher Name mit Menge, z. B. 'Nudeln mit Tomatensoße, ca. 350 g'","kcal":0,"protein":0}],"hinweis":"ein kurzer Satz, falls etwas unsicher ist"}
+kcal und protein (Gramm) als ganze Zahlen. Wenn kein Essen zu sehen ist: {"items":[],"hinweis":"Kein Essen erkannt."}`;
+async function foodPhoto(req, env) {
+  if (!env.AI) return Response.json({ error: "KI ist nicht eingerichtet." }, { status: 500 });
+  let body; try { body = await req.json(); } catch { return Response.json({ error: "Ungültige Anfrage." }, { status: 400 }); }
+  const img = String(body.image || "");
+  if (!/^data:image\/(jpeg|png|webp);base64,/.test(img) || img.length > 1_500_000) return Response.json({ error: "Bild fehlt oder ist zu groß." }, { status: 400 });
+  const messages = [{ role: "user", content: [{ type: "text", text: FOOD_PROMPT }, { type: "image_url", image_url: { url: img } }] }];
+  let lastErr = "";
+  for (const model of ["@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/google/gemma-3-12b-it"]) {
+    try {
+      const r = await env.AI.run(model, { messages, max_tokens: 600, temperature: 0.2 });
+      const txt = typeof r.response === "string" ? r.response : JSON.stringify(r.response || r);
+      const m = txt.match(/\{[\s\S]*\}/);
+      if (!m) { lastErr = "Keine Antwort erkannt."; continue; }
+      const j = JSON.parse(m[0]);
+      const items = (Array.isArray(j.items) ? j.items : []).slice(0, 12).map(x => ({ name: String(x.name || "Essen").slice(0, 80), kcal: Math.max(0, Math.round(+x.kcal || 0)), protein: Math.max(0, Math.round(+x.protein || 0)) }));
+      return Response.json({ items, hinweis: String(j.hinweis || "").slice(0, 200) }, { headers: { "Cache-Control": "no-store" } });
+    } catch (e) { lastErr = String(e && e.message || e).slice(0, 200); }
+  }
+  const limit = /neuron|limit|quota|429|capacity/i.test(lastErr);
+  return Response.json({ error: limit ? "Tageslimit für die Foto-Erkennung erreicht. Morgen geht's wieder." : "Erkennung hat nicht geklappt: " + lastErr }, { status: 502 });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -78,6 +106,11 @@ export default {
     // Liegestuetz-Zeit: oeffentlich, ohne Passwort (enthaelt keine privaten Daten)
     if (url.pathname === "/liegestuetze") return Response.redirect(url.origin + "/liegestuetze/", 301);
     if (url.pathname.startsWith("/liegestuetze/")) return env.ASSETS.fetch(req);
+    if (url.pathname === "/api/food-photo" && req.method === "POST") {
+      let ok = await okCookie(req, COOKIE, TOKEN_HASH);
+      if (!ok) for (const F of Object.values(FRIENDS)) if (await okCookie(req, F.cookie, F.token)) { ok = true; break; }
+      return ok ? foodPhoto(req, env) : Response.json({ error: "Nicht eingeloggt." }, { status: 401 });
+    }
     const slug = url.pathname.split("/")[1];
     if (Object.hasOwn(FRIENDS, slug)) return friend(req, env, url, slug);
     if (url.pathname.startsWith("/anim/")) for (const F of Object.values(FRIENDS)) if (await okCookie(req, F.cookie, F.token)) return priv(await env.ASSETS.fetch(req));

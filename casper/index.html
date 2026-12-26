@@ -113,6 +113,13 @@ h2{font-size:clamp(28px,3.5vw,38px)}
 .goal #fform{margin-top:12px}
 .goal #fform input{width:auto;flex:1 1 7em;min-width:0}
 .goal #fform input.n{flex:2 1 10em}
+.goal .photo{display:inline-flex;align-items:center;margin:12px 0 0}
+.goal .photo:focus-within{outline:3px solid #fff;outline-offset:2px}
+.goal #fres{margin-top:10px}
+.goal .res{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
+.goal .res li{gap:8px}
+.goal .res .add{all:unset;cursor:pointer;min-height:40px;padding:0 12px;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.goal .res .add:focus-visible{outline:3px solid #fff}
 .goal h3{margin:0 0 8px;font-size:18px}
 .goal .hint{font-size:14px;color:var(--mute);margin:10px 0 0}
 .hist .stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
@@ -394,6 +401,7 @@ function foodHtml(ph){
   const avgP=d7.length?Math.round(d7.reduce((a,d)=>a+S.food[d].reduce((x,e)=>x+e[2],0),0)/d7.length):null;
   const rows=L.map((e,k)=>`<li><span>${esc(e[0])}</span><b>${e[1]} kcal · ${e[2]} g</b><button class="rm" data-f="${k}" aria-label="${esc(e[0])} löschen">Löschen</button></li>`).join("");
   return `<div class="card"><h3>Essen heute</h3><div class="bars">${bar("Kalorien",kc,ph.kcal,"kcal")}${bar("Eiweiß",pr,ph.prot,"g")}</div>
+<label class="btn main photo"><input type="file" accept="image/*" capture="environment" id="fphoto" hidden>Essen fotografieren</label><div id="fres" aria-live="polite">${resHtml()}</div>
 <div class="quick" aria-label="Schnell hinzufügen">${FOODS.map((f,k)=>`<button type="button" data-q="${k}">${esc(f[0])}<small>${f[1]} kcal · ${f[2]} g Eiweiß</small></button>`).join("")}</div>
 <form id="fform"><input class="n" id="fn" placeholder="Eigenes Essen" aria-label="Name"><input id="fk" inputmode="numeric" placeholder="kcal" aria-label="Kalorien"><input id="fp" inputmode="numeric" placeholder="Eiweiß g" aria-label="Eiweiß in Gramm"><button class="btn" type="submit">Hinzufügen</button></form>
 ${rows?`<ol>${rows}</ol>`:`<p class="hint">Tipp auf ein Essen oben, oder trag eigenes ein. Kalorien stehen hinten auf der Packung.</p>`}
@@ -401,6 +409,16 @@ ${avgK!=null?`<div class="stats"><span class="chip">Schnitt letzte ${d7.length} 
 <p class="hint">Ziel in dieser Phase: ca. ${ph.kcal} kcal und ${ph.prot} g Eiweiß. Passe die Kalorien an, wenn der Gewichts-Schnitt nicht wie geplant läuft.</p></div>`;
 }
 const addFood=(n,k,p)=>{const t=today();(S.food[t]=S.food[t]||[]).push([n,k,p]);const keep=new Set([...Array(60)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}));Object.keys(S.food).forEach(d=>{if(!keep.has(d))delete S.food[d]});save();drawGoal()};
+
+let photoRes=null;
+const resHtml=()=>{if(!photoRes)return "";if(photoRes.loading)return `<div class="res">Schätze Kalorien …</div>`;if(photoRes.error)return `<div class="res">${esc(photoRes.error)}</div>`;
+  const it=photoRes.items;if(!it.length)return `<div class="res">${esc(photoRes.hinweis||"Kein Essen erkannt.")}</div>`;
+  const tk=it.reduce((a,e)=>a+e.kcal,0),tp=it.reduce((a,e)=>a+e.protein,0);
+  return `<div class="res"><b>Geschätzt: ${tk} kcal · ${tp} g Eiweiß</b><ol>${it.map((e,k)=>`<li><span>${esc(e.name)}</span><b>${e.kcal} kcal · ${e.protein} g</b><button class="add" data-pa="${k}">+</button></li>`).join("")}</ol>${photoRes.hinweis?`<p class="hint">${esc(photoRes.hinweis)}</p>`:""}<button class="btn main" data-pa="all" style="margin-top:10px">Alles hinzufügen</button><p class="hint">Nur eine Schätzung, Packungsangaben sind genauer.</p></div>`};
+const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const m=896,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",0.75))};im.onerror=no;im.src=u});
+goalbox.addEventListener("change",async e=>{if(e.target.id!=="fphoto"||!e.target.files[0])return;photoRes={loading:true};document.getElementById("fres").innerHTML=resHtml();
+  try{const img=await shrink(e.target.files[0]);const r=await fetch("/api/food-photo",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image:img})});const j=await r.json();photoRes=j.error?{error:j.error}:j}catch(err){photoRes={error:"Keine Verbindung. Versuch es nochmal."}}
+  const el=document.getElementById("fres");if(el)el.innerHTML=resHtml()});
 function drawGoal(){
   if(!GOAL.on){goalbox.remove();document.querySelectorAll(".goal-tab").forEach(a=>a.remove());return}
   const t=today(),td=dnum(t),left=Math.max(0,dnum(GOAL.end)-td);
@@ -427,7 +445,7 @@ function drawGoal(){
 <div class="card"><form id="wform"><label for="wkg">Gewicht heute</label><input id="wkg" inputmode="decimal" placeholder="z. B. 80,2" value="${todayKg?f1(todayKg):""}"><span>kg</span><button class="btn main" type="submit">${todayKg?"Ändern":"Eintragen"}</button></form><p class="hint">Morgens nach dem Klo wiegen. Nur der Wochenschnitt zählt, einzelne Tage schwanken.</p><div class="stats">${chips}</div>${svg}${rows?`<ol>${rows}</ol>`:""}</div>${foodHtml(ph)}`;
 }
 goalbox.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="fform"){const n=document.getElementById("fn").value.trim()||"Essen",k=parseInt(document.getElementById("fk").value,10)||0,p=parseInt(document.getElementById("fp").value,10)||0;if(k||p)addFood(n,k,p);return}const v=parseFloat(String(document.getElementById("wkg").value).replace(",","."));if(!(v>20&&v<300))return;const t=today();S.w=S.w.filter(x=>x.at!==t);S.w.push({at:t,kg:Math.round(v*10)/10});save();drawGoal()});
-goalbox.addEventListener("click",e=>{const q=e.target.closest("[data-q]");if(q){const f=FOODS[+q.dataset.q];addFood(f[0],f[1],f[2]);return}const fr=e.target.closest("[data-f]");if(fr){const t=today();(S.food[t]||[]).splice(+fr.dataset.f,1);save();drawGoal();return}const b=e.target.closest(".rm");if(!b)return;S.w=S.w.filter(x=>x.at!==b.dataset.w);save();drawGoal()});
+goalbox.addEventListener("click",e=>{const pa=e.target.closest("[data-pa]");if(pa&&photoRes&&photoRes.items){const L=pa.dataset.pa==="all"?photoRes.items:[photoRes.items[+pa.dataset.pa]];L.forEach(x=>{const t=today();(S.food[t]=S.food[t]||[]).push([x.name,x.kcal,x.protein])});if(pa.dataset.pa==="all")photoRes=null;else{photoRes.items.splice(+pa.dataset.pa,1);if(!photoRes.items.length)photoRes=null}save();drawGoal();return}const q=e.target.closest("[data-q]");if(q){const f=FOODS[+q.dataset.q];addFood(f[0],f[1],f[2]);return}const fr=e.target.closest("[data-f]");if(fr){const t=today();(S.food[t]||[]).splice(+fr.dataset.f,1);save();drawGoal();return}const b=e.target.closest(".rm");if(!b)return;S.w=S.w.filter(x=>x.at!==b.dataset.w);save();drawGoal()});
 function render(){drawToday();drawWeek();drawDay();drawHist();drawGoal();loadReels(sess);loadYT(sess)}
 document.getElementById("fab").addEventListener("click",()=>{const f=document.getElementById("finish");if(f)f.click()});
 const navA=[...document.querySelectorAll(".tabs a,.bar-nav a")];
