@@ -113,6 +113,7 @@ export default {
     }
     const slug = url.pathname.split("/")[1];
     if (Object.hasOwn(FRIENDS, slug)) return friend(req, env, url, slug);
+    if (url.pathname.startsWith("/technik/")) for (const F of Object.values(FRIENDS)) if (await okCookie(req, F.cookie, F.token)) return priv(await env.ASSETS.fetch(req));
     if (url.pathname.startsWith("/anim/")) for (const F of Object.values(FRIENDS)) if (await okCookie(req, F.cookie, F.token)) return priv(await env.ASSETS.fetch(req));
     if (url.pathname === "/login" && req.method === "POST") {
       const form = await req.formData();

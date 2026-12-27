@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141414">
+<meta name="robots" content="noindex">
+<title>Technik-Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141414;--card:#232323;--line:#3a3a3a;--ink:#f4f4f4;--mute:#a3a3a3;--red:#b3120f;--ok:#2e7d32;--mid:#b26a00}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.55 Quicksand,system-ui,sans-serif;padding:0 max(5vw,16px) 48px}
+.app{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.app a{color:var(--mute);text-decoration:none;font-weight:700;min-height:44px;display:grid;place-items:center;padding:0 4px}
+.app a:focus-visible{outline:3px solid #fff}
+.app h1{margin:0;font-size:22px}
+main{max-width:760px;margin:0 auto}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-top:16px}
+h2{margin:0 0 10px;font-size:19px}
+p{margin:0 0 10px}
+.mute{color:var(--mute);font-size:14px}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ex button{font:inherit;font-weight:600;font-size:15px;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:left;cursor:pointer}
+.ex button small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.ex button[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.ex button:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn{font:inherit;font-weight:700;font-size:17px;min-height:50px;padding:0 22px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.sec{background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:15px;min-height:44px}
+ul.tips{margin:0;padding-left:20px}
+ul.tips li{margin:3px 0}
+.prog{height:10px;border-radius:5px;background:#3a3a3a;overflow:hidden;margin:10px 0 6px}
+.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+.stage{position:relative;margin-top:12px;border-radius:14px;overflow:hidden;background:#000;max-height:70vh;display:flex;justify-content:center}
+.stage video{display:block;max-width:100%;max-height:70vh}
+.stage canvas{position:absolute;pointer-events:none}
+.score{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:700;background:conic-gradient(var(--c) calc(var(--p)*1%),#3a3a3a 0)}
+.ring span{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.tip{background:var(--bg);border-left:4px solid var(--red);padding:10px 12px;border-radius:8px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:13px}
+td.p b{display:inline-block;min-width:44px;text-align:center;padding:2px 8px;border-radius:8px;color:#fff}
+tr.rep{cursor:pointer}
+tr.rep:focus-visible{outline:3px solid #fff}
+.iss{color:var(--mute);font-size:13px}
+svg{display:block;width:100%;height:auto;margin-top:10px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header class="app"><a href="/#plan" id="back" aria-label="Zurück zum Trainingsplan">← Plan</a><h1>Technik-Check</h1></header>
+<main>
+<section class="card">
+  <h2>1. Übung wählen</h2>
+  <div class="ex" id="exlist" role="group" aria-label="Übung"></div>
+  <p class="mute" id="exhint" style="margin-top:10px"></p>
+</section>
+
+<section class="card">
+  <h2>2. Video aufnehmen oder hochladen</h2>
+  <ul class="tips mute">
+    <li>Ganzer Körper im Bild, Handy steht still (z. B. an die Flasche gelehnt)</li>
+    <li>Gutes Licht, nur du im Bild</li>
+    <li id="viewhint">Von der Seite filmen</li>
+    <li>2–8 Wiederholungen, max. ca. 60 Sekunden</li>
+  </ul>
+  <p style="margin-top:12px"><label class="btn" id="pick"><input type="file" accept="video/*" id="file" hidden>Video wählen</label></p>
+  <p class="mute">Das Video bleibt auf deinem Handy, es wird nirgends hochgeladen.</p>
+  <div id="work" class="hide"><div class="prog"><i id="bar"></i></div><p class="mute" id="status" aria-live="polite"></p></div>
+</section>
+
+<section class="card hide" id="result">
+  <h2>3. Ergebnis</h2>
+  <div class="score"><div class="ring" id="ring"><span id="total">0</span></div><div><b id="sumline"></b><p class="mute" id="sumsub" style="margin:4px 0 0"></p></div></div>
+  <p class="tip" id="maintip" style="margin-top:14px"></p>
+  <div class="stage" id="stage"><video id="vid" playsinline muted controls></video><canvas id="cv"></canvas></div>
+  <div id="chart"></div>
+  <table id="reps"></table>
+  <p class="mute" style="margin-top:10px">Tipp auf eine Wiederholung springt im Video dorthin. Die Punkte sind eine Schätzung aus 2D-Kamerabildern, keine Garantie.</p>
+</section>
+</main>
+<script type="module">
+const MP="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3";
+const MODEL="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
+const $=id=>document.getElementById(id);
+try{const r=new URL(document.referrer);if(r.origin===location.origin&&!r.pathname.startsWith("/technik"))$("back").href=r.pathname}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f1=n=>(Math.round(n*10)/10).toFixed(1).replace(".",",");
+// Landmarks: Schulter 11/12, Ellbogen 13/14, Handgelenk 15/16, Hüfte 23/24, Knie 25/26, Knöchel 27/28
+const J={sh:[11,12],el:[13,14],wr:[15,16],hi:[23,24],kn:[25,26],an:[27,28]};
+const lin=(v,bad,good)=>Math.max(0,Math.min(1,(v-bad)/(good-bad)));
+/* Übungen: angle = Gelenk-Dreieck des Hauptwinkels, rest = Winkel in Startposition (high/low),
+   conFirst = erst heben (konzentrisch), dann ablassen. checks: Wert pro Wdh, good/bad, Gewicht, Tipp */
+const EX={
+ curl:{n:"Bizeps-Curl",sub:"Kurzhantel, Kabel, Maschine",view:"Von der Seite filmen",angle:["sh","el","wr"],rest:"high",conFirst:true,checks:[
+  {k:"down",l:"Unten ganz strecken",v:r=>r.rest,bad:120,good:150,w:20,tip:r=>`Unten ganz strecken: du kommst auf ${Math.round(r.rest)}°, Ziel über 150°.`},
+  {k:"up",l:"Oben ganz beugen",v:r=>-r.peak,bad:-85,good:-55,w:15,tip:r=>`Oben weiter hochcurlen: ${Math.round(r.peak)}°, Ziel unter 55°.`},
+  {k:"elbow",l:"Ellbogen bleibt fest",v:r=>-r.upperArm,bad:-35,good:-15,w:20,tip:r=>`Ellbogen fester an der Seite lassen: der Oberarm bewegt sich um ${Math.round(r.upperArm)}°.`},
+  {k:"swing",l:"Kein Schwung",v:r=>-r.torso,bad:-20,good:-6,w:20,tip:r=>`Weniger Schwung aus dem Oberkörper: er bewegt sich um ${Math.round(r.torso)}°.`},
+  {k:"ecc",l:"Langsam ablassen",v:r=>r.ecc,bad:0.5,good:1.8,w:20,tip:r=>`Langsamer ablassen: ${f1(r.ecc)} s runter, Ziel 2 s.`},
+  {k:"hold",l:"Oben kurz halten",v:r=>r.hold,bad:0,good:0.3,w:5,tip:r=>`Oben kurz halten und anspannen (${f1(r.hold)} s).`}]},
+ squat:{n:"Kniebeuge / Hack Squat",sub:"auch Beinpresse von der Seite",view:"Von der Seite filmen",angle:["hi","kn","an"],rest:"high",conFirst:false,checks:[
+  {k:"depth",l:"Tief genug",v:r=>-r.peak,bad:-120,good:-90,w:30,tip:r=>`Tiefer gehen: Kniewinkel unten ${Math.round(r.peak)}°, Ziel 90° oder weniger.`},
+  {k:"lock",l:"Oben aufrichten",v:r=>r.rest,bad:145,good:165,w:15,tip:r=>`Oben fast ganz strecken (${Math.round(r.rest)}°), aber nicht hart durchdrücken.`},
+  {k:"lean",l:"Oberkörper stabil",v:r=>-r.torsoMax,bad:-60,good:-40,w:20,tip:r=>`Oberkörper aufrechter halten: er kippt bis ${Math.round(r.torsoMax)}° nach vorn.`},
+  {k:"ecc",l:"Kontrolliert runter",v:r=>r.ecc,bad:0.6,good:1.8,w:25,tip:r=>`Langsamer runtergehen: ${f1(r.ecc)} s, Ziel 2 s.`},
+  {k:"bounce",l:"Unten kein Federn",v:r=>r.hold,bad:0,good:0.15,w:10,tip:()=>`Unten nicht abfedern, kurz kontrolliert umkehren.`}]},
+ rdl:{n:"Rumänisches Kreuzheben (SLDL)",sub:"Langhantel oder Kurzhanteln",view:"Von der Seite filmen",angle:["sh","hi","kn"],rest:"high",conFirst:false,checks:[
+  {k:"hinge",l:"Weit genug runter",v:r=>-r.peak,bad:-130,good:-100,w:30,tip:r=>`Hüfte weiter nach hinten schieben: Hüftwinkel unten ${Math.round(r.peak)}°, Ziel ca. 100°.`},
+  {k:"knee",l:"Beine fast gestreckt",v:r=>r.kneeMin,bad:130,good:155,w:25,tip:r=>`Knie weniger beugen (${Math.round(r.kneeMin)}°), das ist sonst eher eine Kniebeuge.`},
+  {k:"lock",l:"Oben aufrichten",v:r=>r.rest,bad:150,good:168,w:15,tip:r=>`Oben ganz aufrichten und den Po anspannen (${Math.round(r.rest)}°).`},
+  {k:"ecc",l:"Langsam runter",v:r=>r.ecc,bad:0.6,good:1.8,w:30,tip:r=>`Langsamer ablassen: ${f1(r.ecc)} s, Ziel 2 s, Dehnung spüren.`}]},
+ press:{n:"Schulterdrücken",sub:"Multipresse, Kurzhantel, Maschine",view:"Von der Seite oder vorn filmen",angle:["sh","el","wr"],rest:"low",conFirst:true,checks:[
+  {k:"down",l:"Tief genug",v:r=>-r.rest,bad:-110,good:-85,w:25,tip:r=>`Weiter runter: Ellbogenwinkel unten ${Math.round(r.rest)}°, Ziel unter 85°.`},
+  {k:"up",l:"Oben (fast) strecken",v:r=>r.peak,bad:140,good:160,w:20,tip:r=>`Oben weiter hochdrücken (${Math.round(r.peak)}°).`},
+  {k:"lean",l:"Kein Hohlkreuz",v:r=>-r.torso,bad:-18,good:-7,w:20,tip:r=>`Oberkörper ruhiger halten, Rücken an die Lehne (${Math.round(r.torso)}° Bewegung).`},
+  {k:"ecc",l:"Langsam ablassen",v:r=>r.ecc,bad:0.5,good:1.6,w:35,tip:r=>`Langsamer ablassen: ${f1(r.ecc)} s, Ziel 2 s.`}]},
+ pulldown:{n:"Latziehen",sub:"von hinten oder vorn filmen",view:"Von hinten oder vorn filmen",angle:["sh","el","wr"],rest:"high",conFirst:true,checks:[
+  {k:"stretch",l:"Oben voll dehnen",v:r=>r.rest,bad:130,good:155,w:20,tip:r=>`Oben die Arme fast ganz lang werden lassen (${Math.round(r.rest)}°).`},
+  {k:"pull",l:"Weit genug runterziehen",v:r=>-r.peak,bad:-100,good:-75,w:25,tip:r=>`Weiter runterziehen bis zur oberen Brust: Ellbogenwinkel ${Math.round(r.peak)}°, Ziel unter 75°.`},
+  {k:"swing",l:"Kein Zurücklehnen mit Schwung",v:r=>-r.torso,bad:-25,good:-10,w:20,tip:r=>`Weniger mit dem Oberkörper reißen (${Math.round(r.torso)}° Bewegung).`},
+  {k:"ecc",l:"Langsam hochlassen",v:r=>r.ecc,bad:0.6,good:1.8,w:35,tip:r=>`Langsamer hochlassen: ${f1(r.ecc)} s, Ziel 2 s.`}]},
+ row:{n:"Rudern",sub:"Kabel, Maschine, T-Bar",view:"Von der Seite filmen",angle:["sh","el","wr"],rest:"high",conFirst:true,checks:[
+  {k:"stretch",l:"Vorn voll dehnen",v:r=>r.rest,bad:130,good:155,w:20,tip:r=>`Vorn die Arme lang werden lassen (${Math.round(r.rest)}°).`},
+  {k:"pull",l:"Ganz ranziehen",v:r=>-r.peak,bad:-100,good:-80,w:25,tip:r=>`Weiter ranziehen, Ellbogen hinter den Körper (${Math.round(r.peak)}°).`},
+  {k:"swing",l:"Oberkörper ruhig",v:r=>-r.torso,bad:-22,good:-8,w:20,tip:r=>`Weniger Schwung aus dem Rücken (${Math.round(r.torso)}° Bewegung).`},
+  {k:"ecc",l:"Langsam zurück",v:r=>r.ecc,bad:0.6,good:1.8,w:35,tip:r=>`Langsamer zurücklassen: ${f1(r.ecc)} s, Ziel 2 s.`}]},
+ pushdown:{n:"Trizepsdrücken am Kabel",sub:"Seil, Griff oder Manschette",view:"Von der Seite filmen",angle:["sh","el","wr"],rest:"low",conFirst:true,checks:[
+  {k:"ext",l:"Unten ganz strecken",v:r=>r.peak,bad:145,good:165,w:25,tip:r=>`Unten ganz durchstrecken (${Math.round(r.peak)}°).`},
+  {k:"flex",l:"Oben ganz beugen",v:r=>-r.rest,bad:-100,good:-75,w:15,tip:r=>`Oben weiter hochkommen lassen (${Math.round(r.rest)}°).`},
+  {k:"elbow",l:"Ellbogen bleibt fest",v:r=>-r.upperArm,bad:-30,good:-12,w:25,tip:r=>`Ellbogen fest an der Seite (${Math.round(r.upperArm)}° Bewegung).`},
+  {k:"ecc",l:"Langsam hoch",v:r=>r.ecc,bad:0.5,good:1.6,w:35,tip:r=>`Langsamer zurück: ${f1(r.ecc)} s, Ziel 2 s.`}]},
+ lateral:{n:"Seitheben",sub:"Kurzhantel, Kabel, Maschine",view:"Von vorn filmen",angle:["hi","sh","el"],rest:"low",conFirst:true,checks:[
+  {k:"height",l:"Bis Schulterhöhe",v:r=>r.peak,bad:60,good:80,w:30,tip:r=>`Bis auf Schulterhöhe heben (${Math.round(r.peak)}°, Ziel ca. 85°).`},
+  {k:"over",l:"Nicht zu hoch",v:r=>-r.peak,bad:-120,good:-100,w:10,tip:r=>`Nicht über Schulterhöhe (${Math.round(r.peak)}°), sonst arbeitet der Nacken.`},
+  {k:"swing",l:"Kein Schwung",v:r=>-r.torso,bad:-15,good:-5,w:25,tip:r=>`Weniger Schwung (${Math.round(r.torso)}° Bewegung im Oberkörper).`},
+  {k:"ecc",l:"Langsam ablassen",v:r=>r.ecc,bad:0.5,good:1.6,w:35,tip:r=>`Langsamer ablassen: ${f1(r.ecc)} s, Ziel 2 s.`}]},
+ pushup:{n:"Liegestütz",sub:"",view:"Von der Seite filmen",angle:["sh","el","wr"],rest:"high",conFirst:false,checks:[
+  {k:"depth",l:"Tief genug",v:r=>-r.peak,bad:-110,good:-90,w:30,tip:r=>`Tiefer runter: Ellbogenwinkel ${Math.round(r.peak)}°, Ziel 90°.`},
+  {k:"lock",l:"Oben strecken",v:r=>r.rest,bad:145,good:160,w:15,tip:r=>`Oben die Arme fast ganz strecken (${Math.round(r.rest)}°).`},
+  {k:"line",l:"Körper gerade",v:r=>r.lineMin,bad:150,good:165,w:30,tip:r=>`Körper gerade halten, Hüfte nicht durchhängen lassen (${Math.round(r.lineMin)}°).`},
+  {k:"ecc",l:"Kontrolliert runter",v:r=>r.ecc,bad:0.4,good:1.2,w:25,tip:r=>`Langsamer runter: ${f1(r.ecc)} s.`}]}
+};
+let cur=localStorage.getItem("technik-ex")||"curl";
+function drawEx(){
+  $("exlist").innerHTML=Object.entries(EX).map(([k,e])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${esc(e.n)}${e.sub?`<small>${esc(e.sub)}</small>`:""}</button>`).join("");
+  $("viewhint").textContent=EX[cur].view;
+  $("exhint").textContent="Geprüft wird: "+EX[cur].checks.map(c=>c.l).join(", ")+".";
+}
+$("exlist").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;localStorage.setItem("technik-ex",cur);drawEx()});
+drawEx();
+
+let landmarker=null;
+async function getLandmarker(){
+  if(landmarker)return landmarker;
+  const {PoseLandmarker,FilesetResolver}=await import(MP+"/vision_bundle.mjs");
+  const fs=await FilesetResolver.forVisionTasks(MP+"/wasm");
+  const opt=gpu=>({baseOptions:{modelAssetPath:MODEL,delegate:gpu?"GPU":"CPU"},runningMode:"VIDEO",numPoses:1});
+  try{landmarker=await PoseLandmarker.createFromOptions(fs,opt(true))}catch(e){landmarker=await PoseLandmarker.createFromOptions(fs,opt(false))}
+  return landmarker;
+}
+const vid=$("vid"),cv=$("cv");
+const seek=t=>new Promise(ok=>{const h=()=>{vid.removeEventListener("seeked",h);ok()};vid.addEventListener("seeked",h);vid.currentTime=t});
+let frames=[],W=1,H=1,side=0,reps=[],series=[];
+function status(t,p){$("status").textContent=t;if(p!=null)$("bar").style.width=Math.round(p*100)+"%"}
+
+$("file").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  $("result").classList.add("hide");$("work").classList.remove("hide");$("pick").setAttribute("aria-disabled","true");
+  try{
+    status("Lade Erkennung … (einmalig ein paar MB)",0);
+    const lm=await getLandmarker();
+    vid.src=URL.createObjectURL(f);
+    await new Promise((ok,no)=>{vid.onloadeddata=ok;vid.onerror=()=>no(new Error("Video kann nicht gelesen werden."))});
+    const dur=Math.min(vid.duration||0,90);if(!dur)throw new Error("Video hat keine Länge.");
+    W=vid.videoWidth;H=vid.videoHeight;
+    const step=1/15;frames=[];
+    for(let t=0,i=0;t<dur;t+=step,i++){
+      await seek(t);
+      let r;try{r=lm.detectForVideo(vid,Math.round(t*1000)+i)}catch(err){r=null}
+      frames.push({t,lm:r&&r.landmarks&&r.landmarks[0]?r.landmarks[0].map(p=>({x:p.x,y:p.y,v:p.visibility??1})):null});
+      if(i%5===0)status(`Analysiere … ${Math.round(t/dur*100)} %`,t/dur);
+    }
+    status("Werte aus …",1);
+    analyse();
+    await seek(0);
+    $("work").classList.add("hide");$("result").classList.remove("hide");
+    sizeCanvas();drawOverlay();$("result").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(err){status("Das hat nicht geklappt: "+(err.message||err)+" Versuch ein anderes Video oder lade die Seite neu.",0)}
+  $("pick").removeAttribute("aria-disabled");e.target.value="";
+});
+
+const P=(lm,j)=>({x:lm[J[j][side]].x*W,y:lm[J[j][side]].y*H,v:lm[J[j][side]].v});
+const ang=(a,b,c)=>{const u={x:a.x-b.x,y:a.y-b.y},w={x:c.x-b.x,y:c.y-b.y};const d=Math.hypot(u.x,u.y)*Math.hypot(w.x,w.y)||1;return Math.acos(Math.max(-1,Math.min(1,(u.x*w.x+u.y*w.y)/d)))*180/Math.PI};
+const vert=(from,to)=>Math.atan2(Math.abs(to.x-from.x),from.y-to.y)*180/Math.PI; // 0 = senkrecht nach oben
+function smooth(a,k=2){return a.map((_,i)=>{let s=0,n=0;for(let j=i-k;j<=i+k;j++)if(a[j]!=null){s+=a[j];n++}return n?s/n:null})}
+
+function analyse(){
+  const ex=EX[cur],need=[...new Set([...ex.angle,"sh","hi","el","kn"])];
+  // Seite mit besserer Sichtbarkeit
+  let vs=[0,0];frames.forEach(f=>{if(f.lm)for(let s=0;s<2;s++)ex.angle.forEach(j=>vs[s]+=f.lm[J[j][s]].v)});side=vs[1]>vs[0]?1:0;
+  const ok=f=>f.lm&&ex.angle.every(j=>f.lm[J[j][side]].v>0.4);
+  let raw=frames.map(f=>ok(f)?ang(P(f.lm,ex.angle[0]),P(f.lm,ex.angle[1]),P(f.lm,ex.angle[2])):null);
+  // kurze Lücken füllen
+  for(let i=0;i<raw.length;i++)if(raw[i]==null){let a=i-1,b=i+1;while(b<raw.length&&raw[b]==null&&b-i<6)b++;if(a>=0&&raw[a]!=null&&b<raw.length&&raw[b]!=null){for(let k=i;k<b;k++)raw[k]=raw[a]+(raw[b]-raw[a])*(k-a)/(b-a)}}
+  series=smooth(raw,1);
+  const torso=frames.map(f=>f.lm&&f.lm[J.sh[side]].v>0.4&&f.lm[J.hi[side]].v>0.4?vert(P(f.lm,"hi"),P(f.lm,"sh")):null);
+  const upper=frames.map(f=>f.lm&&f.lm[J.sh[side]].v>0.4&&f.lm[J.el[side]].v>0.4?vert(P(f.lm,"el"),P(f.lm,"sh")):null);
+  const knee=frames.map(f=>f.lm&&["hi","kn","an"].every(j=>f.lm[J[j][side]].v>0.3)?ang(P(f.lm,"hi"),P(f.lm,"kn"),P(f.lm,"an")):null);
+  const line=frames.map(f=>f.lm&&["sh","hi","an"].every(j=>f.lm[J[j][side]].v>0.3)?ang(P(f.lm,"sh"),P(f.lm,"hi"),P(f.lm,"an")):null);
+  const vals=series.filter(v=>v!=null).sort((a,b)=>a-b);
+  reps=[];
+  if(vals.length<10){return showResult("Ich konnte dich im Video kaum erkennen. Achte darauf, dass dein ganzer Körper gut beleuchtet im Bild ist.")}
+  const lo=vals[Math.floor(vals.length*0.05)],hi=vals[Math.floor(vals.length*0.95)],rng=hi-lo;
+  if(rng<25){return showResult("Ich sehe keine klaren Wiederholungen. Filme die Übung so, wie oben beschrieben ("+ex.view.toLowerCase()+").")}
+  const restHigh=ex.rest==="high",tR=restHigh?lo+0.65*rng:lo+0.35*rng,tP=restHigh?lo+0.35*rng:lo+0.65*rng;
+  const inRest=v=>v!=null&&(restHigh?v>=tR:v<=tR),inPeak=v=>v!=null&&(restHigh?v<=tP:v>=tP);
+  const better=(a,b,towardPeak)=>towardPeak===restHigh?a<b:a>b; // ist a näher an Peak?
+  let state="rest",lastRest=-1,startSeg=-1,peakSeen=false;
+  for(let i=0;i<series.length;i++){
+    const v=series[i];
+    if(inRest(v)){
+      if(state==="move"&&peakSeen){reps.push({s:startSeg,e:i});}
+      state="rest";peakSeen=false;lastRest=i;
+    }else if(v!=null){
+      if(state==="rest"&&lastRest>=0){state="move";startSeg=lastRest}
+      if(state==="move"&&inPeak(v))peakSeen=true;
+    }
+  }
+  // Rep-Kennzahlen
+  const T=i=>frames[i].t;
+  const restExt=(from,to)=>{let best=null;for(let i=Math.max(0,from);i<=Math.min(series.length-1,to);i++){const v=series[i];if(v!=null&&inRest(v)&&(best==null||(restHigh?v>best:v<best)))best=v}return best};
+  reps=reps.map((r,n)=>{
+    const prevEnd=n?reps[n-1].e:0,nextS=n<reps.length-1?reps[n+1].s:series.length-1;
+    let pk=r.s;for(let i=r.s;i<=r.e;i++)if(series[i]!=null&&(series[pk]==null||(restHigh?series[i]<series[pk]:series[i]>series[pk])))pk=i;
+    const peak=series[pk],rest=restExt(prevEnd,r.s)??series[r.s],restAfter=restExt(r.e,nextS)??rest,m=Math.abs(peak-rest)||1;
+    const near=(v,ref)=>v!=null&&Math.abs(v-ref)<=0.06*m;
+    let a=pk;while(a>prevEnd&&!near(series[a],rest))a--;
+    let b=pk;while(b>r.s&&near(series[b-1],peak))b--;
+    let c=pk;while(c<r.e&&near(series[c+1],peak))c++;
+    let d=pk;while(d<nextS&&!near(series[d],restAfter))d++;
+    const ph1=T(b)-T(a),hold=T(c)-T(b),ph2=T(d)-T(c);
+    const rngOf=(arr,i0,i1)=>{const x=arr.slice(i0,i1+1).filter(v=>v!=null);return x.length?Math.max(...x)-Math.min(...x):0};
+    const minOf=(arr,i0,i1)=>{const x=arr.slice(i0,i1+1).filter(v=>v!=null);return x.length?Math.min(...x):180};
+    const maxOf=(arr,i0,i1)=>{const x=arr.slice(i0,i1+1).filter(v=>v!=null);return x.length?Math.max(...x):0};
+    const rep={i0:a,i1:d,ipk:pk,t0:T(a),t1:T(d),rest,peak,hold,con:ex.conFirst?ph1:ph2,ecc:ex.conFirst?ph2:ph1,
+      torso:rngOf(torso,a,d),torsoMax:maxOf(torso,a,d),upperArm:rngOf(upper,a,d),kneeMin:minOf(knee,a,d),lineMin:minOf(line,a,d)};
+    let sc=0,tw=0;rep.res=ex.checks.map(c=>{const val=c.v(rep),q=lin(val,c.bad,c.good);sc+=q*c.w;tw+=c.w;return {c,q}});
+    rep.score=Math.round(sc/tw*100);return rep;
+  });
+  showResult();
+}
+const col=s=>s>=80?"var(--ok)":s>=60?"var(--mid)":"var(--red)";
+function showResult(err){
+  const ex=EX[cur];
+  if(err||!reps.length){$("total").textContent="–";$("ring").style.setProperty("--p",0);$("sumline").textContent=err||"Keine Wiederholung erkannt.";$("sumsub").textContent="";$("maintip").textContent=err?"":"Filme 2–8 Wiederholungen mit Pause davor und danach.";$("reps").innerHTML="";$("chart").innerHTML="";return}
+  const avg=Math.round(reps.reduce((a,r)=>a+r.score,0)/reps.length);
+  $("total").textContent=avg;$("ring").style.setProperty("--p",avg);$("ring").style.setProperty("--c",col(avg));
+  $("sumline").textContent=`${ex.n}: ${reps.length} Wiederholung${reps.length>1?"en":""}`;
+  const mean=k=>reps.reduce((a,r)=>a+r[k],0)/reps.length;
+  $("sumsub").textContent=`Im Schnitt ${f1(mean("con"))} s hoch · ${f1(mean("hold"))} s halten · ${f1(mean("ecc"))} s runter`;
+  // wichtigster Tipp: Check mit größtem gewichteten Punktverlust
+  const loss={};reps.forEach(r=>r.res.forEach(({c,q})=>{loss[c.k]=(loss[c.k]||0)+(1-q)*c.w}));
+  const worstK=Object.keys(loss).sort((a,b)=>loss[b]-loss[a])[0],worst=ex.checks.find(c=>c.k===worstK);
+  const worstRep=reps.slice().sort((a,b)=>a.res.find(x=>x.c.k===worstK).q-b.res.find(x=>x.c.k===worstK).q)[0];
+  $("maintip").textContent=loss[worstK]/reps.length<2?"Saubere Technik, weiter so! Achte weiter auf langsames Ablassen.":"Wichtigster Tipp: "+worst.tip(worstRep);
+  $("reps").innerHTML=`<tr><th>#</th><th>Punkte</th><th>Hoch · Halten · Runter</th><th>Verbessern</th></tr>`+reps.map((r,n)=>{
+    const bad=r.res.filter(x=>x.q<0.7).sort((a,b)=>(a.q-1)*a.c.w-(b.q-1)*b.c.w).slice(0,2).map(x=>x.c.l);
+    return `<tr class="rep" tabindex="0" data-t="${r.t0}"><td>${n+1}</td><td class="p"><b style="background:${col(r.score)}">${r.score}</b></td><td>${f1(r.con)} · ${f1(r.hold)} · ${f1(r.ecc)} s</td><td class="iss">${bad.length?esc(bad.join(", ")):"passt"}</td></tr>`}).join("");
+  // Winkel-Kurve
+  const n=series.length,vs=series.filter(v=>v!=null),mn=Math.min(...vs),mx=Math.max(...vs),X=i=>4+i/(n-1)*312,Y=v=>96-(v-mn)/((mx-mn)||1)*86;
+  let d="",pen=false;series.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);pen=true});
+  const bands=reps.map(r=>`<rect x="${X(r.i0).toFixed(1)}" y="4" width="${Math.max(2,X(r.i1)-X(r.i0)).toFixed(1)}" height="96" fill="${col(r.score)}" opacity=".25"/>`).join("");
+  $("chart").innerHTML=`<svg viewBox="0 0 320 112" role="img" aria-label="Winkelverlauf mit ${reps.length} erkannten Wiederholungen">${bands}<path d="${d}" fill="none" stroke="#f4f4f4" stroke-width="2"/><text x="4" y="110" fill="#a3a3a3" font-size="9">Hauptwinkel über die Zeit · farbige Felder = Wiederholungen</text></svg>`;
+}
+$("reps").addEventListener("click",e=>{const r=e.target.closest("tr.rep");if(!r)return;vid.currentTime=+r.dataset.t;vid.play().catch(()=>{})});
+$("reps").addEventListener("keydown",e=>{if(e.key==="Enter"){const r=e.target.closest("tr.rep");if(r){vid.currentTime=+r.dataset.t;vid.play().catch(()=>{})}}});
+
+// Skelett über dem Video
+const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
+function sizeCanvas(){const r=vid.getBoundingClientRect(),s=$("stage").getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio;cv.style.width=r.width+"px";cv.style.height=r.height+"px";cv.style.left=(r.left-s.left)+"px";cv.style.top=(r.top-s.top)+"px"}
+addEventListener("resize",()=>{if(!$("result").classList.contains("hide"))sizeCanvas()});
+function drawOverlay(){
+  const g=cv.getContext("2d"),w=cv.width,h=cv.height;g.clearRect(0,0,w,h);
+  if(frames.length){
+    const i=Math.max(0,Math.min(frames.length-1,Math.round(vid.currentTime*15))),f=frames[i];
+    if(f&&f.lm){
+      g.lineWidth=3*devicePixelRatio;g.strokeStyle="rgba(255,255,255,.85)";
+      BONES.forEach(([a,b])=>{if(f.lm[a].v>0.4&&f.lm[b].v>0.4){g.beginPath();g.moveTo(f.lm[a].x*w,f.lm[a].y*h);g.lineTo(f.lm[b].x*w,f.lm[b].y*h);g.stroke()}});
+      const ex=EX[cur],ids=ex.angle.map(j=>J[j][side]);
+      g.strokeStyle="#e53935";g.lineWidth=5*devicePixelRatio;g.beginPath();ids.forEach((k,n)=>{const x=f.lm[k].x*w,y=f.lm[k].y*h;n?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+      if(series[i]!=null){const b=f.lm[ids[1]];g.font=`700 ${16*devicePixelRatio}px Quicksand,sans-serif`;g.fillStyle="#fff";g.strokeStyle="rgba(0,0,0,.7)";g.lineWidth=4*devicePixelRatio;const tx=`${Math.round(series[i])}°`;g.strokeText(tx,b.x*w+10*devicePixelRatio,b.y*h);g.fillText(tx,b.x*w+10*devicePixelRatio,b.y*h)}
+      const rn=reps.findIndex(r=>i>=r.i0&&i<=r.i1);
+      if(rn>=0){const r=reps[rn];g.font=`700 ${18*devicePixelRatio}px Quicksand,sans-serif`;g.fillStyle=col(r.score).includes("ok")?"#66bb6a":col(r.score).includes("mid")?"#ffa726":"#ef5350";g.fillText(`Wdh ${rn+1}: ${r.score} Punkte`,12*devicePixelRatio,28*devicePixelRatio)}
+    }
+  }
+  requestAnimationFrame(drawOverlay);
+}
+</script>
+</body>
+</html>
